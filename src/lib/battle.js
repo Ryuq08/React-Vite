@@ -10,7 +10,8 @@ export function startBattle(boss, level, hasVitalFeast) {
     playerHp: maxHp, playerMax: maxHp,
     bossHp: boss.maxHp,
     clarity: false, // สกิลถัดไปแรง x1.5
-    shield: false, // กันการโจมตีครั้งถัดไป
+    shieldTurns: 0, // จำนวนเทิร์นที่ยังลดดาเมจที่รับอยู่
+    shieldCut: 0, // ลดดาเมจกี่ % (0.1 = 10%)
     weaken: false, // บอสตีเบาลงครึ่งหนึ่งครั้งถัดไป
     bossHealed: false,
     log: [`${boss.name} [${boss.rank.name}] ปรากฏตัว!`],
@@ -42,8 +43,9 @@ export function playerTurn(state, quest, boss, level) {
     s.playerHp = Math.min(s.playerMax, s.playerHp + skill.power)
     s.log.push(`ใช้ ${skill.name} ฟื้นเลือด ${skill.power}`)
   } else if (skill.type === 'shield') {
-    s.shield = true
-    s.log.push(`ใช้ ${skill.name} กางโล่!`)
+    s.shieldTurns = skill.turns
+    s.shieldCut = skill.power
+    s.log.push(`ใช้ ${skill.name} รับดาเมจลดลง ${skill.power * 100}% เป็นเวลา ${skill.turns} เทิร์น`)
   } else if (skill.type === 'buff') {
     s.clarity = true
     s.log.push(`ใช้ ${skill.name} สกิลถัดไปแรง x1.5`)
@@ -71,17 +73,13 @@ function bossTurn(s, boss) {
 
   // Mature ขึ้นไป: เลือดต่ำกว่า 30% คลั่ง ตีแรง x1.5
   const enraged = rank.canEnrage && s.bossHp < boss.maxHp * 0.3
-  let dmg = Math.round(boss.atk * (enraged ? 1.5 : 1) * (s.weaken ? 0.5 : 1))
+  const shielded = s.shieldTurns > 0
+  const dmg = Math.round(boss.atk * (enraged ? 1.5 : 1) * (s.weaken ? 0.5 : 1) * (shielded ? 1 - s.shieldCut : 1))
   s.weaken = false
-
-  if (s.shield) {
-    s.shield = false
-    s.log.push(`โล่กันการโจมตีของ ${boss.name} ไว้ได้!`)
-    return s
-  }
+  if (shielded) s.shieldTurns--
 
   s.playerHp = Math.max(0, s.playerHp - dmg)
-  s.log.push(`${boss.name}${enraged ? ' คลั่ง! และ' : ''} โจมตีคุณ ${dmg}`)
+  s.log.push(`${boss.name}${enraged ? ' คลั่ง! และ' : ''} โจมตีคุณ ${dmg}${shielded ? ' (โล่ลดดาเมจ)' : ''}`)
   if (s.playerHp === 0) {
     s.result = 'lose'
     s.log.push('คุณพ่ายแพ้... ทำเควสเพิ่มแล้วกลับมาสู้ใหม่')

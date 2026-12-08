@@ -1,5 +1,5 @@
 // เควสในชีวิตจริง: ทำเสร็จแล้วกดเช็ค = ได้สกิลไว้สู้บอสวันนี้ + EXP
-// type ของสกิล: attack = โจมตี, heal = ฟื้นเลือด, shield = กัน, buff = เสริมพลัง, weaken = ทำให้บอสอ่อนแรง
+// type ของสกิล: attack = โจมตี, heal = ฟื้นเลือด, shield = ลดดาเมจที่รับ, buff = เสริมพลัง, weaken = ทำให้บอสอ่อนแรง
 // passive = ไม่ต้องกดใช้ ได้ผลตั้งแต่เริ่มสู้
 export const QUESTS = [
   { id: 'study', icon: '📚', text: 'ทำการบ้าน / อ่านหนังสือ',
@@ -9,7 +9,7 @@ export const QUESTS = [
   { id: 'sleep', icon: '😴', text: 'นอนก่อน 5 ทุ่ม',
     skill: { name: 'Restore', type: 'heal', power: 50, desc: 'ฟื้นเลือด 50' } },
   { id: 'water', icon: '💧', text: 'ดื่มน้ำ 8 แก้ว',
-    skill: { name: 'Aqua Shield', type: 'shield', power: 1, desc: 'กันการโจมตีบอส 1 ครั้ง' } },
+    skill: { name: 'Aqua Shield', type: 'shield', power: 0.25, turns: 3, desc: 'รับดาเมจจากบอสลดลง 25% เป็นเวลา 3 เทิร์น' } },
   { id: 'social', icon: '🤝', text: 'คุยกับเพื่อน / ครอบครัว',
     skill: { name: 'Bond Burst', type: 'attack', power: 50, desc: 'โจมตี 50' } },
   { id: 'chores', icon: '🧹', text: 'ช่วยงานบ้าน',
