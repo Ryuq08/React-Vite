@@ -6,7 +6,7 @@ const MODEL = import.meta.env.VITE_GEMINI_MODEL || 'gemini-3.5-flash'
 const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`
 
 // อารมณ์ที่แอปรู้จัก (ขั้นต่อไปแต่ละอันจะกลายเป็นบอส)
-export const EMOTIONS = ['ดีใจ', 'สงบ', 'เศร้า', 'โกรธ', 'เครียด', 'กังวล', 'เหนื่อย']
+export const EMOTIONS = ['ดีใจ', 'สงบ', 'เศร้า', 'โกรธ', 'เครียด', 'กังวล', 'เหนื่อย', 'เหงา', 'กลัว']
 
 function buildPrompt(text) {
   return `คุณคือผู้ช่วยวิเคราะห์อารมณ์จากบันทึกประจำวัน

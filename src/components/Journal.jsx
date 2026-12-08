@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { loadEntries, saveEntries } from '../lib/storage.js'
 import { analyzeMood } from '../lib/gemini.js'
+import BossCard from './BossCard.jsx'
 
 const MAX = 500
 
@@ -47,6 +48,7 @@ export default function Journal() {
 
   return (
     <section className="journal">
+      <BossCard entries={entries} />
       <form className="journal-form" onSubmit={handleSubmit}>
         <label htmlFor="mood-text">วันนี้รู้สึกยังไงบ้าง?</label>
         <textarea
