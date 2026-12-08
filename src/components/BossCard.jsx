@@ -1,8 +1,5 @@
-import { getTodayBoss } from '../lib/bosses.js'
-
-export default function BossCard({ entries }) {
-  const boss = getTodayBoss(entries)
-
+// boss มาจาก App (คำนวณตามเลเวลแล้ว), defeated = ปราบแล้ววันนี้, onFight = กดปุ่มสู้
+export default function BossCard({ boss, defeated, onFight }) {
   if (!boss) {
     return (
       <section className="boss-card boss-empty">
@@ -23,8 +20,11 @@ export default function BossCard({ entries }) {
 
   // --boss-color = ตัวแปร CSS ให้แต่ละบอสมีสีของตัวเอง
   return (
-    <section className="boss-card" style={{ '--boss-color': boss.color }}>
-      <p className="boss-label">บอสวันนี้ · {boss.emotion}</p>
+    <section className={defeated ? 'boss-card defeated' : 'boss-card'} style={{ '--boss-color': boss.color }}>
+      <p className="boss-label">
+        บอสวันนี้ · {boss.emotion} · <span className="rank">{boss.rank.name}</span>
+        {boss.streak > 1 && <span className="streak"> · ติดกัน {boss.streak} วัน 📈</span>}
+      </p>
       <div className="boss-main">
         <span className="boss-icon" aria-hidden="true">{boss.icon}</span>
         <div>
@@ -33,9 +33,14 @@ export default function BossCard({ entries }) {
         </div>
       </div>
       <div className="hp">
-        <div className="hp-bar"><div className="hp-fill" style={{ width: '100%' }} /></div>
-        <span className="hp-num">HP {boss.maxHp}/{boss.maxHp}</span>
+        <div className="hp-bar"><div className="hp-fill" style={{ width: defeated ? '0%' : '100%' }} /></div>
+        <span className="hp-num">HP {defeated ? 0 : boss.maxHp}/{boss.maxHp} · ATK {boss.atk}</span>
       </div>
+      {defeated ? (
+        <p className="boss-defeated">ปราบแล้ววันนี้ 🏆 พรุ่งนี้มาเจอกันใหม่</p>
+      ) : (
+        <button className="fight" onClick={onFight}>สู้! ⚔️</button>
+      )}
     </section>
   )
 }
