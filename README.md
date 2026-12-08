@@ -26,10 +26,12 @@ npm run dev
 
 - `src/App.jsx` — หน้าหลัก
 - `src/components/Journal.jsx` — หน้าเขียนบันทึก
-- `src/lib/storage.js` — บันทึก/อ่านข้อมูลจาก localStorage
+- `src/lib/storage.js` — บันทึก/อ่านข้อมูล (บันทึก, EXP, เควส) จาก localStorage
 - `src/lib/gemini.js` — ส่งบันทึกไปให้ Gemini วิเคราะห์อารมณ์
 - `src/lib/bosses.js` — ข้อมูลบอสและวิธีคำนวณบอสของวันนี้
 - `src/components/BossCard.jsx` — การ์ดบอสบนสุดของหน้า
+- `src/lib/quests.js` — เควส 9 อัน + สกิล + EXP/เลเวล
+- `src/components/QuestList.jsx` — รายการเควสพร้อมปุ่มเช็ค
 - `src/index.css` — สีและสไตล์ทั้งหมด
 
 ## แผน
@@ -38,6 +40,6 @@ npm run dev
 2. [x] หน้า Journal บันทึกลง localStorage
 3. [x] เชื่อม Gemini API วิเคราะห์อารมณ์
 4. [x] ระบบบอส
-5. [ ] เควส / สกิล
+5. [x] เควส / สกิล
 6. [ ] ต่อสู้แบบ turn-based
 7. [ ] สถิติรายสัปดาห์ + ตกแต่งดีไซน์

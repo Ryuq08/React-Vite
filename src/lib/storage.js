@@ -1,14 +1,19 @@
-// เก็บ/อ่าน journal จาก localStorage (ข้อมูลอยู่ในเบราว์เซอร์ของผู้ใช้)
-const KEY = 'moodquest.entries'
-
-export function loadEntries() {
+// เก็บ/อ่านข้อมูลจาก localStorage (ข้อมูลอยู่ในเบราว์เซอร์ของผู้ใช้)
+function load(key, fallback) {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) ?? []
+    return JSON.parse(localStorage.getItem(key)) ?? fallback
   } catch {
-    return [] // ข้อมูลเสีย/อ่านไม่ได้ ให้เริ่มใหม่แทนที่จะพังทั้งแอป
+    return fallback // ข้อมูลเสีย/อ่านไม่ได้ ให้เริ่มใหม่แทนที่จะพังทั้งแอป
   }
 }
 
-export function saveEntries(entries) {
-  localStorage.setItem(KEY, JSON.stringify(entries))
+function save(key, value) {
+  localStorage.setItem(key, JSON.stringify(value))
 }
+
+export const loadEntries = () => load('moodquest.entries', [])
+export const saveEntries = (entries) => save('moodquest.entries', entries)
+
+// player = { exp, quests: { date, done: [questId] } }
+export const loadPlayer = () => load('moodquest.player', { exp: 0, quests: null })
+export const savePlayer = (player) => save('moodquest.player', player)

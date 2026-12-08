@@ -77,3 +77,20 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .hp-bar { flex: 1; height: 10px; background: var(--bg); border: 1px solid var(--line); }
 .hp-fill { height: 100%; background: linear-gradient(90deg, #ff6b6b, var(--boss-color)); transition: width 0.4s; }
 .hp-num { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+
+/* เควส */
+.quests { margin-bottom: 32px; }
+.quests h2 { margin-top: 0; }
+.quest-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.quest { background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; transition: border-color 0.2s; }
+.quest label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.quest input { width: 18px; height: 18px; accent-color: var(--blue); }
+.quest-icon { font-size: 1.2rem; }
+.quest-text { flex: 1; }
+.quest-exp { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
+.skill { margin: 4px 0 0 28px; font-size: 0.8rem; color: var(--muted); }
+.skill strong { color: var(--text); font-weight: 600; }
+.quest.done { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.quest.done .quest-text { color: var(--muted); text-decoration: line-through; }
+.quest.done .skill strong { color: var(--blue); }
+.quest.done .quest-exp { color: var(--blue); }

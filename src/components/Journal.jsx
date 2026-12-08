@@ -1,20 +1,11 @@
-import { useEffect, useState } from 'react'
-import { loadEntries, saveEntries } from '../lib/storage.js'
+import { useState } from 'react'
 import { analyzeMood } from '../lib/gemini.js'
-import BossCard from './BossCard.jsx'
 
 const MAX = 500
 
-export default function Journal() {
-  // โหลดจาก localStorage แค่ครั้งแรกที่เปิดหน้า
-  // ถ้าปิดหน้าไประหว่าง AI วิเคราะห์ ให้ขึ้นปุ่ม "ลองใหม่" แทนที่จะค้าง
-  const [entries, setEntries] = useState(() =>
-    loadEntries().map((e) => (e.analyzing ? { ...e, analyzing: false, error: 'ถูกขัดจังหวะ' } : e)),
-  )
+// entries + setEntries มาจาก App (App เป็นคนเก็บลง localStorage)
+export default function Journal({ entries, setEntries }) {
   const [text, setText] = useState('')
-
-  // ทุกครั้งที่ entries เปลี่ยน ให้บันทึกลง localStorage
-  useEffect(() => saveEntries(entries), [entries])
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -48,7 +39,6 @@ export default function Journal() {
 
   return (
     <section className="journal">
-      <BossCard entries={entries} />
       <form className="journal-form" onSubmit={handleSubmit}>
         <label htmlFor="mood-text">วันนี้รู้สึกยังไงบ้าง?</label>
         <textarea
