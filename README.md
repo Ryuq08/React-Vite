@@ -28,6 +28,8 @@ npm run dev
 - `src/components/Journal.jsx` — หน้าเขียนบันทึก
 - `src/lib/storage.js` — บันทึก/อ่านข้อมูลจาก localStorage
 - `src/lib/gemini.js` — ส่งบันทึกไปให้ Gemini วิเคราะห์อารมณ์
+- `src/lib/bosses.js` — ข้อมูลบอสและวิธีคำนวณบอสของวันนี้
+- `src/components/BossCard.jsx` — การ์ดบอสบนสุดของหน้า
 - `src/index.css` — สีและสไตล์ทั้งหมด
 
 ## แผน
@@ -35,7 +37,7 @@ npm run dev
 1. [x] ตั้งโปรเจกต์ React + Vite
 2. [x] หน้า Journal บันทึกลง localStorage
 3. [x] เชื่อม Gemini API วิเคราะห์อารมณ์
-4. [ ] ระบบบอส
+4. [x] ระบบบอส
 5. [ ] เควส / สกิล
 6. [ ] ต่อสู้แบบ turn-based
 7. [ ] สถิติรายสัปดาห์ + ตกแต่งดีไซน์
