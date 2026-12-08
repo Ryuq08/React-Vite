@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { loadEntries, saveEntries } from '../lib/storage.js'
+import { analyzeMood } from '../lib/gemini.js'
 
 const MAX = 500
 
 export default function Journal() {
-  // useState(loadEntries) = โหลดจาก localStorage แค่ครั้งแรกที่เปิดหน้า
-  const [entries, setEntries] = useState(loadEntries)
+  // โหลดจาก localStorage แค่ครั้งแรกที่เปิดหน้า
+  // ถ้าปิดหน้าไประหว่าง AI วิเคราะห์ ให้ขึ้นปุ่ม "ลองใหม่" แทนที่จะค้าง
+  const [entries, setEntries] = useState(() =>
+    loadEntries().map((e) => (e.analyzing ? { ...e, analyzing: false, error: 'ถูกขัดจังหวะ' } : e)),
+  )
   const [text, setText] = useState('')
 
   // ทุกครั้งที่ entries เปลี่ยน ให้บันทึกลง localStorage
@@ -18,6 +22,23 @@ export default function Journal() {
     const entry = { id: crypto.randomUUID(), text: trimmed, createdAt: new Date().toISOString() }
     setEntries([entry, ...entries]) // ใหม่สุดอยู่บน
     setText('')
+    analyze(entry)
+  }
+
+  // แก้ข้อมูลของ entry เดียว (ใช้ prev เพราะตอน AI ตอบกลับ entries อาจเปลี่ยนไปแล้ว)
+  function updateEntry(id, changes) {
+    setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, ...changes } : e)))
+  }
+
+  // ส่งไปให้ Gemini วิเคราะห์ บันทึกถูกเก็บไปแล้ว ถึง AI พังข้อความก็ไม่หาย
+  async function analyze(entry) {
+    updateEntry(entry.id, { analyzing: true, error: null })
+    try {
+      const mood = await analyzeMood(entry.text)
+      updateEntry(entry.id, { mood, analyzing: false })
+    } catch (err) {
+      updateEntry(entry.id, { analyzing: false, error: err.message })
+    }
   }
 
   function handleDelete(id) {
@@ -53,6 +74,23 @@ export default function Journal() {
                 {new Date(entry.createdAt).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' })}
               </time>
               <p>{entry.text}</p>
+              {entry.analyzing && <p className="mood-status">AI กำลังวิเคราะห์...</p>}
+              {entry.mood && (
+                <div className="mood">
+                  <span className="mood-emotion">{entry.mood.emotion}</span>
+                  <div className="stress" title={`ความเครียด ${entry.mood.stress}/100`}>
+                    <div className="stress-fill" style={{ width: `${entry.mood.stress}%` }} />
+                  </div>
+                  <span className="stress-num">{entry.mood.stress}</span>
+                  <p className="mood-summary">{entry.mood.summary}</p>
+                </div>
+              )}
+              {entry.error && (
+                <p className="mood-status error">
+                  วิเคราะห์ไม่สำเร็จ: {entry.error}{' '}
+                  <button className="retry" onClick={() => analyze(entry)}>ลองใหม่</button>
+                </p>
+              )}
               <button className="delete" onClick={() => handleDelete(entry.id)} aria-label="ลบบันทึกนี้">
                 ลบ
               </button>

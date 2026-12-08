@@ -49,3 +49,15 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .entry p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.6; padding-right: 40px; }
 .delete { position: absolute; top: 10px; right: 10px; background: transparent; color: var(--muted); padding: 4px 8px; }
 .delete:hover { color: #ff6b6b; }
+
+/* ผลวิเคราะห์อารมณ์ */
+.mood { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.mood-emotion { background: var(--blue); color: #fff; padding: 2px 10px; font-size: 0.8rem; font-weight: 600; }
+.stress { height: 6px; background: var(--line); }
+.stress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), #ff6b6b); }
+.stress-num { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+.entry .mood-summary { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.9rem; padding-right: 0; }
+.entry .mood-status { color: var(--muted); font-size: 0.85rem; }
+.entry .mood-status.error { color: #ff6b6b; }
+.retry { background: transparent; color: var(--blue); text-decoration: underline; padding: 0; }
