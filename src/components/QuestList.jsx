@@ -1,7 +1,7 @@
 import { QUESTS, EXP_PER_QUEST } from '../lib/quests.js'
 
-// done = รายการ id เควสที่ทำแล้ววันนี้, onToggle = เรียกตอนกดเช็ค/ยกเลิก
-export default function QuestList({ done, onToggle }) {
+// done = รายการ id เควสที่ทำแล้ววันนี้, used = สกิลที่ใช้สู้ไปแล้ว, onToggle = เรียกตอนกดเช็ค/ยกเลิก
+export default function QuestList({ done, used = [], onToggle }) {
   return (
     <section className="quests">
       <h2>
@@ -20,6 +20,7 @@ export default function QuestList({ done, onToggle }) {
               </label>
               <p className="skill">
                 <strong>{q.skill.name}</strong> · {q.skill.desc}
+                {used.includes(q.id) && <em className="used"> · ใช้แล้ววันนี้</em>}
               </p>
             </li>
           )
