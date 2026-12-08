@@ -16,18 +16,25 @@ npm run dev
 
 แล้วเปิด http://localhost:5173
 
+### ตั้งค่า Gemini API key
+
+1. ขอ key ฟรีที่ https://aistudio.google.com/apikey
+2. สร้างไฟล์ `.env` (ดูตัวอย่างใน `.env.example`) ใส่ `VITE_GEMINI_API_KEY=key ของเรา`
+3. ห้าม commit ไฟล์ `.env` (อยู่ใน `.gitignore` แล้ว)
+
 ## โครงสร้าง
 
 - `src/App.jsx` — หน้าหลัก
 - `src/components/Journal.jsx` — หน้าเขียนบันทึก
 - `src/lib/storage.js` — บันทึก/อ่านข้อมูลจาก localStorage
+- `src/lib/gemini.js` — ส่งบันทึกไปให้ Gemini วิเคราะห์อารมณ์
 - `src/index.css` — สีและสไตล์ทั้งหมด
 
 ## แผน
 
 1. [x] ตั้งโปรเจกต์ React + Vite
 2. [x] หน้า Journal บันทึกลง localStorage
-3. [ ] เชื่อม Gemini API วิเคราะห์อารมณ์
+3. [x] เชื่อม Gemini API วิเคราะห์อารมณ์
 4. [ ] ระบบบอส
 5. [ ] เควส / สกิล
 6. [ ] ต่อสู้แบบ turn-based
