@@ -40,7 +40,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
         <div className="fighter-bars">
           <strong>
             คุณ LV.{level}
-            {state.shield && ' 🛡️'}
+            {state.shieldTurns > 0 && ` 🛡️x${state.shieldTurns}`}
             {state.clarity && ' ✨x1.5'}
           </strong>
           <div className="hp">
