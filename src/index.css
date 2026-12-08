@@ -1,0 +1,51 @@
+/* โทนสี: น้ำเงิน ดำ เทา ขาว — เก็บเป็นตัวแปรไว้ แก้ที่เดียวเปลี่ยนทั้งแอป */
+:root {
+  --bg: #07090f;
+  --panel: #10141f;
+  --line: #232a3b;
+  --text: #e8ecf4;
+  --muted: #8a93a8;
+  --blue: #3d7bff;
+  --blue-glow: rgba(61, 123, 255, 0.35);
+  font-family: system-ui, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background:
+  radial-gradient(circle at 15% 0%, rgba(61, 123, 255, 0.12), transparent 40%), var(--bg); }
+
+.app { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+
+.app-header { border-left: 3px solid var(--blue); padding-left: 16px; margin-bottom: 32px; }
+.app-header h1 { margin: 4px 0; font-size: 2.6rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.tag { margin: 0; font-size: 0.75rem; color: var(--blue); font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
+.sub { margin: 0; color: var(--muted); }
+
+.journal-form { background: var(--panel); border: 1px solid var(--line); padding: 20px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.journal-form label { display: block; font-weight: 600; margin-bottom: 10px; }
+textarea { width: 100%; resize: vertical; background: var(--bg); color: var(--text);
+  border: 1px solid var(--line); padding: 12px; font: inherit; }
+textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow); }
+
+.journal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.counter { color: var(--muted); font-size: 0.8rem; font-family: ui-monospace, monospace; }
+
+button { font: inherit; cursor: pointer; border: none; }
+button[type='submit'] { background: var(--blue); color: #fff; padding: 10px 24px; font-weight: 600; }
+button[type='submit']:hover:not(:disabled) { box-shadow: 0 0 18px var(--blue-glow); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.count { color: var(--blue); }
+.empty { color: var(--muted); }
+
+.entries { list-style: none; padding: 0; display: grid; gap: 12px; }
+.entry { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; }
+.entry time { font-size: 0.75rem; color: var(--muted); font-family: ui-monospace, monospace; }
+.entry p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.6; padding-right: 40px; }
+.delete { position: absolute; top: 10px; right: 10px; background: transparent; color: var(--muted); padding: 4px 8px; }
+.delete:hover { color: #ff6b6b; }
