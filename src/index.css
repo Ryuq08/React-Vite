@@ -192,3 +192,20 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
   color: inherit;
   cursor: pointer;
 }
+
+/* มินิเกมในกล่องต่อสู้ */
+.mg { position: relative; min-height: 130px; color: var(--text); }
+.mg-breath { display: grid; justify-items: center; gap: 10px; }
+.breath-circle { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--blue);
+  box-shadow: 0 0 16px var(--blue-glow); animation: breathe linear infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(0.3); } 50% { transform: scale(1); } }
+.mg-btn, .word, .mem-btn { background: #000; color: var(--text); border: 2px solid var(--blue); font-family: inherit; padding: 6px 16px; }
+.mg-btn:hover, .mem-btn:hover:not(:disabled) { background: var(--blue); color: #000; }
+.mg-catch { min-height: 160px; }
+.word { position: absolute; transform: translate(-50%, -50%); border-color: var(--line); padding: 4px 10px; animation: drift 2s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
+.word.caught { border-color: #5fd3a0; color: #5fd3a0; }
+.memory-row { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.mem-btn { font-size: 1.8rem; padding: 6px 12px; transition: transform 0.1s; }
+.mem-btn.lit { background: var(--blue); box-shadow: 0 0 16px var(--blue); transform: scale(1.15); }
+.mem-btn:disabled { opacity: 1; }

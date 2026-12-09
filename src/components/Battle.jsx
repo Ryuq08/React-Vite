@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { QUESTS } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
+import { pickGame } from '../lib/minigames.js'
+import MiniGame from './MiniGame.jsx'
 
 const SCAN_MS = 1500 // วงกลม SCAN อยู่นานเท่านี้ ถ้าไม่คลิกถือว่าพลาด
 
@@ -14,6 +16,8 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
   const [scanned, setScanned] = useState(false) // สแกนสำเร็จแล้ว = เห็นจุดอ่อน
   const [scanLocked, setScanLocked] = useState(false) // สแกนพลาด = ล็อกจนกว่าจะผ่าน 1 เทิร์น
   const [target, setTarget] = useState(null) // ตำแหน่งวงกลม SCAN (%)
+  const [game, setGame] = useState(null) // มินิเกมที่กำลังเล่น { name, quest }
+  const lastGame = useRef(null) // กันสุ่มได้เกมเดิมติดกัน
 
   const skills = QUESTS.filter((q) => done.includes(q.id) && !used.includes(q.id) && q.skill.type !== 'passive')
 
@@ -24,10 +28,23 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
     return () => clearTimeout(timer)
   }, [box])
 
+  // สกิลที่ทำดาเมจ (ยกเว้น PUNCH) ต้องเล่นมินิเกมก่อน ผลเป็นตัวคูณดาเมจ
   function act(quest) {
     if (state.result) return
-    const next = playerTurn(state, quest, boss, level)
+    const t = quest.skill.type
+    if (quest.id !== PUNCH.id && (t === 'attack' || t === 'weaken')) {
+      lastGame.current = pickGame(lastGame.current)
+      setGame({ name: lastGame.current, quest })
+      setBox('game')
+      return
+    }
+    applyTurn(quest)
+  }
+
+  function applyTurn(quest, bonus = 1) {
+    const next = playerTurn(state, quest, boss, level, bonus)
     setState(next)
+    setGame(null)
     setBox('log')
     setScanLocked(false) // ผ่านไป 1 เทิร์นแล้ว สแกนใหม่ได้
     if (quest.id !== PUNCH.id) onUse(quest.id)
@@ -83,6 +100,10 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
           </div>
         )}
 
+        {box === 'game' && (
+          <MiniGame key={state.log.length} game={game.name} level={level} onDone={(mult) => applyTurn(game.quest, mult)} />
+        )}
+
         {box === 'scan' && (
           <>
             <p className="box-hint">* คลิกวงกลมให้ทัน!</p>
@@ -123,9 +144,9 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
       </div>
 
       <div className="battle-menu">
-        <button disabled={!!state.result || box === 'scan'} onClick={() => setBox('skills')}>⚔️ SKILL</button>
-        <button disabled={!!state.result || box === 'scan'} onClick={() => act(PUNCH)}>👊 PUNCH</button>
-        <button disabled={!!state.result || box === 'scan' || scanLocked || scanned} onClick={startScan}>
+        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}>⚔️ SKILL</button>
+        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}>👊 PUNCH</button>
+        <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={startScan}>
           🔍 SCAN{scanned ? ' ✓' : ''}
         </button>
       </div>
