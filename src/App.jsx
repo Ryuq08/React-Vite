@@ -86,6 +86,16 @@ export default function App() {
           LV.{level} · {titleForLevel(level)} ·{' '}
           {level === MAX_LEVEL ? 'MAX' : `EXP ${player.exp % EXP_PER_LEVEL}/${EXP_PER_LEVEL}`}
         </p>
+        <div
+          className="exp-bar"
+          role="progressbar"
+          aria-label="EXP"
+          aria-valuemin={0}
+          aria-valuemax={EXP_PER_LEVEL}
+          aria-valuenow={level === MAX_LEVEL ? EXP_PER_LEVEL : player.exp % EXP_PER_LEVEL}
+        >
+          <div style={{ width: `${level === MAX_LEVEL ? 100 : ((player.exp % EXP_PER_LEVEL) / EXP_PER_LEVEL) * 100}%` }} />
+        </div>
         <h1>MoodQuest</h1>
         <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
         {import.meta.env.DEV && (
