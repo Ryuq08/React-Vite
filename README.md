@@ -34,6 +34,8 @@ npm run dev
 - `src/components/QuestList.jsx` — รายการเควสพร้อมปุ่มเช็ค
 - `src/lib/battle.js` — ตรรกะการต่อสู้ turn-based
 - `src/components/Battle.jsx` — หน้าต่อสู้
+- `src/lib/stats.js` — คำนวณสถิติ 7 วัน
+- `src/components/Stats.jsx` — หน้าสถิติ (แท็บ "สถิติ")
 - `src/index.css` — สีและสไตล์ทั้งหมด
 
 ## แผน
@@ -44,7 +46,7 @@ npm run dev
 4. [x] ระบบบอส
 5. [x] เควส / สกิล
 6. [x] ต่อสู้แบบ turn-based
-7. [ ] สถิติรายสัปดาห์ + ตกแต่งดีไซน์
+7. [ ] สถิติรายสัปดาห์ (เสร็จแล้ว) + ตกแต่งดีไซน์
 
 ## กติกาเกม
 
