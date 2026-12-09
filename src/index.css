@@ -122,3 +122,24 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .battle-end .lose { color: #ff6b6b; }
 .battle-end button { background: var(--blue); color: #fff; padding: 8px 20px; }
 .used { color: #ff6b6b; font-style: normal; }
+
+/* แท็บ */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.tabs button { background: transparent; color: var(--muted); padding: 10px 18px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button.active { color: var(--text); border-bottom-color: var(--blue); }
+
+/* สถิติ */
+.stats h2 { margin-top: 0; }
+.stats h3 { font-size: 0.9rem; color: var(--muted); margin: 28px 0 12px; }
+.stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.stat-card { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: grid; gap: 4px; }
+.stat-num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 0.75rem; color: var(--muted); }
+.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 16px 12px 8px; }
+.chart-col { display: grid; justify-items: center; gap: 4px; }
+.chart-val { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); height: 1em; }
+.chart-track { width: 100%; max-width: 36px; height: 140px; background: var(--bg); display: flex; align-items: flex-end; }
+.chart-bar { width: 100%; height: var(--h); background: linear-gradient(0deg, var(--blue), color-mix(in srgb, var(--blue), #ff6b6b var(--h))); transition: height 0.4s; }
+.chart-label { font-size: 0.75rem; color: var(--muted); }
+.chart-mark { height: 1.2em; font-size: 0.9rem; }
+.chart-note { font-size: 0.75rem; color: var(--muted); }

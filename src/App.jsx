@@ -3,6 +3,7 @@ import Journal from './components/Journal.jsx'
 import BossCard from './components/BossCard.jsx'
 import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
+import Stats from './components/Stats.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
 import {
@@ -16,6 +17,12 @@ function todayBattle(saved, now = new Date()) {
   return saved?.date === date ? saved : { date, used: [], won: false }
 }
 
+// ประวัติรายวันไว้ทำสถิติ: history[วันที่] = { quests, won }
+function withHistory(p, changes) {
+  const key = new Date().toDateString()
+  return { ...p, history: { ...p.history, [key]: { quests: 0, won: false, ...p.history?.[key], ...changes } } }
+}
+
 export default function App() {
   // ข้อมูลหลักเก็บที่ App เพราะหลาย component ใช้ร่วมกัน (บอส, เควส, บันทึก และขั้น 6 ต่อสู้)
   // ถ้าปิดหน้าไประหว่าง AI วิเคราะห์ ให้ขึ้นปุ่ม "ลองใหม่" แทนที่จะค้าง
@@ -24,6 +31,7 @@ export default function App() {
   )
   const [player, setPlayer] = useState(loadPlayer)
   const [fighting, setFighting] = useState(false)
+  const [tab, setTab] = useState('today')
 
   useEffect(() => saveEntries(entries), [entries])
   useEffect(() => savePlayer(player), [player])
@@ -38,11 +46,11 @@ export default function App() {
     setPlayer((p) => {
       const q = todayProgress(p.quests)
       const isDone = q.done.includes(id)
-      return {
-        ...p,
-        exp: Math.max(0, p.exp + (isDone ? -EXP_PER_QUEST : EXP_PER_QUEST)),
-        quests: { ...q, done: isDone ? q.done.filter((d) => d !== id) : [...q.done, id] },
-      }
+      const done = isDone ? q.done.filter((d) => d !== id) : [...q.done, id]
+      return withHistory(
+        { ...p, exp: Math.max(0, p.exp + (isDone ? -EXP_PER_QUEST : EXP_PER_QUEST)), quests: { ...q, done } },
+        { quests: done.length },
+      )
     })
   }
 
@@ -54,7 +62,9 @@ export default function App() {
   }
 
   function winBattle() {
-    setPlayer((p) => ({ ...p, exp: p.exp + EXP_PER_WIN, battle: { ...todayBattle(p.battle), won: true } }))
+    setPlayer((p) =>
+      withHistory({ ...p, exp: p.exp + EXP_PER_WIN, battle: { ...todayBattle(p.battle), won: true } }, { won: true }),
+    )
   }
 
   return (
@@ -67,7 +77,13 @@ export default function App() {
         <h1>MoodQuest</h1>
         <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
       </header>
-      {fighting && boss && !boss.rest ? (
+      <nav className="tabs" aria-label="เมนู">
+        <button className={tab === 'today' ? 'active' : ''} onClick={() => setTab('today')}>วันนี้</button>
+        <button className={tab === 'stats' ? 'active' : ''} onClick={() => setTab('stats')}>สถิติ</button>
+      </nav>
+      {tab === 'stats' ? (
+        <Stats entries={entries} history={player.history} />
+      ) : fighting && boss && !boss.rest ? (
         <Battle
           boss={boss}
           level={level}
@@ -80,8 +96,12 @@ export default function App() {
       ) : (
         <BossCard boss={boss} defeated={battle.won} onFight={() => setFighting(true)} />
       )}
-      <QuestList done={quests.done} used={battle.used} onToggle={toggleQuest} />
-      <Journal entries={entries} setEntries={setEntries} />
+      {tab === 'today' && (
+        <>
+          <QuestList done={quests.done} used={battle.used} onToggle={toggleQuest} />
+          <Journal entries={entries} setEntries={setEntries} />
+        </>
+      )}
     </main>
   )
 }
