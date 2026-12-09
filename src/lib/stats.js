@@ -1,17 +1,21 @@
-// สถิติ 7 วันล่าสุด (รวมวันนี้)
+// สถิติสัปดาห์นี้ (จันทร์ถึงอาทิตย์)
 // entries = บันทึกทั้งหมด, history = { [วันที่]: { quests: จำนวนเควส, won: ชนะบอสไหม } }
 import { EXP_PER_QUEST, EXP_PER_WIN } from './quests.js'
 
 export function weekStats(entries, history = {}, now = new Date()) {
   const days = []
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(now)
-    d.setDate(d.getDate() - i)
+  const monday = new Date(now)
+  monday.setDate(now.getDate() - ((now.getDay() + 6) % 7)) // getDay(): อาทิตย์ = 0 เลยต้องเลื่อนให้จันทร์ = 0
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday)
+    d.setDate(monday.getDate() + i)
     const key = d.toDateString()
     const moods = entries.filter((e) => e.mood && new Date(e.createdAt).toDateString() === key).map((e) => e.mood)
     days.push({
       key,
       label: d.toLocaleDateString('th-TH', { weekday: 'short' }),
+      date: d.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }),
+      future: d > now,
       // ความเครียดเฉลี่ยของวัน (null = วันนั้นไม่ได้เขียนบันทึก)
       stress: moods.length ? Math.round(moods.reduce((sum, m) => sum + m.stress, 0) / moods.length) : null,
       moods,
