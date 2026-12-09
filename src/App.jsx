@@ -67,6 +67,18 @@ export default function App() {
     )
   }
 
+  // ปุ่มทดสอบ (เฉพาะ npm run dev): ล้างเควส/บอสวันนี้ และคืน EXP ที่ได้วันนี้
+  function resetToday() {
+    setFighting(false)
+    setPlayer((p) => {
+      const today = new Date().toDateString()
+      const gained = todayProgress(p.quests).done.length * EXP_PER_QUEST + (todayBattle(p.battle).won ? EXP_PER_WIN : 0)
+      const history = { ...p.history }
+      delete history[today]
+      return { ...p, exp: Math.max(0, p.exp - gained), quests: null, battle: null, history }
+    })
+  }
+
   return (
     <main className="app">
       <header className="app-header">
@@ -76,6 +88,9 @@ export default function App() {
         </p>
         <h1>MoodQuest</h1>
         <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
+        {import.meta.env.DEV && (
+          <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตวันนี้ (dev)</button>
+        )}
       </header>
       <nav className="tabs" aria-label="เมนู">
         <button className={tab === 'today' ? 'active' : ''} onClick={() => setTab('today')}>วันนี้</button>
