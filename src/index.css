@@ -143,3 +143,13 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .chart-label { font-size: 0.75rem; color: var(--muted); }
 .chart-mark { height: 1.2em; font-size: 0.9rem; }
 .chart-note { font-size: 0.75rem; color: var(--muted); }
+
+/* ตารางสถิติ */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.stats-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--panel); }
+.stats-table th, .stats-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; white-space: nowrap; }
+.stats-table th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 0.75rem; }
+.stats-table .num { text-align: right; font-family: ui-monospace, monospace; }
+.stats-table tbody tr:hover { background: color-mix(in srgb, var(--blue), transparent 90%); }
+.stats-table tr.future { color: var(--muted); opacity: 0.5; }
+.stats-table tfoot td { background: var(--bg); font-weight: 700; color: var(--blue); }
