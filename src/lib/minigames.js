@@ -3,7 +3,7 @@ export const CRIT = 1.5
 export const NORMAL = 1
 export const MISS = 0.8
 
-export const GAMES = ['breath', 'catch', 'memory']
+export const GAMES = ['breath', 'catch', 'memory', 'riddle']
 
 // สุ่มเกมใหม่ที่ไม่ซ้ำกับครั้งก่อน
 export function pickGame(last, rand = Math.random) {

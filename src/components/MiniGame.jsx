@@ -3,9 +3,11 @@ import {
   MISS, BREATH_MS, breathScore, GOOD_WORDS, BAD_WORDS, CATCH_MS, catchScore,
   MEMORY_ICONS, memoryLength, memoryScore, sample,
 } from '../lib/minigames.js'
+import { riddleLevel, riddleTime, riddleScore, pickRiddle } from '../lib/riddles.js'
+import { loadSeenRiddles, saveSeenRiddles } from '../lib/storage.js'
 
 // มินิเกมในกล่องกลางตอนใช้สกิลโจมตี: จบแล้วเรียก onDone(ตัวคูณดาเมจ) ครั้งเดียว
-export default function MiniGame({ game, level, onDone }) {
+export default function MiniGame({ game, level, streak, onDone }) {
   const doneRef = useRef(false)
   const onDoneRef = useRef(onDone)
   useEffect(() => { onDoneRef.current = onDone })
@@ -17,6 +19,7 @@ export default function MiniGame({ game, level, onDone }) {
   }, [])
   if (game === 'breath') return <Breath finish={finish} />
   if (game === 'catch') return <Catch finish={finish} />
+  if (game === 'riddle') return <Riddle finish={finish} lvl={riddleLevel(streak, level)} />
   return <Memory finish={finish} length={memoryLength(level)} />
 }
 
@@ -107,6 +110,36 @@ function Memory({ finish, length }) {
         {MEMORY_ICONS.map((icon) => (
           <button key={icon} className={lit === icon ? 'mem-btn lit' : 'mem-btn'} disabled={showing} onClick={() => click(icon)}>
             {icon}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// ปัญหาเชาว์: เลือกตอบ 3 ข้อ ตอบถูกในครึ่งเวลาแรก = คริติคอล
+function Riddle({ finish, lvl }) {
+  const limit = riddleTime(lvl)
+  const [r] = useState(() => {
+    const picked = pickRiddle(lvl, loadSeenRiddles())
+    saveSeenRiddles(picked.seen)
+    return picked
+  })
+  const start = useRef(0)
+  useEffect(() => {
+    start.current = performance.now()
+    const timer = setTimeout(() => finish(MISS), limit)
+    return () => clearTimeout(timer)
+  }, [finish, limit])
+  return (
+    <div className="mg">
+      <p className="box-hint">* ปัญหาเชาว์ ระดับ {lvl} · {limit / 1000} วิ</p>
+      <div className="riddle-timer" style={{ animationDuration: `${limit}ms` }} />
+      <p className="riddle-q">{r.q}</p>
+      <div className="riddle-choices">
+        {r.choices.map((c) => (
+          <button key={c} className="mg-btn" onClick={() => finish(riddleScore(c === r.answer, performance.now() - start.current, limit))}>
+            {c}
           </button>
         ))}
       </div>

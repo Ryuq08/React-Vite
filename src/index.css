@@ -209,3 +209,7 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .mem-btn { font-size: 1.8rem; padding: 6px 12px; transition: transform 0.1s; }
 .mem-btn.lit { background: var(--blue); box-shadow: 0 0 16px var(--blue); transform: scale(1.15); }
 .mem-btn:disabled { opacity: 1; }
+.riddle-timer { height: 4px; margin: 8px 0; background: var(--blue); transform-origin: left; animation: shrink linear forwards; }
+@keyframes shrink { to { transform: scaleX(0); } }
+.riddle-q { margin: 6px 0 12px; font-size: 1rem; }
+.riddle-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }

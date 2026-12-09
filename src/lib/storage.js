@@ -17,3 +17,7 @@ export const saveEntries = (entries) => save('moodquest.entries', entries)
 // player = { exp, quests: { date, done }, battle: { date, used, won }, history: { [date]: { quests, won } } }
 export const loadPlayer = () => load('moodquest.player', { exp: 0, quests: null })
 export const savePlayer = (player) => save('moodquest.player', player)
+
+// ปัญหาเชาว์ที่เล่นไปแล้ว (กันซ้ำจนกว่าจะเล่นครบระดับ)
+export const loadSeenRiddles = () => load('moodquest.riddlesSeen', [])
+export const saveSeenRiddles = (ids) => save('moodquest.riddlesSeen', ids)
