@@ -101,7 +101,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
         )}
 
         {box === 'game' && (
-          <MiniGame key={state.log.length} game={game.name} level={level} onDone={(mult) => applyTurn(game.quest, mult)} />
+          <MiniGame key={state.log.length} game={game.name} level={level} streak={boss.streak} onDone={(mult) => applyTurn(game.quest, mult)} />
         )}
 
         {box === 'scan' && (
