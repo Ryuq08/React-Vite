@@ -19,15 +19,25 @@ npm run dev
 ### ตั้งค่า Gemini API key
 
 1. ขอ key ฟรีที่ https://aistudio.google.com/apikey
-2. สร้างไฟล์ `.env` (ดูตัวอย่างใน `.env.example`) ใส่ `VITE_GEMINI_API_KEY=key ของเรา`
+2. สร้างไฟล์ `.env` (ดูตัวอย่างใน `.env.example`) ใส่ `GEMINI_API_KEY=key ของเรา`
 3. ห้าม commit ไฟล์ `.env` (อยู่ใน `.gitignore` แล้ว)
+
+key อยู่ฝั่ง server เท่านั้น: เว็บเรียก `/api/analyze` แล้ว server ถาม Gemini ต่อ (ตอน dev คือ `vite.config.js`, บนเว็บจริงคือ Vercel)
+
+### เอาขึ้นเว็บ (Vercel)
+
+1. สมัคร https://vercel.com ด้วยบัญชี GitHub แล้วกด **Add New → Project** เลือก repo นี้
+2. ใน **Environment Variables** ใส่ `GEMINI_API_KEY` = key ของเรา แล้วกด **Deploy**
+3. ทุกครั้งที่ merge เข้า `main` เว็บจะอัปเดตเอง
 
 ## โครงสร้าง
 
 - `src/App.jsx` — หน้าหลัก
 - `src/components/Journal.jsx` — หน้าเขียนบันทึก
 - `src/lib/storage.js` — บันทึก/อ่านข้อมูล (บันทึก, EXP, เควส) จาก localStorage
-- `src/lib/gemini.js` — ส่งบันทึกไปให้ Gemini วิเคราะห์อารมณ์
+- `src/lib/gemini.js` — ส่งบันทึกไปที่ `/api/analyze`
+- `src/lib/mood.js` — รายชื่ออารมณ์, prompt, อ่านผลจาก AI (ใช้ทั้งเว็บและ server)
+- `api/analyze.js` — server function ที่ถือ key แล้วเรียก Gemini
 - `src/lib/bosses.js` — ข้อมูลบอสและวิธีคำนวณบอสของวันนี้
 - `src/components/BossCard.jsx` — การ์ดบอสบนสุดของหน้า
 - `src/lib/quests.js` — เควส 9 อัน + สกิล + EXP/เลเวล
