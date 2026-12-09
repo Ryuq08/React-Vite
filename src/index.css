@@ -173,3 +173,15 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .battle-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .battle-menu button { background: #000; color: var(--blue); border: 2px solid var(--blue); padding: 12px 6px; font-family: inherit; font-weight: 700; letter-spacing: 0.08em; }
 .battle-menu button:hover:not(:disabled) { background: var(--blue); color: #000; }
+
+/* ปุ่มทดสอบ เห็นเฉพาะตอน npm run dev */
+.dev-reset {
+  margin-top: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  border: 1px dashed #888;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
