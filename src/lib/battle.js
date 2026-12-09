@@ -20,17 +20,19 @@ export function startBattle(boss, level, hasVitalFeast) {
 }
 
 // ผู้เล่นใช้สกิล 1 ครั้ง แล้วบอสตีกลับ (ถ้ายังไม่ตาย)
-export function playerTurn(state, quest, boss, level) {
+// bonus = ตัวคูณจากมินิเกม (1.5 คริติคอล / 1 ปกติ / 0.8 พลาด)
+export function playerTurn(state, quest, boss, level, bonus = 1) {
   const s = { ...state, log: [...state.log] }
   const { skill } = quest
   const mult = playerStats(level).damageMult * (s.clarity ? 1.5 : 1)
   const weak = quest.id === boss.weakTo
 
   if (skill.type === 'attack' || skill.type === 'weaken') {
-    const dmg = Math.round(skill.power * mult * (weak ? 2 : 1))
+    const dmg = Math.round(skill.power * mult * (weak ? 2 : 1) * bonus)
     s.bossHp = Math.max(0, s.bossHp - dmg)
     s.clarity = false
-    s.log.push(`ใช้ ${skill.name} โจมตี ${dmg}${weak ? ' — โดนจุดอ่อน! x2' : ''}`)
+    const note = bonus > 1 ? ' คริติคอล!' : bonus < 1 ? ' (พลาดนิดหน่อย)' : ''
+    s.log.push(`ใช้ ${skill.name} โจมตี ${dmg}${note}${weak ? ' — โดนจุดอ่อน! x2' : ''}`)
     if (skill.heal) {
       s.playerHp = Math.min(s.playerMax, s.playerHp + skill.heal)
       s.log.push(`ฟื้นเลือด ${skill.heal}`)
