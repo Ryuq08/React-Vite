@@ -1,75 +1,134 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { QUESTS } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 
-// หน้าต่อสู้: done = เควสที่ทำวันนี้, used = สกิลที่ใช้ไปแล้ววันนี้
-// onUse = บันทึกว่าใช้สกิลไปแล้ว (แพ้แล้วสู้ใหม่ สกิลนั้นก็หายไป), onEnd = จบการต่อสู้
+const SCAN_MS = 1500 // วงกลม SCAN อยู่นานเท่านี้ ถ้าไม่คลิกถือว่าพลาด
+
+// หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้, used = สกิลที่ใช้ไปแล้ววันนี้
+// onUse = บันทึกว่าใช้สกิลไปแล้ว (แพ้แล้วสู้ใหม่ สกิลนั้นก็หายไป)
 export default function Battle({ boss, level, done, used, onUse, onWin, onClose }) {
   const hasVitalFeast = done.includes('meal')
   const [state, setState] = useState(() => startBattle(boss, level, hasVitalFeast))
+  // box = สิ่งที่แสดงในกล่องกลาง: 'log' ข้อความต่อสู้, 'skills' รายการสกิล, 'scan' มินิเกม, 'info' ข้อมูลบอส
+  const [box, setBox] = useState('log')
+  const [scanned, setScanned] = useState(false) // สแกนสำเร็จแล้ว = เห็นจุดอ่อน
+  const [scanLocked, setScanLocked] = useState(false) // สแกนพลาด = ล็อกจนกว่าจะผ่าน 1 เทิร์น
+  const [target, setTarget] = useState(null) // ตำแหน่งวงกลม SCAN (%)
 
   const skills = QUESTS.filter((q) => done.includes(q.id) && !used.includes(q.id) && q.skill.type !== 'passive')
+
+  // วงกลม SCAN หายไปเองถ้าไม่คลิกทัน
+  useEffect(() => {
+    if (box !== 'scan') return
+    const timer = setTimeout(() => scanMiss(), SCAN_MS)
+    return () => clearTimeout(timer)
+  }, [box])
 
   function act(quest) {
     if (state.result) return
     const next = playerTurn(state, quest, boss, level)
     setState(next)
+    setBox('log')
+    setScanLocked(false) // ผ่านไป 1 เทิร์นแล้ว สแกนใหม่ได้
     if (quest.id !== PUNCH.id) onUse(quest.id)
     if (next.result === 'win') onWin()
   }
 
+  function startScan() {
+    setTarget({ left: 10 + Math.random() * 75, top: 15 + Math.random() * 60 })
+    setBox('scan')
+  }
+
+  function scanHit(e) {
+    e.stopPropagation() // ไม่ให้นับเป็นคลิกพลาดที่กล่อง
+    setScanned(true)
+    setBox('info')
+  }
+
+  function scanMiss() {
+    setScanLocked(true)
+    setState((s) => ({ ...s, log: [...s.log, 'สแกนพลาด! ลองใหม่เทิร์นหน้า'] }))
+    setBox('log')
+  }
+
   const pct = (hp, max) => `${(hp / max) * 100}%`
+  const isWeak = (q) => scanned && q.id === boss.weakTo
+  const weakQuest = QUESTS.find((q) => q.id === boss.weakTo)
 
   return (
-    <section className="battle boss-card" style={{ '--boss-color': boss.color }}>
-      <p className="boss-label">ต่อสู้ · {boss.rank.name}</p>
-
-      <div className="fighter">
-        <span className="boss-icon" aria-hidden="true">{boss.icon}</span>
-        <div className="fighter-bars">
-          <strong>{boss.name}</strong>
-          <div className="hp">
-            <div className="hp-bar"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
-            <span className="hp-num">{state.bossHp}/{boss.maxHp}</span>
-          </div>
-        </div>
+    <section className="battle-screen" style={{ '--boss-color': boss.color }}>
+      <div className="arena">
+        <span className="arena-boss" aria-hidden="true">{boss.icon}</span>
+        <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span></p>
+        <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
       </div>
 
-      <div className="fighter">
-        <span className="boss-icon" aria-hidden="true">🧑‍🎤</span>
-        <div className="fighter-bars">
-          <strong>
-            คุณ LV.{level}
-            {state.shieldTurns > 0 && ` 🛡️x${state.shieldTurns}`}
-            {state.clarity && ' ✨x1.5'}
-          </strong>
-          <div className="hp">
-            <div className="hp-bar"><div className="hp-fill player" style={{ width: pct(state.playerHp, state.playerMax) }} /></div>
-            <span className="hp-num">{state.playerHp}/{state.playerMax}</span>
+      <div className="battle-box" onClick={box === 'scan' ? scanMiss : undefined}>
+        {box === 'log' && (
+          <ol className="box-log" aria-live="polite">
+            {state.log.slice(-3).map((line, i) => <li key={state.log.length - 3 + i}>* {line}</li>)}
+          </ol>
+        )}
+
+        {box === 'skills' && (
+          <div className="box-skills">
+            {skills.length === 0 && <p className="box-empty">* ยังไม่มีสกิล ไปทำเควสก่อน</p>}
+            {skills.map((q) => (
+              <button key={q.id} className={isWeak(q) ? 'skill-btn weak' : 'skill-btn'} onClick={() => act(q)}>
+                <span>{q.icon} {q.skill.name}</span>
+                <small>{q.skill.desc}{isWeak(q) && ' · จุดอ่อน x2'}</small>
+              </button>
+            ))}
+            <button className="box-back" onClick={() => setBox('log')}>‹ กลับ</button>
           </div>
-        </div>
+        )}
+
+        {box === 'scan' && (
+          <>
+            <p className="box-hint">* คลิกวงกลมให้ทัน!</p>
+            <button
+              className="scan-target"
+              style={{ left: `${target.left}%`, top: `${target.top}%` }}
+              onClick={scanHit}
+              aria-label="เป้าสแกน"
+            />
+          </>
+        )}
+
+        {box === 'info' && (
+          <div className="box-log">
+            <p>* {boss.name} [{boss.rank.name}]</p>
+            <p>* HP {state.bossHp}/{boss.maxHp} · ATK {boss.atk}{boss.streak > 1 && ` · ติดกัน ${boss.streak} วัน`}</p>
+            <p>* จุดอ่อน: {weakQuest.skill.name} ({weakQuest.text})</p>
+            <button className="box-back" onClick={() => setBox('log')}>‹ ตกลง</button>
+          </div>
+        )}
+
+        {state.result && (
+          <div className="box-end">
+            <p className={state.result}>{state.result === 'win' ? '* ชนะ! +50 EXP 🏆' : '* แพ้... สกิลที่ใช้ไปแล้วหายไป'}</p>
+            <button onClick={onClose}>กลับ</button>
+          </div>
+        )}
       </div>
 
-      <ol className="battle-log" aria-live="polite">
-        {state.log.slice(-5).map((line, i) => <li key={state.log.length - 5 + i}>{line}</li>)}
-      </ol>
+      <div className="battle-status">
+        <span>คุณ</span>
+        <span>LV {level}</span>
+        <span>HP</span>
+        <div className="hp-bar"><div className="hp-fill player" style={{ width: pct(state.playerHp, state.playerMax) }} /></div>
+        <span className="hp-num">{state.playerHp}/{state.playerMax}</span>
+        {state.shieldTurns > 0 && <span>🛡️x{state.shieldTurns}</span>}
+        {state.clarity && <span>✨x1.5</span>}
+      </div>
 
-      {state.result ? (
-        <div className="battle-end">
-          <p className={state.result}>{state.result === 'win' ? 'ชนะ! +50 EXP 🏆' : 'แพ้... สกิลที่ใช้ไปแล้วหายไป'}</p>
-          <button onClick={onClose}>กลับ</button>
-        </div>
-      ) : (
-        <div className="skills">
-          {[...skills, PUNCH].map((q) => (
-            <button key={q.id} className={q.id === boss.weakTo ? 'skill-btn weak' : 'skill-btn'} onClick={() => act(q)}>
-              <span>{q.icon} {q.skill.name}</span>
-              <small>{q.skill.desc}{q.id === boss.weakTo && ' · จุดอ่อน x2'}</small>
-            </button>
-          ))}
-          <button className="flee" onClick={onClose}>หนี</button>
-        </div>
-      )}
+      <div className="battle-menu">
+        <button disabled={!!state.result || box === 'scan'} onClick={() => setBox('skills')}>⚔️ SKILL</button>
+        <button disabled={!!state.result || box === 'scan'} onClick={() => act(PUNCH)}>👊 PUNCH</button>
+        <button disabled={!!state.result || box === 'scan' || scanLocked || scanned} onClick={startScan}>
+          🔍 SCAN{scanned ? ' ✓' : ''}
+        </button>
+      </div>
     </section>
   )
 }
