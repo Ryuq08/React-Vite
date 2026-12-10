@@ -11,6 +11,9 @@ create table if not exists public.saves (
 -- เปิด Row Level Security: ถ้าไม่มี policy ใครก็อ่าน/เขียนไม่ได้
 alter table public.saves enable row level security;
 
+-- โปรเจกต์ Supabase ใหม่ไม่เปิดตารางให้ Data API เอง ต้อง grant ให้คนที่ล็อกอิน (RLS ข้างล่างยังจำกัดแค่แถวของตัวเอง)
+grant select, insert, update on public.saves to authenticated;
+
 -- ให้แต่ละคนเห็นและแก้ได้เฉพาะแถวของตัวเอง
 drop policy if exists "read own save" on public.saves;
 create policy "read own save" on public.saves
