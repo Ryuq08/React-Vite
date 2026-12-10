@@ -30,3 +30,8 @@ export const THEMES = [
 ]
 export const loadTheme = () => load('moodquest.theme', 'day')
 export const saveTheme = (theme) => save('moodquest.theme', theme)
+
+// ออกจากระบบ: ล้างเซฟในเครื่อง คนต่อไปที่ล็อกอินเครื่องนี้จะได้ไม่เห็นข้อมูลเรา
+export function clearLocalSave() {
+  for (const k of ['moodquest.entries', 'moodquest.player', 'moodquest.riddlesSeen']) localStorage.removeItem(k)
+}

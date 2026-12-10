@@ -5,8 +5,23 @@ import { buildPrompt, parseMood } from '../src/lib/mood.js'
 
 const MAX_TEXT = 2000 // กันคนส่งข้อความยาว ๆ มาเปลือง quota
 
+// ตั้ง Supabase แล้ว = ต้องล็อกอินก่อนถึงใช้ AI ได้ (กันคนนอกมาใช้ quota Gemini ของเรา)
+export async function isLoggedIn(authHeader, env) {
+  const url = env.VITE_SUPABASE_URL
+  const key = env.VITE_SUPABASE_PUBLISHABLE_KEY
+  if (!url || !key) return true // ยังไม่ได้ตั้ง Supabase ปล่อยผ่านเหมือนเดิม
+  if (!authHeader?.startsWith('Bearer ')) return false
+  try {
+    const res = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: authHeader } })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
 // คืน { status, body } เพื่อให้ใช้ได้ทั้งบน Vercel และใน dev server
-export async function analyzeText(text, env) {
+export async function analyzeText(text, env, authHeader) {
+  if (!(await isLoggedIn(authHeader, env))) return { status: 401, body: { error: 'ต้องเข้าสู่ระบบก่อน' } }
   const key = env.GEMINI_API_KEY
   if (!key) return { status: 500, body: { error: 'server ยังไม่ได้ตั้ง GEMINI_API_KEY' } }
   if (typeof text !== 'string' || !text.trim() || text.length > MAX_TEXT) {
@@ -40,6 +55,6 @@ export async function analyzeText(text, env) {
 
 export async function POST(request) {
   const { text } = await request.json().catch(() => ({}))
-  const { status, body } = await analyzeText(text, process.env)
+  const { status, body } = await analyzeText(text, process.env, request.headers.get('authorization'))
   return Response.json(body, { status })
 }

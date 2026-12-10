@@ -23,7 +23,8 @@ function withHistory(p, changes) {
   return { ...p, history: { ...p.history, [key]: { quests: 0, won: false, ...p.history?.[key], ...changes } } }
 }
 
-export default function App() {
+// user/onSync/onSignOut/syncStatus มาจาก Root ตอนล็อกอิน (ไม่ได้ตั้ง Supabase = ไม่มี)
+export default function App({ user, onSync, onSignOut, syncStatus }) {
   // ข้อมูลหลักเก็บที่ App เพราะหลาย component ใช้ร่วมกัน (บอส, เควส, บันทึก และขั้น 6 ต่อสู้)
   // ถ้าปิดหน้าไประหว่าง AI วิเคราะห์ ให้ขึ้นปุ่ม "ลองใหม่" แทนที่จะค้าง
   const [entries, setEntries] = useState(() =>
@@ -36,6 +37,7 @@ export default function App() {
 
   useEffect(() => saveEntries(entries), [entries])
   useEffect(() => savePlayer(player), [player])
+  useEffect(() => onSync?.({ entries, player }), [entries, player, onSync])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     saveTheme(theme)
@@ -103,6 +105,15 @@ export default function App() {
         </div>
         <h1>MoodQuest</h1>
         <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
+        {user && (
+          <div className="account">
+            <span>{user.user_metadata?.name || user.email}</span>
+            <span className={`sync ${syncStatus}`} role="status">
+              {{ saving: 'กำลังบันทึก...', saved: 'บันทึกแล้ว', error: 'บันทึกไม่สำเร็จ' }[syncStatus]}
+            </span>
+            <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>
+          </div>
+        )}
         <div className="theme-picker" role="group" aria-label="ธีมสี">
           <span>ธีม</span>
           {THEMES.map((t) => (

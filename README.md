@@ -24,6 +24,17 @@ npm run dev
 
 key อยู่ฝั่ง server เท่านั้น: เว็บเรียก `/api/analyze` แล้ว server ถาม Gemini ต่อ (ตอน dev คือ `vite.config.js`, บนเว็บจริงคือ Vercel)
 
+### ตั้งค่าล็อกอิน (Supabase)
+
+ไม่ตั้งก็ได้ แอปจะเก็บข้อมูลในเครื่องเหมือนเดิม
+
+1. สร้าง project ที่ https://supabase.com แล้วกด **Connect** ก๊อป Project URL กับ publishable key
+2. ใส่ใน `.env` และใน Vercel: `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`
+3. **SQL Editor** → วางไฟล์ `supabase/schema.sql` → Run (สร้างตาราง `saves` + สิทธิ์ให้เห็นแค่ของตัวเอง)
+4. **Authentication → URL Configuration**: Site URL = ลิงก์ Vercel, เพิ่ม `http://localhost:5173` ใน Redirect URLs
+
+ตั้งแล้ว `/api/analyze` จะรับเฉพาะคนที่ล็อกอิน (กันคนนอกใช้ quota Gemini)
+
 ### เอาขึ้นเว็บ (Vercel)
 
 1. สมัคร https://vercel.com ด้วยบัญชี GitHub แล้วกด **Add New → Project** เลือก repo นี้
@@ -37,7 +48,11 @@ key อยู่ฝั่ง server เท่านั้น: เว็บเร
 - `src/lib/storage.js` — บันทึก/อ่านข้อมูล (บันทึก, EXP, เควส) จาก localStorage
 - `src/lib/gemini.js` — ส่งบันทึกไปที่ `/api/analyze`
 - `src/lib/mood.js` — รายชื่ออารมณ์, prompt, อ่านผลจาก AI (ใช้ทั้งเว็บและ server)
-- `api/analyze.js` — server function ที่ถือ key แล้วเรียก Gemini
+- `api/analyze.js` — server function ที่ถือ key แล้วเรียก Gemini (เช็คล็อกอินก่อน)
+- `src/Root.jsx` — เช็คล็อกอิน โหลด/บันทึกเซฟขึ้น Supabase
+- `src/components/Auth.jsx` — หน้าสมัคร / เข้าสู่ระบบ / ลืมรหัส
+- `src/lib/supabase.js` — เชื่อม Supabase
+- `supabase/schema.sql` — ตาราง + สิทธิ์ (รันใน SQL Editor)
 - `src/lib/bosses.js` — ข้อมูลบอสและวิธีคำนวณบอสของวันนี้
 - `src/components/BossCard.jsx` — การ์ดบอสบนสุดของหน้า
 - `src/lib/quests.js` — เควส 9 อัน + สกิล + EXP/เลเวล
