@@ -1,5 +1,5 @@
 /* ธีมสี 3 ชุด: เปลี่ยนแค่ตัวแปร ทั้งแอปเปลี่ยนตาม (ผู้เล่นเลือกเองได้ เก็บใน localStorage) */
-/* A · Midnight Quest (ค่าเริ่มต้น) */
+/* A · Midnight Quest (ค่าตัวแปรพื้นฐาน; ค่าเริ่มต้นของผู้เล่นคือ Cloud Day ตั้งใน storage.js) */
 :root {
   --bg: #0B0F1A;
   --panel: #141A2A;
@@ -25,7 +25,7 @@
   --primary: #8B5CF6; --primary-glow: rgba(139, 92, 246, 0.45); --on-primary: #FFFFFF;
   --accent: #22D3EE; --danger: #F43F5E; --ok: #34D399; --screen: #000000;
 }
-/* C · Cloud Day (โหมดสว่าง) */
+/* C · Cloud Day (โหมดสว่าง · ธีมเริ่มต้น) */
 [data-theme='day'] {
   --bg: #F4F6FA; --panel: #FFFFFF; --line: #DDE3EE; --text: #121826; --muted: #5B6478;
   --primary: #2F5BEA; --primary-glow: rgba(47, 91, 234, 0.25); --on-primary: #FFFFFF;

@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet" />
     <!-- ใส่ธีมก่อนหน้าเว็บโผล่ จะได้ไม่กะพริบเป็นสีอื่นแวบหนึ่ง -->
     <script>
-      try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('moodquest.theme')) || 'midnight' } catch {}
+      try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('moodquest.theme')) || 'day' } catch { document.documentElement.dataset.theme = 'day' }
     </script>
   </head>
   <body>

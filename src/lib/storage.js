@@ -28,5 +28,5 @@ export const THEMES = [
   { id: 'neon', name: 'Neon Arcade', swatch: '#8B5CF6' },
   { id: 'day', name: 'Cloud Day', swatch: '#F4F6FA' },
 ]
-export const loadTheme = () => load('moodquest.theme', 'midnight')
+export const loadTheme = () => load('moodquest.theme', 'day')
 export const saveTheme = (theme) => save('moodquest.theme', theme)
