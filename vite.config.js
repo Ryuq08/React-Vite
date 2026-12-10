@@ -12,7 +12,7 @@ function devApi(env) {
         for await (const chunk of req) raw += chunk
         let text
         try { text = JSON.parse(raw).text } catch { /* ไม่ใช่ JSON ให้ analyzeText ตอบ 400 */ }
-        const { status, body } = await analyzeText(text, env)
+        const { status, body } = await analyzeText(text, env, req.headers.authorization)
         res.statusCode = status
         res.setHeader('Content-Type', 'application/json')
         res.end(JSON.stringify(body))
