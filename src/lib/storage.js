@@ -21,3 +21,12 @@ export const savePlayer = (player) => save('moodquest.player', player)
 // ปัญหาเชาว์ที่เล่นไปแล้ว (กันซ้ำจนกว่าจะเล่นครบระดับ)
 export const loadSeenRiddles = () => load('moodquest.riddlesSeen', [])
 export const saveSeenRiddles = (ids) => save('moodquest.riddlesSeen', ids)
+
+// ธีมสีที่ผู้เล่นเลือก ('midnight' | 'neon' | 'day')
+export const THEMES = [
+  { id: 'midnight', name: 'Midnight Quest', swatch: '#4C7DFF' },
+  { id: 'neon', name: 'Neon Arcade', swatch: '#8B5CF6' },
+  { id: 'day', name: 'Cloud Day', swatch: '#F4F6FA' },
+]
+export const loadTheme = () => load('moodquest.theme', 'midnight')
+export const saveTheme = (theme) => save('moodquest.theme', theme)

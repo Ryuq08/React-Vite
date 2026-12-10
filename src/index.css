@@ -1,76 +1,98 @@
-/* โทนสี: น้ำเงิน ดำ เทา ขาว — เก็บเป็นตัวแปรไว้ แก้ที่เดียวเปลี่ยนทั้งแอป */
+/* ธีมสี 3 ชุด: เปลี่ยนแค่ตัวแปร ทั้งแอปเปลี่ยนตาม (ผู้เล่นเลือกเองได้ เก็บใน localStorage) */
+/* A · Midnight Quest (ค่าเริ่มต้น) */
 :root {
-  --bg: #07090f;
-  --panel: #10141f;
-  --line: #232a3b;
-  --text: #e8ecf4;
-  --muted: #8a93a8;
-  --blue: #3d7bff;
-  --blue-glow: rgba(61, 123, 255, 0.35);
-  font-family: system-ui, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+  --bg: #0B0F1A;
+  --panel: #141A2A;
+  --line: #26304A;
+  --text: #EAF0FF;
+  --muted: #93A0BD;
+  --primary: #4C7DFF;
+  --primary-glow: rgba(76, 125, 255, 0.35);
+  --on-primary: #FFFFFF;
+  --accent: #7CE0FF; /* EXP, ฟื้นเลือด */
+  --danger: #FF6B7A; /* HP บอส, error */
+  --ok: #5FD3A0;
+  --screen: #05070D; /* พื้นจอต่อสู้ */
+  --radius: 14px;
+  font-family: 'Noto Sans Thai', system-ui, 'Segoe UI', sans-serif;
   color: var(--text);
   background: var(--bg);
+  color-scheme: dark;
 }
+/* B · Neon Arcade */
+[data-theme='neon'] {
+  --bg: #07070C; --panel: #12121C; --line: #2A2A3D; --text: #F2F2F7; --muted: #9A9AB0;
+  --primary: #8B5CF6; --primary-glow: rgba(139, 92, 246, 0.45); --on-primary: #FFFFFF;
+  --accent: #22D3EE; --danger: #F43F5E; --ok: #34D399; --screen: #000000;
+}
+/* C · Cloud Day (โหมดสว่าง) */
+[data-theme='day'] {
+  --bg: #F4F6FA; --panel: #FFFFFF; --line: #DDE3EE; --text: #121826; --muted: #5B6478;
+  --primary: #2F5BEA; --primary-glow: rgba(47, 91, 234, 0.25); --on-primary: #FFFFFF;
+  --accent: #0E8F8E; --danger: #D9364F; --ok: #15803D; --screen: #121826;
+  color-scheme: light;
+}
+[data-theme='day'] .battle-screen { --text: #EAF0FF; --muted: #A3ADC2; --line: #33405E; }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background:
-  radial-gradient(circle at 15% 0%, rgba(61, 123, 255, 0.12), transparent 40%), var(--bg); }
+body { margin: 0; min-height: 100vh; transition: background-color 0.3s; background:
+  radial-gradient(circle at 15% 0%, var(--primary-glow), transparent 40%), var(--bg); }
 
 .app { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
 
-.app-header { border-left: 3px solid var(--blue); padding-left: 16px; margin-bottom: 32px; }
-.app-header h1 { margin: 4px 0; font-size: 2.6rem; letter-spacing: 0.04em; text-transform: uppercase; }
-.tag { margin: 0; font-size: 0.75rem; color: var(--blue); font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
+.app-header { border-left: 3px solid var(--primary); padding-left: 16px; margin-bottom: 32px; }
+h1, h2, .boss-name, .stat-num, .arena-name { font-family: Kanit, 'Noto Sans Thai', sans-serif; }
+.app-header h1 { margin: 4px 0; font-size: 2.6rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.tag { margin: 0; font-size: 0.75rem; color: var(--primary); font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
 .sub { margin: 0; color: var(--muted); }
 /* หลอด EXP แบบเกม: ขีดแบ่งทุก 10% */
 .exp-bar { position: relative; width: 260px; max-width: 100%; height: 10px; margin-top: 6px;
-  background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
-.exp-bar > div { height: 100%; background: linear-gradient(90deg, var(--blue), #7fb0ff);
-  box-shadow: 0 0 8px var(--blue-glow); transition: width 0.4s ease; }
+  background: var(--panel); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.exp-bar > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), var(--accent));
+  box-shadow: 0 0 8px var(--primary-glow); transition: width 0.4s ease; }
 .exp-bar::after { content: ''; position: absolute; inset: 0;
   background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--bg) calc(10% - 1px) 10%); }
 
-.journal-form { background: var(--panel); border: 1px solid var(--line); padding: 20px;
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+.journal-form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .journal-form label { display: block; font-weight: 600; margin-bottom: 10px; }
 textarea { width: 100%; resize: vertical; background: var(--bg); color: var(--text);
-  border: 1px solid var(--line); padding: 12px; font: inherit; }
-textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow); }
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: inherit; }
+textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
 
 .journal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
 .counter { color: var(--muted); font-size: 0.8rem; font-family: ui-monospace, monospace; }
 
 button { font: inherit; cursor: pointer; border: none; }
-button[type='submit'] { background: var(--blue); color: #fff; padding: 10px 24px; font-weight: 600; }
-button[type='submit']:hover:not(:disabled) { box-shadow: 0 0 18px var(--blue-glow); }
+button[type='submit'] { background: var(--primary); color: var(--on-primary); padding: 10px 24px; font-weight: 600; border-radius: 10px; min-height: 44px; }
+button[type='submit']:hover:not(:disabled) { box-shadow: 0 0 18px var(--primary-glow); }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.count { color: var(--blue); }
+h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+.count { color: var(--primary); }
 .empty { color: var(--muted); }
 
 .entries { list-style: none; padding: 0; display: grid; gap: 12px; }
-.entry { position: relative; background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; }
+.entry { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .entry time { font-size: 0.75rem; color: var(--muted); font-family: ui-monospace, monospace; }
 .entry p { margin: 6px 0 0; white-space: pre-wrap; line-height: 1.6; padding-right: 40px; }
 .delete { position: absolute; top: 10px; right: 10px; background: transparent; color: var(--muted); padding: 4px 8px; }
-.delete:hover { color: #ff6b6b; }
+.delete:hover { color: var(--danger); }
 
 /* ผลวิเคราะห์อารมณ์ */
 .mood { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px;
   margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
-.mood-emotion { background: var(--blue); color: #fff; padding: 2px 10px; font-size: 0.8rem; font-weight: 600; }
-.stress { height: 6px; background: var(--line); }
-.stress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), #ff6b6b); }
+.mood-emotion { background: var(--primary); color: var(--on-primary); padding: 2px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; }
+.stress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.stress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--danger)); }
 .stress-num { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
 .entry .mood-summary { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.9rem; padding-right: 0; }
 .entry .mood-status { color: var(--muted); font-size: 0.85rem; }
-.entry .mood-status.error { color: #ff6b6b; }
-.retry { background: transparent; color: var(--blue); text-decoration: underline; padding: 0; }
+.entry .mood-status.error { color: var(--danger); }
+.retry { background: transparent; color: var(--primary); text-decoration: underline; padding: 0; }
 
 /* การ์ดบอส */
-.boss-card { --boss-color: var(--blue); background: var(--panel); border: 1px solid var(--line);
+.boss-card { --boss-color: var(--primary); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   border-top: 3px solid var(--boss-color); padding: 18px 20px; margin-bottom: 24px;
   box-shadow: 0 -8px 30px -12px var(--boss-color); }
 .boss-label { margin: 0 0 10px; font-size: 0.75rem; color: var(--boss-color);
@@ -81,74 +103,80 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .boss-name { margin: 0; font-size: 1.4rem; color: var(--text); text-transform: none; letter-spacing: 0.02em; }
 .boss-desc { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 .hp { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
-.hp-bar { flex: 1; height: 10px; background: var(--bg); border: 1px solid var(--line); }
-.hp-fill { height: 100%; background: linear-gradient(90deg, #ff6b6b, var(--boss-color)); transition: width 0.4s; }
+.hp-bar { flex: 1; height: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.hp-fill { height: 100%; background: linear-gradient(90deg, var(--danger), var(--boss-color)); transition: width 0.4s; }
 .hp-num { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
 
 /* เควส */
 .quests { margin-bottom: 32px; }
 .quests h2 { margin-top: 0; }
 .quest-list { list-style: none; padding: 0; display: grid; gap: 8px; }
-.quest { background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; transition: border-color 0.2s; }
+.quest { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; transition: border-color 0.2s; }
 .quest label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.quest input { width: 18px; height: 18px; accent-color: var(--blue); }
+.quest input { width: 18px; height: 18px; accent-color: var(--primary); }
 .quest-icon { font-size: 1.2rem; }
 .quest-text { flex: 1; }
 .quest-exp { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
 .skill { margin: 4px 0 0 28px; font-size: 0.8rem; color: var(--muted); }
 .skill strong { color: var(--text); font-weight: 600; }
-.quest.done { border-color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
+.quest.done { border-color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
 .quest.done .quest-text { color: var(--muted); text-decoration: line-through; }
-.quest.done .skill strong { color: var(--blue); }
-.quest.done .quest-exp { color: var(--blue); }
+.quest.done .skill strong { color: var(--primary); }
+.quest.done .quest-exp { color: var(--primary); }
 
 /* ต่อสู้ */
 .rank { color: var(--text); }
-.streak { color: #ff6b6b; }
-.fight { margin-top: 16px; width: 100%; background: var(--boss-color); color: var(--bg); padding: 12px; font-weight: 700; letter-spacing: 0.05em; }
+.streak { color: var(--danger); }
+.fight { margin-top: 16px; width: 100%; min-height: 46px; border-radius: 12px; background: var(--primary); color: var(--on-primary); padding: 12px; font-weight: 700; letter-spacing: 0.05em; }
 .fight:hover { filter: brightness(1.15); }
 .boss-card.defeated { opacity: 0.6; }
-.boss-defeated { margin: 14px 0 0; color: var(--blue); font-weight: 600; }
-.hp-fill.player { background: linear-gradient(90deg, var(--blue), #5fd3a0); }
+.boss-defeated { margin: 14px 0 0; color: var(--primary); font-weight: 600; }
+.hp-fill.player { background: linear-gradient(90deg, var(--primary), var(--ok)); }
 .skill-btn { display: grid; gap: 2px; text-align: left; background: var(--bg); color: var(--text); border: 1px solid var(--line); padding: 10px; }
 .skill-btn small { color: var(--muted); font-size: 0.72rem; }
 .skill-btn:hover { border-color: var(--boss-color); }
 .skill-btn.weak { border-color: var(--boss-color); box-shadow: 0 0 12px -4px var(--boss-color); }
-.used { color: #ff6b6b; font-style: normal; }
+.used { color: var(--danger); font-style: normal; }
 
 /* แท็บ */
 .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
 .tabs button { background: transparent; color: var(--muted); padding: 10px 18px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs button.active { color: var(--text); border-bottom-color: var(--blue); }
+.tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
+
+/* เลือกธีม */
+.theme-picker { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+.theme-picker span { font-size: 0.8rem; color: var(--muted); }
+.theme-dot { width: 40px; height: 40px; border-radius: 50%; padding: 0; border: 2px solid var(--line); background: var(--swatch); }
+.theme-dot[aria-pressed='true'] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg) inset; }
 
 /* สถิติ */
 .stats h2 { margin-top: 0; }
 .stats h3 { font-size: 0.9rem; color: var(--muted); margin: 28px 0 12px; }
 .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.stat-card { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: grid; gap: 4px; }
+.stat-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 4px; }
 .stat-num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
 .stat-label { font-size: 0.75rem; color: var(--muted); }
-.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 16px 12px 8px; }
+.chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 12px 8px; }
 .chart-col { display: grid; justify-items: center; gap: 4px; }
 .chart-val { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); height: 1em; }
 .chart-track { width: 100%; max-width: 36px; height: 140px; background: var(--bg); display: flex; align-items: flex-end; }
-.chart-bar { width: 100%; height: var(--h); background: linear-gradient(0deg, var(--blue), color-mix(in srgb, var(--blue), #ff6b6b var(--h))); transition: height 0.4s; }
+.chart-bar { width: 100%; height: var(--h); background: linear-gradient(0deg, var(--primary), color-mix(in srgb, var(--primary), var(--danger) var(--h))); transition: height 0.4s; }
 .chart-label { font-size: 0.75rem; color: var(--muted); }
 .chart-mark { height: 1.2em; font-size: 0.9rem; }
 .chart-note { font-size: 0.75rem; color: var(--muted); }
 
 /* ตารางสถิติ */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .stats-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--panel); }
 .stats-table th, .stats-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; white-space: nowrap; }
 .stats-table th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 0.75rem; }
 .stats-table .num { text-align: right; font-family: ui-monospace, monospace; }
-.stats-table tbody tr:hover { background: color-mix(in srgb, var(--blue), transparent 90%); }
+.stats-table tbody tr:hover { background: color-mix(in srgb, var(--primary), transparent 90%); }
 .stats-table tr.future { color: var(--muted); opacity: 0.5; }
-.stats-table tfoot td { background: var(--bg); font-weight: 700; color: var(--blue); }
+.stats-table tfoot td { background: var(--bg); font-weight: 700; color: var(--primary); }
 
 /* หน้าจอต่อสู้ retro */
-.battle-screen { background: #000; border: 3px solid var(--blue); padding: 20px; margin-bottom: 24px; font-family: ui-monospace, monospace; }
+.battle-screen { background: var(--screen); border: 3px solid var(--primary); padding: 20px; margin-bottom: 24px; font-family: ui-monospace, monospace; }
 .arena { text-align: center; padding: 12px 0 20px; }
 .arena-boss { display: block; font-size: 6rem; line-height: 1; animation: float 3s ease-in-out infinite; }
 .arena-name { margin: 10px 0 6px; color: var(--text); font-weight: 700; }
@@ -161,32 +189,32 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 .box-log p { margin: 0; }
 .box-hint, .box-empty { margin: 0; color: var(--muted); }
 .box-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
-.skill-btn { display: grid; gap: 2px; text-align: left; background: #000; color: var(--text); border: 1px solid var(--line); padding: 8px 10px; font-family: inherit; }
+.skill-btn { display: grid; gap: 2px; text-align: left; background: var(--screen); color: var(--text); border: 1px solid var(--line); padding: 8px 10px; font-family: inherit; }
 .skill-btn small { color: var(--muted); font-size: 0.72rem; }
-.skill-btn:hover { border-color: var(--blue); }
+.skill-btn:hover { border-color: var(--primary); }
 .skill-btn.weak { border-color: var(--boss-color); box-shadow: 0 0 12px -2px var(--boss-color); }
 .box-back { background: transparent; color: var(--muted); font-family: inherit; text-align: left; padding: 6px 0; }
 .box-back:hover { color: var(--text); }
 .scan-target { position: absolute; width: 36px; height: 36px; border-radius: 50%; padding: 0;
-  background: transparent; border: 3px solid var(--blue); box-shadow: 0 0 12px var(--blue); transform: translate(-50%, -50%); }
+  background: transparent; border: 3px solid var(--primary); box-shadow: 0 0 12px var(--primary); transform: translate(-50%, -50%); }
 .box-end { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
 .box-end p { margin: 0; font-weight: 700; }
-.box-end .win { color: #5fd3a0; }
-.box-end .lose { color: #ff6b6b; }
-.box-end button { background: var(--blue); color: #fff; padding: 6px 18px; font-family: inherit; }
+.box-end .win { color: var(--ok); }
+.box-end .lose { color: var(--danger); }
+.box-end button { background: var(--primary); color: var(--on-primary); padding: 6px 18px; font-family: inherit; }
 
 .battle-status { display: flex; align-items: center; gap: 12px; margin: 14px 0; color: var(--text); font-size: 0.9rem; }
 .battle-status .hp-bar { flex: 1; max-width: 160px; height: 12px; }
 .battle-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.battle-menu button { background: #000; color: var(--blue); border: 2px solid var(--blue); padding: 12px 6px; font-family: inherit; font-weight: 700; letter-spacing: 0.08em; }
-.battle-menu button:hover:not(:disabled) { background: var(--blue); color: #000; }
+.battle-menu button { background: var(--screen); color: var(--primary); border: 2px solid var(--primary); padding: 12px 6px; font-family: inherit; font-weight: 700; letter-spacing: 0.08em; }
+.battle-menu button:hover:not(:disabled) { background: var(--primary); color: var(--screen); }
 
 /* ปุ่มทดสอบ เห็นเฉพาะตอน npm run dev */
 .dev-reset {
   margin-top: 8px;
   padding: 4px 10px;
   font-size: 0.8rem;
-  border: 1px dashed #888;
+  border: 1px dashed var(--muted);
   border-radius: 6px;
   background: transparent;
   color: inherit;
@@ -196,20 +224,20 @@ h2 { margin-top: 40px; font-size: 1rem; text-transform: uppercase; letter-spacin
 /* มินิเกมในกล่องต่อสู้ */
 .mg { position: relative; min-height: 130px; color: var(--text); }
 .mg-breath { display: grid; justify-items: center; gap: 10px; }
-.breath-circle { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--blue);
-  box-shadow: 0 0 16px var(--blue-glow); animation: breathe linear infinite; }
+.breath-circle { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--primary);
+  box-shadow: 0 0 16px var(--primary-glow); animation: breathe linear infinite; }
 @keyframes breathe { 0%, 100% { transform: scale(0.3); } 50% { transform: scale(1); } }
-.mg-btn, .word, .mem-btn { background: #000; color: var(--text); border: 2px solid var(--blue); font-family: inherit; padding: 6px 16px; }
-.mg-btn:hover, .mem-btn:hover:not(:disabled) { background: var(--blue); color: #000; }
+.mg-btn, .word, .mem-btn { background: var(--screen); color: var(--text); border: 2px solid var(--primary); font-family: inherit; padding: 6px 16px; }
+.mg-btn:hover, .mem-btn:hover:not(:disabled) { background: var(--primary); color: var(--screen); }
 .mg-catch { min-height: 160px; }
 .word { position: absolute; transform: translate(-50%, -50%); border-color: var(--line); padding: 4px 10px; animation: drift 2s ease-in-out infinite; }
 @keyframes drift { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
-.word.caught { border-color: #5fd3a0; color: #5fd3a0; }
+.word.caught { border-color: var(--ok); color: var(--ok); }
 .memory-row { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
 .mem-btn { font-size: 1.8rem; padding: 6px 12px; transition: transform 0.1s; }
-.mem-btn.lit { background: var(--blue); box-shadow: 0 0 16px var(--blue); transform: scale(1.15); }
+.mem-btn.lit { background: var(--primary); box-shadow: 0 0 16px var(--primary); transform: scale(1.15); }
 .mem-btn:disabled { opacity: 1; }
-.riddle-timer { height: 4px; margin: 8px 0; background: var(--blue); transform-origin: left; animation: shrink linear forwards; }
+.riddle-timer { height: 4px; margin: 8px 0; background: var(--primary); transform-origin: left; animation: shrink linear forwards; }
 @keyframes shrink { to { transform: scaleX(0); } }
 .riddle-q { margin: 6px 0 12px; font-size: 1rem; }
 .riddle-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }

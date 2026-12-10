@@ -4,7 +4,7 @@ import BossCard from './components/BossCard.jsx'
 import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
 import Stats from './components/Stats.jsx'
-import { loadEntries, saveEntries, loadPlayer, savePlayer } from './lib/storage.js'
+import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
 import {
   todayProgress, levelFromExp, titleForLevel,
@@ -32,9 +32,14 @@ export default function App() {
   const [player, setPlayer] = useState(loadPlayer)
   const [fighting, setFighting] = useState(false)
   const [tab, setTab] = useState('today')
+  const [theme, setTheme] = useState(loadTheme)
 
   useEffect(() => saveEntries(entries), [entries])
   useEffect(() => savePlayer(player), [player])
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    saveTheme(theme)
+  }, [theme])
 
   const quests = todayProgress(player.quests)
   const battle = todayBattle(player.battle)
@@ -98,6 +103,20 @@ export default function App() {
         </div>
         <h1>MoodQuest</h1>
         <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
+        <div className="theme-picker" role="group" aria-label="ธีมสี">
+          <span>ธีม</span>
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              className="theme-dot"
+              style={{ '--swatch': t.swatch }}
+              aria-label={t.name}
+              aria-pressed={theme === t.id}
+              title={t.name}
+              onClick={() => setTheme(t.id)}
+            />
+          ))}
+        </div>
         {import.meta.env.DEV && (
           <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตวันนี้ (dev)</button>
         )}
