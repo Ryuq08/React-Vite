@@ -32,18 +32,18 @@ export const BOSSES = {
   ],
   รู้สึกผิด: [
     { name: 'Chain of Regret', icon: '⛓️', color: '#8f8f9e', desc: 'โซ่ที่ลากเรื่องเก่าตามมาไม่ยอมปล่อย' },
-    { name: 'Guilt Crow', icon: '🐦‍⬛', color: '#5e5a6e', desc: 'อีกาที่เกาะไหล่ คอยย้ำเรื่องที่พลาดไป' },
+    { name: 'Guilt Crow', icon: '🐦‍⬛', sprite: '/bosses/guilt-crow.png', color: '#5e5a6e', desc: 'อีกาที่เกาะไหล่ คอยย้ำเรื่องที่พลาดไป' },
   ],
   หมดไฟ: [
-    { name: 'Ash Husk', icon: '🪫', color: '#9a8f86', desc: 'ร่างเถ้าถ่านที่ไฟข้างในดับไปแล้ว' },
-    { name: 'Burnout Candle', icon: '🕯️', color: '#d9a25f', desc: 'เทียนที่จุดสองหัวจนละลายหมด' },
+    { name: 'Ash Husk', icon: '🪫', sprite: '/bosses/ash-husk.png', color: '#9a8f86', desc: 'ร่างเถ้าถ่านที่ไฟข้างในดับไปแล้ว' },
+    { name: 'Burnout Candle', icon: '🕯️', sprite: '/bosses/burnout-candle.png', color: '#d9a25f', desc: 'เทียนที่จุดสองหัวจนละลายหมด' },
   ],
   กดดัน: [
-    { name: 'Pressure Titan', icon: '🗜️', color: '#a6606b', desc: 'ยักษ์ที่บีบจากทุกทิศจนหายใจไม่ออก' },
-    { name: 'Clock Tyrant', icon: '⏰', color: '#c76b5a', desc: 'ทรราชนาฬิกาที่เร่งให้เร็วขึ้นทุกวินาที' },
+    { name: 'Pressure Titan', icon: '🗜️', sprite: '/bosses/pressure-titan.png', color: '#a6606b', desc: 'ยักษ์ที่บีบจากทุกทิศจนหายใจไม่ออก' },
+    { name: 'Clock Tyrant', icon: '⏰', sprite: '/bosses/clock-tyrant.png', color: '#c76b5a', desc: 'ทรราชนาฬิกาที่เร่งให้เร็วขึ้นทุกวินาที' },
   ],
   สับสน: [
-    { name: 'Maze Mimic', icon: '🌀', color: '#5fb3c9', desc: 'เขาวงกตที่เปลี่ยนทางทุกครั้งที่เดิน' },
+    { name: 'Maze Mimic', icon: '🌀', sprite: '/bosses/maze-mimic.png', color: '#5fb3c9', desc: 'เขาวงกตที่เปลี่ยนทางทุกครั้งที่เดิน' },
     { name: 'Fog Jester', icon: '🃏', color: '#8fa0b3', desc: 'ตัวตลกในหมอกที่หัวเราะใส่ทุกคำถาม' },
   ],
   อับอาย: [
