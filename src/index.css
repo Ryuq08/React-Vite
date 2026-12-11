@@ -349,3 +349,11 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
   *, *::before, *::after { transition-duration: 0.01ms !important; }
   button:active, .quest:active, .journal-shortcut:active { transform: none !important; }
 }
+
+/* รูปบอส pixel art: ไฟล์เดียว 4 เฟรมเรียงแนวนอน เลื่อนทีละเฟรมด้วย steps() */
+.sprite { display: block; width: 100%; height: 100%; background: no-repeat 0 0 / 400% 100%;
+  image-rendering: pixelated; animation: sprite-idle 0.9s steps(4) infinite; }
+@keyframes sprite-idle { to { background-position-x: 133.333%; } }
+.boss-icon .sprite { width: 68px; height: 68px; }
+.arena-boss:has(.sprite) { width: 180px; height: 180px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .sprite { animation: none; } }

@@ -2,7 +2,7 @@
 // อารมณ์ดี (ดีใจ, สงบ) ไม่มีบอส = วันพัก
 // weakTo = id เควสที่เป็นจุดอ่อน (สกิลนั้นตีบอสแรง x2)
 export const BOSSES = {
-  เครียด: { name: 'Deadline Golem', icon: '🗿', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
+  เครียด: { name: 'Deadline Golem', icon: '🗿', sprite: '/bosses/deadline-golem.png', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
   กังวล: { name: 'Shadow of Doubt', icon: '👤', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
   เศร้า: { name: 'Rain Wraith', icon: '🌧️', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
   โกรธ: { name: 'Flame Berserker', icon: '🔥', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },

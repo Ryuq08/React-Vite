@@ -1,3 +1,4 @@
+import BossSprite from './BossSprite.jsx'
 // boss มาจาก App (คำนวณตามเลเวลแล้ว), defeated = ปราบแล้ววันนี้, onFight = กดปุ่มสู้
 export default function BossCard({ boss, defeated, onFight }) {
   if (!boss) {
@@ -26,7 +27,7 @@ export default function BossCard({ boss, defeated, onFight }) {
         {boss.streak > 1 && <span className="streak"> · ติดกัน {boss.streak} วัน 📈</span>}
       </p>
       <div className="boss-main">
-        <span className="boss-icon" aria-hidden="true">{boss.icon}</span>
+        <BossSprite boss={boss} className="boss-icon" />
         <div>
           <h2 className="boss-name">{boss.name}</h2>
           <p className="boss-desc">{boss.desc}</p>
