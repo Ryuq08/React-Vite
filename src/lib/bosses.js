@@ -28,7 +28,7 @@ export const BOSSES = {
   ],
   กลัว: [
     { name: 'Night Terror', icon: '🕷️', sprite: '/bosses/night-terror.png', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
-    { name: 'Closet Lurker', icon: '🚪', color: '#7a4dbf', desc: 'ตาคู่หนึ่งที่จ้องออกมาจากตู้ที่ปิดไม่สนิท' },
+    { name: 'Closet Lurker', icon: '🚪', sprite: '/bosses/closet-lurker.png', color: '#7a4dbf', desc: 'ตาคู่หนึ่งที่จ้องออกมาจากตู้ที่ปิดไม่สนิท' },
   ],
   รู้สึกผิด: [
     { name: 'Regret Anchor', icon: '⚓', sprite: '/bosses/regret-anchor.png', color: '#a0643c', desc: 'สมอสนิมเขรอะที่ถ่วงเราไว้กับเรื่องเก่า ไม่ให้ไปไหน' },
