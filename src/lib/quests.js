@@ -24,6 +24,7 @@ export const QUESTS = [
 
 export const EXP_PER_QUEST = 10
 export const EXP_PER_WIN = 50
+export const EXP_PER_ELITE_WIN = 100
 export const EXP_PER_LEVEL = 100
 export const MAX_LEVEL = 20
 
@@ -49,7 +50,7 @@ export function titleForLevel(level) {
 export function playerStats(level, hasVitalFeast = false) {
   return {
     maxHp: 100 + 20 * (level - 1) + (hasVitalFeast ? 50 : 0),
-    damageMult: 1 + 0.05 * (level - 1),
+    damageMult: 1 + 0.1 * (level - 1),
   }
 }
 
