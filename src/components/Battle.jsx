@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import BossSprite from './BossSprite.jsx'
 import { QUESTS } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 import { pickGame } from '../lib/minigames.js'
@@ -75,7 +76,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
   return (
     <section className="battle-screen" style={{ '--boss-color': boss.color }}>
       <div className="arena">
-        <span className="arena-boss" aria-hidden="true">{boss.icon}</span>
+        <BossSprite boss={boss} className="arena-boss" />
         <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span></p>
         <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
       </div>
