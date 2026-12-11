@@ -130,6 +130,10 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 
 /* ต่อสู้ */
 .rank { color: var(--text); }
+/* บอสดุ (20% ของวัน) */
+.elite-badge { display: inline-block; margin-left: 6px; padding: 0 8px; font-size: 0.75rem; font-weight: 700; color: #fff;
+  background: #e5484d; border-radius: 99px; vertical-align: middle; }
+.elite-hint { margin: 8px 0 0; font-weight: 600; color: #e5484d; }
 .streak { color: var(--danger); }
 .fight { margin-top: 16px; width: 100%; min-height: 46px; border-radius: 12px; background: var(--primary); color: var(--on-primary); padding: 12px; font-weight: 700; letter-spacing: 0.05em; }
 .fight:hover { filter: brightness(1.15); }
@@ -231,6 +235,12 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .mg-btn, .word, .mem-btn { background: var(--screen); color: var(--text); border: 2px solid var(--primary); font-family: inherit; padding: 6px 16px; }
 .mg-btn:hover, .mem-btn:hover:not(:disabled) { background: var(--primary); color: var(--screen); }
 .mg-catch { min-height: 200px; }
+/* หลอดต่อย: แถบกลาง = ตรงเป๊ะ */
+.mg-bar { display: grid; justify-items: center; gap: 12px; }
+.bar-track { position: relative; width: 100%; height: 36px; border: 2px solid var(--text);
+  background: linear-gradient(90deg, var(--bad) 0%, var(--good) 40%, var(--pop, #FFD43B) 50%, var(--good) 60%, var(--bad) 100%); }
+.bar-sweet { position: absolute; left: 47.5%; width: 5%; top: 0; bottom: 0; border-inline: 2px solid var(--screen); }
+.bar-needle { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: var(--text); box-shadow: 0 0 0 2px var(--screen); }
 .word { position: absolute; transform: translate(-50%, -50%); border-color: var(--line); padding: 4px 10px; animation: drift 2s ease-in-out infinite; }
 @keyframes drift { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
 .word.caught { border-color: var(--ok); color: var(--ok); }

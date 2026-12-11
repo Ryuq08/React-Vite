@@ -45,3 +45,16 @@ export function memoryScore(correct, length) {
 export function sample(list, n, rand = Math.random) {
   return [...list].sort(() => rand() - 0.5).slice(0, n)
 }
+
+// หลอดต่อย: เข็มวิ่งซ้ายไปขวา BAR_MS แล้ววิ่งกลับ กดให้ตรงกลาง ยิ่งตรงยิ่งแรง (5-25)
+export const BAR_MS = 1200
+export const PUNCH_MIN = 5
+export const PUNCH_MAX = 25
+export function barPos(ms) {
+  const t = ms % (BAR_MS * 2)
+  return t <= BAR_MS ? t / BAR_MS : 2 - t / BAR_MS // 0 = ซ้ายสุด, 1 = ขวาสุด
+}
+export function punchDamage(pos) {
+  const dist = Math.min(1, Math.abs(pos - 0.5) * 2) // 0 = กลาง, 1 = ขอบ
+  return Math.round(PUNCH_MIN + (PUNCH_MAX - PUNCH_MIN) * (1 - dist))
+}

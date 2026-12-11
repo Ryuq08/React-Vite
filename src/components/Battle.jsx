@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import BossSprite from './BossSprite.jsx'
-import { QUESTS } from '../lib/quests.js'
+import { QUESTS, EXP_PER_WIN, EXP_PER_ELITE_WIN } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 import { pickGame } from '../lib/minigames.js'
 import MiniGame from './MiniGame.jsx'
@@ -18,9 +18,8 @@ const FX = {
   win: { name: 'firework', x: 80, y: 116 },
 }
 
-// หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้, used = สกิลที่ใช้ไปแล้ววันนี้
-// onUse = บันทึกว่าใช้สกิลไปแล้ว (แพ้แล้วสู้ใหม่ สกิลนั้นก็หายไป)
-export default function Battle({ boss, level, done, used, onUse, onWin, onClose }) {
+// หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้ (สกิลที่ใช้แล้วนับใน state.used แพ้แล้วเปิดใหม่ = ได้คืนครบ)
+export default function Battle({ boss, level, done, onWin, onClose }) {
   const hasVitalFeast = done.includes('meal')
   const [state, setState] = useState(() => startBattle(boss, level, hasVitalFeast))
   // box = สิ่งที่แสดงในกล่องกลาง: 'log' ข้อความต่อสู้, 'skills' รายการสกิล, 'scan' มินิเกม, 'info' ข้อมูลบอส
@@ -32,13 +31,18 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
   const [fx, setFx] = useState([]) // คิวเอฟเฟกต์ที่จะเล่นบนบอส
   const fxCount = useRef(0)
 
-  const skills = QUESTS.filter((q) => done.includes(q.id) && !used.includes(q.id) && q.skill.type !== 'passive')
+  const skills = QUESTS.filter((q) => done.includes(q.id) && !state.used.includes(q.id) && q.skill.type !== 'passive')
 
-  // สกิลที่ทำดาเมจ (ยกเว้น PUNCH) ต้องเล่นมินิเกมก่อน ผลเป็นตัวคูณดาเมจ
+  // ต่อย = หลอดกดให้ตรง (ผลเป็นดาเมจ), สกิลที่ทำดาเมจ = มินิเกมสุ่ม (ผลเป็นตัวคูณดาเมจ)
   function act(quest) {
     if (state.result) return
     const t = quest.skill.type
-    if (quest.id !== PUNCH.id && (t === 'attack' || t === 'weaken')) {
+    if (quest.id === PUNCH.id) {
+      setGame({ name: 'bar', quest })
+      setBox('game')
+      return
+    }
+    if (t === 'attack' || t === 'weaken') {
       lastGame.current = pickGame(lastGame.current)
       setGame({ name: lastGame.current, quest })
       setBox('game')
@@ -53,7 +57,6 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
     setGame(null)
     setBox('log')
     setScanLocked(false) // ผ่านไป 1 เทิร์นแล้ว สแกนใหม่ได้
-    if (quest.id !== PUNCH.id) onUse(quest.id)
     if (next.result === 'win') onWin()
     const kind = quest.id === PUNCH.id ? 'punch' : quest.skill.type
     const queue = [FX[kind], next.result === 'win' && FX.win].filter(Boolean)
@@ -80,7 +83,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
       <div className="arena">
         <BossSprite boss={boss} className="arena-boss" />
         {fx[0] && <PixelFx key={fx[0].key} {...fx[0].fx} onDone={() => setFx((q) => q.slice(1))} />}
-        <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span></p>
+        <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span>{boss.elite && <span className="elite-badge">ดุ</span>}</p>
         <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
       </div>
 
@@ -105,7 +108,9 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
         )}
 
         {box === 'game' && (
-          <MiniGame key={state.log.length} game={game.name} level={level} streak={boss.streak} onDone={(mult) => applyTurn(game.quest, mult)} />
+          <MiniGame key={state.log.length} game={game.name} level={level} streak={boss.streak} onDone={(value) => game.name === 'bar'
+            ? applyTurn({ ...PUNCH, skill: { ...PUNCH.skill, power: value } })
+            : applyTurn(game.quest, value)} />
         )}
 
         {box === 'scan' && <ScanCards onHit={scanHit} onMiss={scanMiss} />}
@@ -121,7 +126,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
 
         {state.result && (
           <div className="box-end">
-            <p className={state.result}>{state.result === 'win' ? '* ชนะ! +50 EXP 🏆' : '* แพ้... สกิลที่ใช้ไปแล้วหายไป'}</p>
+            <p className={state.result}>{state.result === 'win' ? `* ชนะ! +${boss.elite ? EXP_PER_ELITE_WIN : EXP_PER_WIN} EXP 🏆` : '* แพ้... ลองใหม่ได้ สกิลกลับมาครบ'}</p>
             <button onClick={onClose}>กลับ</button>
           </div>
         )}

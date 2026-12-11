@@ -17,20 +17,29 @@ export const RANKS = [
   { minLevel: 1, name: 'Normal', canHeal: false, canEnrage: false, atkMult: 1 },
   { minLevel: 5, name: 'Growing', canHeal: true, canEnrage: false, atkMult: 1 },
   { minLevel: 10, name: 'Mature', canHeal: true, canEnrage: true, atkMult: 1 },
-  { minLevel: 15, name: 'Nightmare', canHeal: true, canEnrage: true, atkMult: 1.2 },
+  { minLevel: 15, name: 'Nightmare', canHeal: true, canEnrage: true, atkMult: 1.15 },
 ]
 
 export function rankForLevel(level) {
   return RANKS.filter((r) => level >= r.minLevel).at(-1)
 }
 
+// บอสดุ 20% ของวัน: สุ่มจากวันที่ + อารมณ์ (รีเฟรชแล้วได้ผลเดิม)
+export const ELITE_CHANCE = 0.2
+export function isElite(dateStr, emotion) {
+  let h = 2166136261 // FNV-1a hash
+  for (const ch of dateStr + emotion) h = Math.imul(h ^ ch.codePointAt(0), 16777619)
+  return (h >>> 0) / 2 ** 32 < ELITE_CHANCE
+}
+
 // ค่าพลังบอส
-// - เลือด: ยิ่งเครียดยิ่งอึด, +10% ต่อเลเวลผู้เล่น, +15% ต่อวันที่อารมณ์เดิมติดกัน
-// - พลังโจมตี: 10 + ความเครียด/5, +2 ต่อเลเวลผู้เล่น
-export function bossStats(stress, level = 1, streak = 1) {
+// - เลือด: ยิ่งเครียดยิ่งอึด, +10% ต่อเลเวลผู้เล่น, +15% ต่อวันที่อารมณ์เดิมติดกัน, บอสดุ x1.3
+// - พลังโจมตี: 12 + ความเครียด/25, +1 ต่อเลเวลผู้เล่น, บอสดุ x1.2
+// ตัวเลขนี้ล็อกไว้ด้วย balance.test.js (จำลองการเล่น) แก้แล้วรัน npm test
+export function bossStats(stress, level = 1, streak = 1, elite = false) {
   const rank = rankForLevel(level)
-  const maxHp = Math.round((100 + stress * 4) * (1 + 0.1 * (level - 1)) * (1 + 0.15 * (streak - 1)))
-  const atk = Math.round((10 + stress / 5 + 2 * (level - 1)) * rank.atkMult)
+  const maxHp = Math.round((130 + stress * 0.5) * (1 + 0.1 * (level - 1)) * (1 + 0.15 * (streak - 1)) * (elite ? 1.3 : 1))
+  const atk = Math.round((12 + stress / 25 + (level - 1)) * rank.atkMult * (elite ? 1.2 : 1))
   return { maxHp, atk, rank }
 }
 
@@ -66,5 +75,6 @@ export function getTodayBoss(entries, level = 1, now = new Date()) {
   const boss = BOSSES[emotion]
   if (!boss) return { rest: true, emotion }
   const streak = emotionStreak(entries, emotion, now)
-  return { ...boss, emotion, stress, streak, ...bossStats(stress, level, streak) }
+  const elite = isElite(now.toDateString(), emotion)
+  return { ...boss, emotion, stress, streak, elite, ...bossStats(stress, level, streak, elite) }
 }

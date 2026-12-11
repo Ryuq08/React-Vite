@@ -2,7 +2,7 @@
 // state = ข้อมูลการต่อสู้ปัจจุบัน ทุกฟังก์ชันคืน state ใหม่ ไม่แก้ของเดิม
 import { playerStats } from './quests.js'
 
-export const PUNCH = { id: 'punch', icon: '👊', skill: { name: 'หมัดธรรมดา', type: 'attack', power: 10, desc: 'โจมตี 10 (ใช้ได้ไม่จำกัด)' } }
+export const PUNCH = { id: 'punch', icon: '👊', skill: { name: 'หมัดธรรมดา', type: 'attack', power: 15, desc: 'โจมตี 5-25 ตามความแม่น (ใช้ได้ไม่จำกัด)' } }
 
 export function startBattle(boss, level, hasVitalFeast) {
   const { maxHp } = playerStats(level, hasVitalFeast)
@@ -14,6 +14,7 @@ export function startBattle(boss, level, hasVitalFeast) {
     shieldCut: 0, // ลดดาเมจกี่ % (0.1 = 10%)
     weaken: false, // บอสตีเบาลงครึ่งหนึ่งครั้งถัดไป
     bossHealed: false,
+    used: [], // สกิลที่ใช้ไปแล้วในรอบสู้นี้ (แพ้แล้วสู้ใหม่ = ได้คืนครบ)
     log: [`${boss.name} [${boss.rank.name}] ปรากฏตัว!`],
     result: null, // 'win' | 'lose'
   }
@@ -22,7 +23,7 @@ export function startBattle(boss, level, hasVitalFeast) {
 // ผู้เล่นใช้สกิล 1 ครั้ง แล้วบอสตีกลับ (ถ้ายังไม่ตาย)
 // bonus = ตัวคูณจากมินิเกม (1.5 คริติคอล / 1 ปกติ / 0.8 พลาด)
 export function playerTurn(state, quest, boss, level, bonus = 1) {
-  const s = { ...state, log: [...state.log] }
+  const s = { ...state, log: [...state.log], used: quest.id === PUNCH.id ? state.used : [...state.used, quest.id] }
   const { skill } = quest
   const mult = playerStats(level).damageMult * (s.clarity ? 1.5 : 1)
   const weak = quest.id === boss.weakTo

@@ -13,7 +13,7 @@ import { getTodayBoss } from './lib/bosses.js'
 import { isHero, heroClassName, NAME_MAX } from './lib/heroes.js'
 import {
   todayProgress, levelFromExp, titleForLevel,
-  EXP_PER_QUEST, EXP_PER_WIN, EXP_PER_LEVEL, MAX_LEVEL,
+  EXP_PER_QUEST, EXP_PER_WIN, EXP_PER_ELITE_WIN, EXP_PER_LEVEL, MAX_LEVEL,
 } from './lib/quests.js'
 
 const TABS = [
@@ -31,10 +31,10 @@ const CELEBRATE = {
 
 const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateString()
 
-// การต่อสู้ของวันนี้: used = สกิลที่ใช้ไปแล้ว, won = ปราบบอสแล้ว (รีเซ็ตทุกวัน)
+// การต่อสู้ของวันนี้: won = ปราบบอสแล้ว (รีเซ็ตทุกวัน) สกิลที่ใช้นับแค่ในรอบสู้ แพ้แล้วได้คืน
 function todayBattle(saved, now = new Date()) {
   const date = now.toDateString()
-  return saved?.date === date ? saved : { date, used: [], won: false }
+  return saved?.date === date ? saved : { date, won: false }
 }
 
 // ประวัติรายวันไว้ทำสถิติ: history[วันที่] = { quests, won }
@@ -89,17 +89,11 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     })
   }
 
-  function markSkillUsed(id) {
-    setPlayer((p) => {
-      const b = todayBattle(p.battle)
-      return { ...p, battle: { ...b, used: [...b.used, id] } }
-    })
-  }
-
   function winBattle() {
-    celebrateGain(EXP_PER_WIN, null)
+    const gain = boss.elite ? EXP_PER_ELITE_WIN : EXP_PER_WIN
+    celebrateGain(gain, null)
     setPlayer((p) =>
-      withHistory({ ...p, exp: p.exp + EXP_PER_WIN, battle: { ...todayBattle(p.battle), won: true } }, { won: true }),
+      withHistory({ ...p, exp: p.exp + gain, battle: { ...todayBattle(p.battle), won: true } }, { won: true }),
     )
   }
 
@@ -109,7 +103,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     setFighting(false)
     setPlayer((p) => {
       const today = new Date().toDateString()
-      const gained = todayProgress(p.quests).done.length * EXP_PER_QUEST + (todayBattle(p.battle).won ? EXP_PER_WIN : 0)
+      const gained = todayProgress(p.quests).done.length * EXP_PER_QUEST + (todayBattle(p.battle).won ? (boss?.elite ? EXP_PER_ELITE_WIN : EXP_PER_WIN) : 0)
       const history = { ...p.history }
       delete history[today]
       return { ...p, exp: Math.max(0, p.exp - gained), quests: null, battle: null, history }
@@ -162,8 +156,6 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
               boss={boss}
               level={level}
               done={quests.done}
-              used={battle.used}
-              onUse={markSkillUsed}
               onWin={winBattle}
               onClose={() => setFighting(false)}
             />
@@ -174,7 +166,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             <strong>วันนี้รู้สึกยังไง?</strong>
             <span>{wroteToday ? `เขียนแล้ว ${wroteToday} บันทึก · แตะเพื่อเขียนเพิ่ม` : 'แตะเพื่อเขียนบันทึก'}</span>
           </button>
-          <QuestList done={quests.done} used={battle.used} onToggle={toggleQuest} />
+          <QuestList done={quests.done} onToggle={toggleQuest} />
         </>
       )}
       {tab === 'journal' && <Journal entries={entries} setEntries={setEntries} />}
