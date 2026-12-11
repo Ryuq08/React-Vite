@@ -5,6 +5,8 @@ import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
 import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
+import Avatar from './components/Avatar.jsx'
+import CharacterCreator from './components/CharacterCreator.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
 import {
@@ -104,18 +106,23 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   return (
     <main className="app">
       <header className="app-header">
-        <p className="tag">
-          {name} · LV.{level} · {titleForLevel(level)} · {level === MAX_LEVEL ? 'MAX' : `EXP ${expNow}/${EXP_PER_LEVEL}`}
-        </p>
-        <div
-          className="exp-bar"
-          role="progressbar"
-          aria-label="EXP"
-          aria-valuemin={0}
-          aria-valuemax={EXP_PER_LEVEL}
-          aria-valuenow={expNow}
-        >
-          <div style={{ width: `${(expNow / EXP_PER_LEVEL) * 100}%` }} />
+        <button className="header-avatar" onClick={() => setTab('profile')} aria-label="แต่งตัวละคร">
+          <Avatar avatar={player.avatar} size={48} />
+        </button>
+        <div className="header-info">
+          <p className="tag">
+            {name} · LV.{level} · {titleForLevel(level)} · {level === MAX_LEVEL ? 'MAX' : `EXP ${expNow}/${EXP_PER_LEVEL}`}
+          </p>
+          <div
+            className="exp-bar"
+            role="progressbar"
+            aria-label="EXP"
+            aria-valuemin={0}
+            aria-valuemax={EXP_PER_LEVEL}
+            aria-valuenow={expNow}
+          >
+            <div style={{ width: `${(expNow / EXP_PER_LEVEL) * 100}%` }} />
+          </div>
         </div>
       </header>
 
@@ -145,6 +152,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
       {tab === 'stats' && <Stats entries={entries} history={player.history} />}
       {tab === 'profile' && (
         <section className="profile">
+          <CharacterCreator avatar={player.avatar} onChange={(avatar) => setPlayer((p) => ({ ...p, avatar }))} />
           <h2>{name}</h2>
           {user && <p className="sub">{user.email}</p>}
           <p className="tag">LV.{level} · {titleForLevel(level)} · EXP รวม {player.exp}</p>
