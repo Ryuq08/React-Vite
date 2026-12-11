@@ -358,10 +358,11 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .arena-boss:has(.sprite) { width: 180px; height: 180px; margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) { .sprite { animation: none; } }
 
-/* ตัวละครผู้เล่น (pixel art) */
-.avatar { display: block; image-rendering: pixelated; }
-.avatar-big { animation: avatar-bob 1.2s steps(2) infinite; }
-@keyframes avatar-bob { 50% { transform: translateY(-4px); } }
+/* ฮีโร่ผู้เล่น: sprite 4 เฟรมแบบเดียวกับบอส */
+.hero { display: block; }
+.hero-big { width: 160px; height: 160px; }
+.hero-head { width: 48px; height: 48px; }
+.hero-option { width: 64px; height: 64px; }
 .app-header { display: flex; gap: 12px; align-items: center; }
 .header-info { flex: 1; min-width: 0; }
 .header-avatar { flex: none; padding: 4px; background: var(--panel); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 var(--ink); }
@@ -372,15 +373,14 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .creator-row { display: grid; gap: 6px; }
 .creator-row > span { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .creator-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.creator-options.shapes { display: grid; grid-template-columns: repeat(4, 1fr); }
-.creator-actions { display: flex; gap: 8px; }
+.creator-options.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.chip[aria-pressed='true'] { background: var(--pop); color: var(--on-pop); }
 .option { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 6px 2px; font-size: 0.8rem; color: var(--text);
   background: var(--panel); border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }
 .option[aria-pressed='true'] { background: var(--pop); color: var(--on-pop); }
 .option:active, .chip:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .chip { min-height: 44px; padding: 6px 16px; font-weight: 600; color: var(--text); background: var(--panel);
   border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 3px 0 var(--ink); }
-@media (prefers-reduced-motion: reduce) { .avatar-big { animation: none; } }
 
 /* เอฟเฟกต์ pixelfx: ผืน 160x120 ขยาย 2 เท่า วางทับบอส ไม่เปลี่ยน layout หน้าต่อสู้ */
 .arena { position: relative; }

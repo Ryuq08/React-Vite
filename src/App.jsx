@@ -5,12 +5,12 @@ import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
 import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
-import Avatar from './components/Avatar.jsx'
-import CharacterCreator from './components/CharacterCreator.jsx'
+import HeroSprite from './components/HeroSprite.jsx'
 import Onboarding from './components/Onboarding.jsx'
 import PixelFx from './components/PixelFx.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
+import { isHero, heroClassName, NAME_MAX } from './lib/heroes.js'
 import {
   todayProgress, levelFromExp, titleForLevel,
   EXP_PER_QUEST, EXP_PER_WIN, EXP_PER_LEVEL, MAX_LEVEL,
@@ -122,16 +122,21 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   const name = player.name?.trim() || oldName || user?.email || 'ผู้กล้า'
   const wroteToday = entries.filter((e) => isToday(e.createdAt)).length
 
-  // ยังไม่มีตัวละคร (เข้าครั้งแรก) = สร้างตัวละครก่อน
-  if (!player.avatar) {
-    return <Onboarding defaultName={oldName} onDone={({ name, avatar }) => setPlayer((p) => ({ ...p, name, avatar }))} />
+  // ยังไม่มีฮีโร่ (เข้าครั้งแรก หรือเซฟเก่าที่ใช้ตัวละครแบบแต่งเอง) = เลือกฮีโร่ก่อน EXP/เควสเดิมยังอยู่
+  if (!isHero(player.hero)) {
+    return (
+      <Onboarding
+        defaultName={player.name?.trim() || oldName}
+        onDone={({ name, hero }) => setPlayer(({ avatar: _old, ...p }) => ({ ...p, name, hero }))}
+      />
+    )
   }
 
   return (
     <main className="app">
       <header className="app-header">
-        <button className="header-avatar" onClick={() => setTab('profile')} aria-label="แต่งตัวละคร">
-          <Avatar avatar={player.avatar} size={48} />
+        <button className="header-avatar" onClick={() => setTab('profile')} aria-label="โปรไฟล์">
+          <HeroSprite hero={player.hero} className="hero hero-head" />
         </button>
         <div className="header-info">
           <p className="tag">
@@ -176,12 +181,21 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
       {tab === 'stats' && <Stats entries={entries} history={player.history} />}
       {tab === 'profile' && (
         <section className="profile">
-          <CharacterCreator
-            avatar={player.avatar}
-            onChange={(avatar) => setPlayer((p) => ({ ...p, avatar }))}
-            name={player.name ?? oldName}
-            onName={(name) => setPlayer((p) => ({ ...p, name }))}
-          />
+          <div className="creator">
+            <div className="creator-stage">
+              <HeroSprite hero={player.hero} className="hero hero-big" />
+              <strong>{heroClassName(player.hero)}</strong>
+            </div>
+            <label className="creator-name">
+              ชื่อผู้กล้า
+              <input
+                value={player.name ?? oldName}
+                onChange={(e) => setPlayer((p) => ({ ...p, name: e.target.value }))}
+                maxLength={NAME_MAX}
+                autoComplete="nickname"
+              />
+            </label>
+          </div>
           <h2>{name}</h2>
           {user && <p className="sub">{user.email}</p>}
           <p className="tag">LV.{level} · {titleForLevel(level)} · EXP รวม {player.exp}</p>
