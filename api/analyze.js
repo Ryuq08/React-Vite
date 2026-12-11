@@ -4,6 +4,7 @@
 import { buildPrompt, parseMood } from '../src/lib/mood.js'
 
 const MAX_TEXT = 2000 // กันคนส่งข้อความยาว ๆ มาเปลือง quota
+export const RETRY_WAIT = [1000, 3000] // ms ที่รอก่อนลองใหม่ตอน Gemini ตอบ 503
 
 // ตั้ง Supabase แล้ว = ต้องล็อกอินก่อนถึงใช้ AI ได้ (กันคนนอกมาใช้ quota Gemini ของเรา)
 export async function isLoggedIn(authHeader, env) {
@@ -30,15 +31,21 @@ export async function analyzeText(text, env, authHeader) {
 
   const model = env.GEMINI_MODEL || 'gemini-3.5-flash'
   let res
-  try {
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] }),
-    })
-  } catch {
-    return { status: 502, body: { error: 'ติดต่อ Gemini ไม่ได้ ลองใหม่อีกครั้ง' } }
+  for (let i = 0; ; i++) {
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] }),
+      })
+    } catch {
+      return { status: 502, body: { error: 'ติดต่อ Gemini ไม่ได้ ลองใหม่อีกครั้ง' } }
+    }
+    // 503 = Gemini คนใช้เยอะชั่วคราว รอแป๊บแล้วลองใหม่เอง
+    if (res.status !== 503 || i >= RETRY_WAIT.length) break
+    await new Promise((r) => setTimeout(r, RETRY_WAIT[i]))
   }
+  if (res.status === 503) return { status: 503, body: { error: 'ตอนนี้ AI คนใช้เยอะมาก รอสักครู่แล้วกดลองใหม่' } }
   if (!res.ok) {
     const err = await res.json().catch(() => ({}))
     return { status: 502, body: { error: err.error?.message || `Gemini ตอบกลับ error ${res.status}` } }
