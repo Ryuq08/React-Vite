@@ -7,6 +7,7 @@ import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
 import Avatar from './components/Avatar.jsx'
 import CharacterCreator from './components/CharacterCreator.jsx'
+import Onboarding from './components/Onboarding.jsx'
 import PixelFx from './components/PixelFx.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
@@ -116,8 +117,15 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   }
 
   const expNow = level === MAX_LEVEL ? EXP_PER_LEVEL : player.exp % EXP_PER_LEVEL
-  const name = user?.user_metadata?.name || user?.email || 'ผู้กล้า'
+  // ชื่อเก็บใน player (ตั้งตอนสร้างตัวละคร) บัญชีเก่าที่ตั้งชื่อตอนสมัครยังใช้ชื่อเดิมได้
+  const oldName = user?.user_metadata?.name ?? ''
+  const name = player.name?.trim() || oldName || user?.email || 'ผู้กล้า'
   const wroteToday = entries.filter((e) => isToday(e.createdAt)).length
+
+  // ยังไม่มีตัวละคร (เข้าครั้งแรก) = สร้างตัวละครก่อน
+  if (!player.avatar) {
+    return <Onboarding defaultName={oldName} onDone={({ name, avatar }) => setPlayer((p) => ({ ...p, name, avatar }))} />
+  }
 
   return (
     <main className="app">
@@ -168,7 +176,12 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
       {tab === 'stats' && <Stats entries={entries} history={player.history} />}
       {tab === 'profile' && (
         <section className="profile">
-          <CharacterCreator avatar={player.avatar} onChange={(avatar) => setPlayer((p) => ({ ...p, avatar }))} />
+          <CharacterCreator
+            avatar={player.avatar}
+            onChange={(avatar) => setPlayer((p) => ({ ...p, avatar }))}
+            name={player.name ?? oldName}
+            onName={(name) => setPlayer((p) => ({ ...p, name }))}
+          />
           <h2>{name}</h2>
           {user && <p className="sub">{user.email}</p>}
           <p className="tag">LV.{level} · {titleForLevel(level)} · EXP รวม {player.exp}</p>

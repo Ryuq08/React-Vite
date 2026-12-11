@@ -15,7 +15,6 @@ const TITLES = { signin: 'เข้าสู่ระบบ', signup: 'สมั
 // หน้าเข้าแอป: mode = welcome | signin | signup | reset | newpass (มาจากลิงก์รีเซ็ตรหัสในอีเมล)
 export default function Auth({ recovery = false, onRecovered }) {
   const [mode, setMode] = useState(recovery ? 'newpass' : 'welcome')
-  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -37,7 +36,7 @@ export default function Auth({ recovery = false, onRecovered }) {
     let res
     if (mode === 'signin') res = await supabase.auth.signInWithPassword({ email, password })
     if (mode === 'signup') {
-      res = await supabase.auth.signUp({ email, password, options: { data: { name: name.trim() }, emailRedirectTo: site } })
+      res = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: site } })
       // เปิดยืนยันอีเมลไว้ = ยังไม่ได้ session ต้องไปกดลิงก์ในอีเมลก่อน
       if (!res.error && !res.data.session) setInfo('สมัครแล้ว! เช็คอีเมลแล้วกดลิงก์ยืนยัน จากนั้นกลับมาเข้าสู่ระบบ')
     }
@@ -79,12 +78,6 @@ export default function Auth({ recovery = false, onRecovered }) {
       <form className="auth-card" onSubmit={handleSubmit}>
         <h2>{TITLES[mode]}</h2>
 
-        {mode === 'signup' && (
-          <label>
-            ชื่อผู้กล้า
-            <input value={name} onChange={(e) => setName(e.target.value)} required maxLength={30} autoComplete="nickname" />
-          </label>
-        )}
         {mode !== 'newpass' && (
           <label>
             อีเมล
