@@ -193,9 +193,14 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .box-log { list-style: none; margin: 0; padding: 0; color: var(--text); font-size: 0.9rem; line-height: 1.8; }
 .box-log p { margin: 0; }
 .box-hint, .box-empty { margin: 0; color: var(--muted); }
-.box-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
-.skill-btn { display: grid; gap: 2px; text-align: left; background: var(--screen); color: var(--text); border: 1px solid var(--line); padding: 8px 10px; font-family: inherit; }
+.box-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.skill-btn { display: grid; gap: 2px; justify-items: center; text-align: center; background: var(--screen); color: var(--text); border: 1px solid var(--line); padding: 8px 4px; font-family: inherit; }
+.skill-btn b { font-size: 0.78rem; font-weight: 600; line-height: 1.2; }
 .skill-btn small { color: var(--muted); font-size: 0.72rem; }
+.skill-icon { font-size: 1.4rem; line-height: 1.2; }
+.skill-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.skill-tabs button { flex: 1; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px; font-family: inherit; font-size: 0.8rem; white-space: nowrap; }
+.skill-tabs button[aria-selected='true'] { color: var(--text); border-color: var(--primary); background: var(--primary-glow); }
 .skill-btn:hover { border-color: var(--primary); }
 .skill-btn.weak { border-color: var(--boss-color); box-shadow: 0 0 12px -2px var(--boss-color); }
 .box-back { background: transparent; color: var(--muted); font-family: inherit; text-align: left; padding: 6px 0; }

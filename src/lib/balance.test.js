@@ -12,7 +12,7 @@ const AVG_PUNCH = 15
 function simulate(stress, level, questIds, elite) {
   const boss = { name: 'บอส', weakTo: 'none', ...bossStats(stress, level, 1, elite) }
   const done = QUESTS.filter((q) => questIds.includes(q.id))
-  let s = startBattle(boss, level, questIds.includes('meal'))
+  let s = startBattle(boss, level, questIds)
   const punch = { ...PUNCH, skill: { ...PUNCH.skill, power: AVG_PUNCH } }
   while (!s.result) {
     const left = done.filter((q) => !s.used.includes(q.id) && q.skill.type !== 'passive')
