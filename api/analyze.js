@@ -31,15 +31,25 @@ export async function analyzeText(text, env, authHeader) {
 
   const model = env.GEMINI_MODEL || 'gemini-3.5-flash'
   let res
+  let fast = true
   for (let i = 0; ; i++) {
     try {
       res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: buildPrompt(text) }] }] }),
+        // คิดน้อยลง = ตอบเร็วขึ้น (เลือกอารมณ์ 1 คำไม่ต้องคิดลึก) ถ้าโมเดลไม่รองรับ (400) ลองใหม่แบบไม่ตั้ง
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: buildPrompt(text) }] }],
+          ...(fast && { generationConfig: { thinkingConfig: { thinkingLevel: 'low' } } }),
+        }),
       })
     } catch {
       return { status: 502, body: { error: 'ติดต่อ Gemini ไม่ได้ ลองใหม่อีกครั้ง' } }
+    }
+    if (res.status === 400 && fast) {
+      fast = false
+      i--
+      continue
     }
     // 503 = Gemini คนใช้เยอะชั่วคราว รอแป๊บแล้วลองใหม่เอง
     if (res.status !== 503 || i >= RETRY_WAIT.length) break
