@@ -84,7 +84,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     )
   }
 
-  // ปุ่มทดสอบ (เฉพาะ npm run dev): ล้างเควส/บอสวันนี้ และคืน EXP ที่ได้วันนี้
+  // ปุ่มทดสอบ: เห็นตอน npm run dev หรือบัญชีที่ตั้ง role = admin ใน Supabase (ดู supabase/admin.sql)
+  // ล้างเควส/บอสวันนี้ของบัญชีตัวเอง และคืน EXP ที่ได้วันนี้
   function resetToday() {
     setFighting(false)
     setPlayer((p) => {
@@ -167,8 +168,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             ))}
           </div>
           {user && <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>}
-          {import.meta.env.DEV && (
-            <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตวันนี้ (dev)</button>
+          {(import.meta.env.DEV || user?.app_metadata?.role === 'admin') && (
+            <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตบอส + เควสวันนี้ (แอดมิน)</button>
           )}
         </section>
       )}
