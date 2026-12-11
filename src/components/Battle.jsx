@@ -4,8 +4,20 @@ import { QUESTS } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 import { pickGame } from '../lib/minigames.js'
 import MiniGame from './MiniGame.jsx'
+import PixelFx from './PixelFx.jsx'
 
 const SCAN_MS = 1500 // วงกลม SCAN อยู่นานเท่านี้ ถ้าไม่คลิกถือว่าพลาด
+
+// เอฟเฟกต์ของแต่ละสกิล: ชื่อใน PixelFx + จุดกำเนิดบนผืน 160x120 (บอสอยู่กลางผืน)
+const FX = {
+  punch: { name: 'hit', x: 72, y: 66 },
+  attack: { name: 'slash', x: 52, y: 96 },
+  weaken: { name: 'claw', x: 56, y: 96 },
+  heal: { name: 'heal', x: 80, y: 112 },
+  shield: { name: 'shield', x: 80, y: 104 },
+  buff: { name: 'charge', x: 80, y: 100 },
+  win: { name: 'firework', x: 80, y: 116 },
+}
 
 // หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้, used = สกิลที่ใช้ไปแล้ววันนี้
 // onUse = บันทึกว่าใช้สกิลไปแล้ว (แพ้แล้วสู้ใหม่ สกิลนั้นก็หายไป)
@@ -19,6 +31,8 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
   const [target, setTarget] = useState(null) // ตำแหน่งวงกลม SCAN (%)
   const [game, setGame] = useState(null) // มินิเกมที่กำลังเล่น { name, quest }
   const lastGame = useRef(null) // กันสุ่มได้เกมเดิมติดกัน
+  const [fx, setFx] = useState([]) // คิวเอฟเฟกต์ที่จะเล่นบนบอส
+  const fxCount = useRef(0)
 
   const skills = QUESTS.filter((q) => done.includes(q.id) && !used.includes(q.id) && q.skill.type !== 'passive')
 
@@ -50,6 +64,9 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
     setScanLocked(false) // ผ่านไป 1 เทิร์นแล้ว สแกนใหม่ได้
     if (quest.id !== PUNCH.id) onUse(quest.id)
     if (next.result === 'win') onWin()
+    const kind = quest.id === PUNCH.id ? 'punch' : quest.skill.type
+    const queue = [FX[kind], next.result === 'win' && FX.win].filter(Boolean)
+    setFx(queue.map((f) => ({ key: ++fxCount.current, fx: f })))
   }
 
   function startScan() {
@@ -77,6 +94,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
     <section className="battle-screen" style={{ '--boss-color': boss.color }}>
       <div className="arena">
         <BossSprite boss={boss} className="arena-boss" />
+        {fx[0] && <PixelFx key={fx[0].key} {...fx[0].fx} onDone={() => setFx((q) => q.slice(1))} />}
         <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span></p>
         <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
       </div>

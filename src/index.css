@@ -381,3 +381,16 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .chip { min-height: 44px; padding: 6px 16px; font-weight: 600; color: var(--text); background: var(--panel);
   border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 3px 0 var(--ink); }
 @media (prefers-reduced-motion: reduce) { .avatar-big { animation: none; } }
+
+/* เอฟเฟกต์ pixelfx: ผืน 160x120 ขยาย 2 เท่า วางทับบอส ไม่เปลี่ยน layout หน้าต่อสู้ */
+.arena { position: relative; }
+.pixel-fx { position: absolute; top: -18px; left: 50%; width: 320px; height: 240px; transform: translateX(-50%);
+  image-rendering: pixelated; pointer-events: none; }
+/* ฉลองกลางจอ: พื้นมืดให้แสงเรืองอ่านออกทุกธีม กดทะลุได้ */
+.fx-toast { position: fixed; left: 50%; top: 38%; z-index: 20; transform: translate(-50%, -50%); pointer-events: none;
+  padding: 8px; background: #1E1B2E; border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 5px 0 var(--ink);
+  animation: toast-in 0.15s ease-out; }
+.fx-toast .pixel-fx { position: static; display: block; transform: none; width: auto; height: auto; }
+.fx-toast.levelUp .pixel-fx { width: min(352px, 80vw); }
+.fx-toast.quest .pixel-fx { width: min(306px, 80vw); }
+@keyframes toast-in { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
