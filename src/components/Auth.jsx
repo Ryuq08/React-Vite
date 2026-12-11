@@ -11,9 +11,9 @@ const thai = (msg) => ERRORS[msg] || (msg?.includes('at least 6') ? 'รหั�
 
 const TITLES = { signin: 'เข้าสู่ระบบ', signup: 'สมัครสมาชิก', reset: 'ลืมรหัสผ่าน', newpass: 'ตั้งรหัสผ่านใหม่' }
 
-// หน้าเข้าแอป: mode = signin | signup | reset | newpass (มาจากลิงก์รีเซ็ตรหัสในอีเมล)
+// หน้าเข้าแอป: mode = welcome | signin | signup | reset | newpass (มาจากลิงก์รีเซ็ตรหัสในอีเมล)
 export default function Auth({ recovery = false, onRecovered }) {
-  const [mode, setMode] = useState(recovery ? 'newpass' : 'signin')
+  const [mode, setMode] = useState(recovery ? 'newpass' : 'welcome')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -50,6 +50,22 @@ export default function Auth({ recovery = false, onRecovered }) {
     }
     if (res?.error) setError(thai(res.error.message))
     setBusy(false)
+  }
+
+  if (mode === 'welcome') {
+    return (
+      <main className="auth splash">
+        <div className="auth-brand">
+          <div className="splash-logo" aria-hidden="true">⚔️</div>
+          <h1>MoodQuest</h1>
+          <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
+        </div>
+        <div className="splash-actions">
+          <button onClick={() => go('signup')}>เริ่มผจญภัย</button>
+          <button className="link" onClick={() => go('signin')}>มีบัญชีแล้ว · เข้าสู่ระบบ</button>
+        </div>
+      </main>
+    )
   }
 
   return (

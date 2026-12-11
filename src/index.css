@@ -38,11 +38,10 @@
 body { margin: 0; min-height: 100vh; transition: background-color 0.3s; background:
   radial-gradient(circle at 15% 0%, var(--primary-glow), transparent 40%), var(--bg); }
 
-.app { max-width: 640px; margin: 0 auto; padding: 48px 20px; }
+.app { max-width: 640px; margin: 0 auto; padding: 32px 20px 104px; }
 
-.app-header { border-left: 3px solid var(--primary); padding-left: 16px; margin-bottom: 32px; }
+.app-header { margin-bottom: 24px; }
 h1, h2, .boss-name, .stat-num, .arena-name { font-family: Kanit, 'Noto Sans Thai', sans-serif; }
-.app-header h1 { margin: 4px 0; font-size: 2.6rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .tag { margin: 0; font-size: 0.75rem; color: var(--primary); font-family: ui-monospace, monospace; letter-spacing: 0.1em; }
 .sub { margin: 0; color: var(--muted); }
 /* หลอด EXP แบบเกม: ขีดแบ่งทุก 10% */
@@ -139,9 +138,6 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .used { color: var(--danger); font-style: normal; }
 
 /* แท็บ */
-.tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
-.tabs button { background: transparent; color: var(--muted); padding: 10px 18px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs button.active { color: var(--text); border-bottom-color: var(--primary); }
 
 /* เลือกธีม */
 .theme-picker { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
@@ -243,7 +239,6 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .riddle-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 /* บัญชีผู้เล่น (หัวเว็บ) */
-.account { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.85rem; }
 .sync { color: var(--muted); }
 .sync.error { color: var(--danger); }
 .signout { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; min-height: 32px; }
@@ -263,3 +258,30 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .auth-links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .auth-links button { background: transparent; color: var(--primary); padding: 8px 0; min-height: 44px; }
 .auth-loading { text-align: center; padding: 80px 20px; color: var(--muted); }
+
+/* แถบเมนูล่าง: ติดขอบล่างจอ กดง่ายด้วยนิ้วโป้ง */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center;
+  background: var(--panel); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+.bottom-nav button { flex: 1; max-width: 160px; display: grid; justify-items: center; gap: 2px; min-height: 56px;
+  background: transparent; color: var(--muted); font-size: 0.8rem; border-radius: 12px; }
+.bottom-nav button span { font-size: 1.3rem; }
+.bottom-nav button.active { color: var(--primary); background: var(--primary-glow); }
+
+.journal-shortcut { display: grid; gap: 4px; width: 100%; text-align: left; margin: 20px 0; padding: 18px 20px;
+  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); }
+.journal-shortcut span { color: var(--muted); font-size: 0.9rem; }
+.journal-shortcut:hover { border-color: var(--primary); }
+
+.profile { display: grid; gap: 14px; justify-items: start; background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 24px; }
+.profile h2 { margin: 0; font-size: 1.6rem; color: var(--text); }
+.profile .sync { margin: 0; }
+
+/* หน้าเข้าแอป */
+.splash { min-height: 100vh; min-height: 100dvh; align-content: center; padding-top: 0; padding-bottom: 0; }
+.splash-logo { font-size: 4rem; margin-bottom: 8px; }
+.splash .auth-brand h1 { font-size: 3rem; }
+.splash-actions { display: grid; gap: 8px; }
+.splash-actions button { min-height: 52px; font-size: 1.05rem; border-radius: 12px; }
+.splash-actions button:first-child { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+.splash-actions .link { background: transparent; color: var(--primary); }

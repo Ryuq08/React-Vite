@@ -11,6 +11,15 @@ import {
   EXP_PER_QUEST, EXP_PER_WIN, EXP_PER_LEVEL, MAX_LEVEL,
 } from './lib/quests.js'
 
+const TABS = [
+  { id: 'today', icon: '⚔️', label: 'วันนี้' },
+  { id: 'journal', icon: '📝', label: 'บันทึก' },
+  { id: 'stats', icon: '📊', label: 'สถิติ' },
+  { id: 'profile', icon: '👤', label: 'โปรไฟล์' },
+]
+
+const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateString()
+
 // การต่อสู้ของวันนี้: used = สกิลที่ใช้ไปแล้ว, won = ปราบบอสแล้ว (รีเซ็ตทุกวัน)
 function todayBattle(saved, now = new Date()) {
   const date = now.toDateString()
@@ -86,12 +95,15 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     })
   }
 
+  const expNow = level === MAX_LEVEL ? EXP_PER_LEVEL : player.exp % EXP_PER_LEVEL
+  const name = user?.user_metadata?.name || user?.email || 'ผู้กล้า'
+  const wroteToday = entries.filter((e) => isToday(e.createdAt)).length
+
   return (
     <main className="app">
       <header className="app-header">
         <p className="tag">
-          LV.{level} · {titleForLevel(level)} ·{' '}
-          {level === MAX_LEVEL ? 'MAX' : `EXP ${player.exp % EXP_PER_LEVEL}/${EXP_PER_LEVEL}`}
+          {name} · LV.{level} · {titleForLevel(level)} · {level === MAX_LEVEL ? 'MAX' : `EXP ${expNow}/${EXP_PER_LEVEL}`}
         </p>
         <div
           className="exp-bar"
@@ -99,64 +111,80 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
           aria-label="EXP"
           aria-valuemin={0}
           aria-valuemax={EXP_PER_LEVEL}
-          aria-valuenow={level === MAX_LEVEL ? EXP_PER_LEVEL : player.exp % EXP_PER_LEVEL}
+          aria-valuenow={expNow}
         >
-          <div style={{ width: `${level === MAX_LEVEL ? 100 : ((player.exp % EXP_PER_LEVEL) / EXP_PER_LEVEL) * 100}%` }} />
+          <div style={{ width: `${(expNow / EXP_PER_LEVEL) * 100}%` }} />
         </div>
-        <h1>MoodQuest</h1>
-        <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
-        {user && (
-          <div className="account">
-            <span>{user.user_metadata?.name || user.email}</span>
-            <span className={`sync ${syncStatus}`} role="status">
-              {{ saving: 'กำลังบันทึก...', saved: 'บันทึกแล้ว', error: 'บันทึกไม่สำเร็จ' }[syncStatus]}
-            </span>
-            <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>
-          </div>
-        )}
-        <div className="theme-picker" role="group" aria-label="ธีมสี">
-          <span>ธีม</span>
-          {THEMES.map((t) => (
-            <button
-              key={t.id}
-              className="theme-dot"
-              style={{ '--swatch': t.swatch }}
-              aria-label={t.name}
-              aria-pressed={theme === t.id}
-              title={t.name}
-              onClick={() => setTheme(t.id)}
-            />
-          ))}
-        </div>
-        {import.meta.env.DEV && (
-          <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตวันนี้ (dev)</button>
-        )}
       </header>
-      <nav className="tabs" aria-label="เมนู">
-        <button className={tab === 'today' ? 'active' : ''} onClick={() => setTab('today')}>วันนี้</button>
-        <button className={tab === 'stats' ? 'active' : ''} onClick={() => setTab('stats')}>สถิติ</button>
-      </nav>
-      {tab === 'stats' ? (
-        <Stats entries={entries} history={player.history} />
-      ) : fighting && boss && !boss.rest ? (
-        <Battle
-          boss={boss}
-          level={level}
-          done={quests.done}
-          used={battle.used}
-          onUse={markSkillUsed}
-          onWin={winBattle}
-          onClose={() => setFighting(false)}
-        />
-      ) : (
-        <BossCard boss={boss} defeated={battle.won} onFight={() => setFighting(true)} />
-      )}
+
       {tab === 'today' && (
         <>
+          {fighting && boss && !boss.rest ? (
+            <Battle
+              boss={boss}
+              level={level}
+              done={quests.done}
+              used={battle.used}
+              onUse={markSkillUsed}
+              onWin={winBattle}
+              onClose={() => setFighting(false)}
+            />
+          ) : (
+            <BossCard boss={boss} defeated={battle.won} onFight={() => setFighting(true)} />
+          )}
+          <button className="journal-shortcut" onClick={() => setTab('journal')}>
+            <strong>วันนี้รู้สึกยังไง?</strong>
+            <span>{wroteToday ? `เขียนแล้ว ${wroteToday} บันทึก · แตะเพื่อเขียนเพิ่ม` : 'แตะเพื่อเขียนบันทึก'}</span>
+          </button>
           <QuestList done={quests.done} used={battle.used} onToggle={toggleQuest} />
-          <Journal entries={entries} setEntries={setEntries} />
         </>
       )}
+      {tab === 'journal' && <Journal entries={entries} setEntries={setEntries} />}
+      {tab === 'stats' && <Stats entries={entries} history={player.history} />}
+      {tab === 'profile' && (
+        <section className="profile">
+          <h2>{name}</h2>
+          {user && <p className="sub">{user.email}</p>}
+          <p className="tag">LV.{level} · {titleForLevel(level)} · EXP รวม {player.exp}</p>
+          {user && (
+            <p className={`sync ${syncStatus}`} role="status">
+              {{ saving: 'กำลังบันทึก...', saved: 'บันทึกขึ้นคลาวด์แล้ว', error: 'บันทึกไม่สำเร็จ' }[syncStatus]}
+            </p>
+          )}
+          <div className="theme-picker" role="group" aria-label="ธีมสี">
+            <span>ธีม</span>
+            {THEMES.map((t) => (
+              <button
+                key={t.id}
+                className="theme-dot"
+                style={{ '--swatch': t.swatch }}
+                aria-label={t.name}
+                aria-pressed={theme === t.id}
+                title={t.name}
+                onClick={() => setTheme(t.id)}
+              />
+            ))}
+          </div>
+          {user && <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>}
+          {import.meta.env.DEV && (
+            <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตวันนี้ (dev)</button>
+          )}
+        </section>
+      )}
+
+      <nav className="bottom-nav" aria-label="เมนู">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            className={tab === t.id ? 'active' : ''}
+            aria-current={tab === t.id ? 'page' : undefined}
+            onClick={() => setTab(t.id)}
+          >
+            <span aria-hidden="true">{t.icon}</span>
+            {t.label}
+          </button>
+        ))}
+      </nav>
     </main>
   )
 }
