@@ -4,6 +4,7 @@ import BossCard from './components/BossCard.jsx'
 import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
 import Stats from './components/Stats.jsx'
+import Icon from './components/Icon.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
 import {
@@ -12,10 +13,10 @@ import {
 } from './lib/quests.js'
 
 const TABS = [
-  { id: 'today', icon: '⚔️', label: 'วันนี้' },
-  { id: 'journal', icon: '📝', label: 'บันทึก' },
-  { id: 'stats', icon: '📊', label: 'สถิติ' },
-  { id: 'profile', icon: '👤', label: 'โปรไฟล์' },
+  { id: 'today', icon: 'sword', label: 'วันนี้' },
+  { id: 'journal', icon: 'book', label: 'บันทึก' },
+  { id: 'stats', icon: 'chart', label: 'สถิติ' },
+  { id: 'profile', icon: 'user', label: 'โปรไฟล์' },
 ]
 
 const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateString()
@@ -180,7 +181,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             aria-current={tab === t.id ? 'page' : undefined}
             onClick={() => setTab(t.id)}
           >
-            <span aria-hidden="true">{t.icon}</span>
+            <Icon name={t.icon} />
             {t.label}
           </button>
         ))}

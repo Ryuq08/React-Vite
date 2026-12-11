@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase.js'
+import Icon from './Icon.jsx'
 
 // แปลข้อความ error ที่เจอบ่อยเป็นภาษาไทย ที่เหลือแสดงตามจริง
 const ERRORS = {
@@ -56,7 +57,7 @@ export default function Auth({ recovery = false, onRecovered }) {
     return (
       <main className="auth splash">
         <div className="auth-brand">
-          <div className="splash-logo" aria-hidden="true">⚔️</div>
+          <div className="splash-logo" aria-hidden="true"><Icon name="sword" size={56} /></div>
           <h1>MoodQuest</h1>
           <p className="sub">เขียนความรู้สึก เปลี่ยนเป็นบอส แล้วเอาชนะมันด้วยชีวิตจริง</p>
         </div>
