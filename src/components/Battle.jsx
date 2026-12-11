@@ -119,7 +119,7 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
           <div className="box-log">
             <p>* {boss.name} [{boss.rank.name}]</p>
             <p>* HP {state.bossHp}/{boss.maxHp} · ATK {boss.atk}{boss.streak > 1 && ` · ติดกัน ${boss.streak} วัน`}</p>
-            <p>* จุดอ่อน: {weakQuest.skill.name} ({weakQuest.text})</p>
+            <p>* จุดอ่อน: {weakQuest ? `${weakQuest.skill.name} (${weakQuest.text})` : 'ไม่มี ต้องสู้กันตรง ๆ'}</p>
             <button className="box-back" onClick={() => setBox('log')}>‹ ตกลง</button>
           </div>
         )}
