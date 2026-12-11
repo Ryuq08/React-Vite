@@ -7,6 +7,7 @@ import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
 import Avatar from './components/Avatar.jsx'
 import CharacterCreator from './components/CharacterCreator.jsx'
+import PixelFx from './components/PixelFx.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
 import {
@@ -20,6 +21,12 @@ const TABS = [
   { id: 'stats', icon: 'chart', label: 'สถิติ' },
   { id: 'profile', icon: 'user', label: 'โปรไฟล์' },
 ]
+
+// เอฟเฟกต์ฉลองกลางจอ (ขนาดผืนและจุดกำเนิดตามไฟล์ของ pixelfx)
+const CELEBRATE = {
+  levelUp: { name: 'levelUp', width: 176, height: 138, x: 88, y: 114 },
+  quest: { name: 'quest', width: 204, height: 92, x: 102, y: 46 },
+}
 
 const isToday = (iso) => new Date(iso).toDateString() === new Date().toDateString()
 
@@ -46,6 +53,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   const [fighting, setFighting] = useState(false)
   const [tab, setTab] = useState('today')
   const [theme, setTheme] = useState(loadTheme)
+  const [celebrate, setCelebrate] = useState(null)
 
   useEffect(() => saveEntries(entries), [entries])
   useEffect(() => savePlayer(player), [player])
@@ -60,8 +68,15 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   const level = levelFromExp(player.exp)
   const boss = getTodayBoss(entries, level)
 
+  // ได้ EXP แล้วเลเวลขึ้น = ฉลองเลเวลอัพ (สำคัญกว่าเควสสำเร็จ)
+  function celebrateGain(gain, fallback) {
+    const kind = levelFromExp(player.exp + gain) > level ? 'levelUp' : fallback
+    if (kind) setCelebrate({ key: Date.now(), fx: CELEBRATE[kind] })
+  }
+
   // กดเช็ค = +EXP, กดยกเลิก (กดผิด) = คืน EXP
   function toggleQuest(id) {
+    if (!quests.done.includes(id)) celebrateGain(EXP_PER_QUEST, 'quest')
     setPlayer((p) => {
       const q = todayProgress(p.quests)
       const isDone = q.done.includes(id)
@@ -81,6 +96,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   }
 
   function winBattle() {
+    celebrateGain(EXP_PER_WIN, null)
     setPlayer((p) =>
       withHistory({ ...p, exp: p.exp + EXP_PER_WIN, battle: { ...todayBattle(p.battle), won: true } }, { won: true }),
     )
@@ -180,6 +196,12 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตบอส + เควสวันนี้ (แอดมิน)</button>
           )}
         </section>
+      )}
+
+      {celebrate && (
+        <div className={`fx-toast ${celebrate.fx.name}`}>
+          <PixelFx key={celebrate.key} {...celebrate.fx} onDone={() => setCelebrate(null)} />
+        </div>
       )}
 
       <nav className="bottom-nav" aria-label="เมนู">
