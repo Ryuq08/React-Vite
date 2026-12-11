@@ -4,34 +4,34 @@
 export const BOSSES = {
   เครียด: [
     { name: 'Deadline Golem', icon: '🗿', sprite: '/bosses/deadline-golem.png', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
-    { name: 'Inbox Hydra', icon: '📬', color: '#7d8aa6', desc: 'งูหลายหัวที่ตัดงานไปหนึ่ง งอกมาใหม่สอง' },
+    { name: 'Inbox Hydra', icon: '📬', sprite: '/bosses/inbox-hydra.png', color: '#7d8aa6', desc: 'งูหลายหัวที่ตัดงานไปหนึ่ง งอกมาใหม่สอง' },
   ],
   กังวล: [
     { name: 'Shadow of Doubt', icon: '👤', sprite: '/bosses/shadow-of-doubt.png', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
-    { name: 'Whisper Moth', icon: '🦋', color: '#8a7dff', desc: 'ผีเสื้อกลางคืนที่บินวนในหัวไม่ยอมหยุด' },
+    { name: 'Whisper Moth', icon: '🦋', sprite: '/bosses/whisper-moth.png', color: '#8a7dff', desc: 'ผีเสื้อกลางคืนที่บินวนในหัวไม่ยอมหยุด' },
   ],
   เศร้า: [
     { name: 'Rain Wraith', icon: '🌧️', sprite: '/bosses/rain-wraith.png', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
-    { name: 'Gray Tide', icon: '🌊', color: '#5b7fa8', desc: 'คลื่นสีเทาที่ซัดเข้ามาเงียบ ๆ ทีละนิด' },
+    { name: 'Gray Tide', icon: '🌊', sprite: '/bosses/gray-tide.png', color: '#5b7fa8', desc: 'คลื่นสีเทาที่ซัดเข้ามาเงียบ ๆ ทีละนิด' },
   ],
   โกรธ: [
     { name: 'Flame Berserker', icon: '🔥', sprite: '/bosses/flame-berserker.png', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },
-    { name: 'Thunder Boar', icon: '🐗', color: '#ff8a3d', desc: 'หมูป่าสายฟ้า พุ่งชนทุกอย่างที่ขวางหน้า' },
+    { name: 'Thunder Boar', icon: '🐗', sprite: '/bosses/thunder-boar.png', color: '#ff8a3d', desc: 'หมูป่าสายฟ้า พุ่งชนทุกอย่างที่ขวางหน้า' },
   ],
   เหนื่อย: [
     { name: 'Sleep Slime', icon: '🫠', sprite: '/bosses/sleep-slime.png', color: '#5fd3a0', weakTo: 'fruit', desc: 'สไลม์ที่ค่อย ๆ ดูดพลังไปทีละนิด' },
-    { name: 'Couch Kraken', icon: '🛋️', color: '#4fb38a', desc: 'หนวดยักษ์ที่ดึงเราจมลงโซฟา' },
+    { name: 'Couch Kraken', icon: '🛋️', sprite: '/bosses/couch-kraken.png', color: '#4fb38a', desc: 'หนวดยักษ์ที่ดึงเราจมลงโซฟา' },
   ],
   เหงา: [
     { name: 'Echo Ghost', icon: '👻', sprite: '/bosses/echo-ghost.png', color: '#b9c3d6', weakTo: 'social', desc: 'ผีที่ทำให้ห้องเงียบจนได้ยินเสียงตัวเองสะท้อน' },
-    { name: 'Silent Lantern', icon: '🏮', color: '#c9a86b', desc: 'โคมไฟที่ส่องให้เห็นแค่เงาของเราคนเดียว' },
+    { name: 'Silent Lantern', icon: '🏮', sprite: '/bosses/silent-lantern.png', color: '#c9a86b', desc: 'โคมไฟที่ส่องให้เห็นแค่เงาของเราคนเดียว' },
   ],
   กลัว: [
     { name: 'Night Terror', icon: '🕷️', sprite: '/bosses/night-terror.png', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
     { name: 'Closet Lurker', icon: '🚪', color: '#7a4dbf', desc: 'ตาคู่หนึ่งที่จ้องออกมาจากตู้ที่ปิดไม่สนิท' },
   ],
   รู้สึกผิด: [
-    { name: 'Chain of Regret', icon: '⛓️', color: '#8f8f9e', desc: 'โซ่ที่ลากเรื่องเก่าตามมาไม่ยอมปล่อย' },
+    { name: 'Regret Anchor', icon: '⚓', sprite: '/bosses/regret-anchor.png', color: '#a0643c', desc: 'สมอสนิมเขรอะที่ถ่วงเราไว้กับเรื่องเก่า ไม่ให้ไปไหน' },
     { name: 'Guilt Crow', icon: '🐦‍⬛', sprite: '/bosses/guilt-crow.png', color: '#5e5a6e', desc: 'อีกาที่เกาะไหล่ คอยย้ำเรื่องที่พลาดไป' },
   ],
   หมดไฟ: [
@@ -44,11 +44,11 @@ export const BOSSES = {
   ],
   สับสน: [
     { name: 'Maze Mimic', icon: '🌀', sprite: '/bosses/maze-mimic.png', color: '#5fb3c9', desc: 'เขาวงกตที่เปลี่ยนทางทุกครั้งที่เดิน' },
-    { name: 'Fog Jester', icon: '🃏', color: '#8fa0b3', desc: 'ตัวตลกในหมอกที่หัวเราะใส่ทุกคำถาม' },
+    { name: 'Tangle Puppet', icon: '🪆', sprite: '/bosses/tangle-puppet.png', color: '#3fa3a0', desc: 'หุ่นชักที่สายพันตัวเองจนขยับไปทางไหนก็ผิด' },
   ],
   อับอาย: [
-    { name: 'Blush Phantom', icon: '🫣', color: '#e07a9a', desc: 'วิญญาณที่ทำให้หน้าร้อนผ่าวอยากมุดดินหนี' },
-    { name: 'Mirror Imp', icon: '🪞', color: '#b38fd9', desc: 'ปีศาจในกระจกที่ฉายภาพตอนเราปล่อยไก่ซ้ำ ๆ' },
+    { name: 'Blush Hermit', icon: '🦀', sprite: '/bosses/blush-hermit.png', color: '#e07a7a', desc: 'ปูเสฉวนหน้าแดงที่มุดเปลือกหนีทุกครั้งที่มีคนมอง' },
+    { name: 'Mirror Imp', icon: '🪞', sprite: '/bosses/mirror-imp.png', color: '#b38fd9', desc: 'ปีศาจในกระจกที่ฉายภาพตอนเราปล่อยไก่ซ้ำ ๆ' },
   ],
 }
 
