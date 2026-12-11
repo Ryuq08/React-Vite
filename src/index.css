@@ -130,6 +130,10 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 
 /* ต่อสู้ */
 .rank { color: var(--text); }
+/* บอสดุ (20% ของวัน) */
+.elite-badge { display: inline-block; margin-left: 6px; padding: 0 8px; font-size: 0.75rem; font-weight: 700; color: #fff;
+  background: #e5484d; border-radius: 99px; vertical-align: middle; }
+.elite-hint { margin: 8px 0 0; font-weight: 600; color: #e5484d; }
 .streak { color: var(--danger); }
 .fight { margin-top: 16px; width: 100%; min-height: 46px; border-radius: 12px; background: var(--primary); color: var(--on-primary); padding: 12px; font-weight: 700; letter-spacing: 0.05em; }
 .fight:hover { filter: brightness(1.15); }

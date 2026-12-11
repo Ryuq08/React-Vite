@@ -1,4 +1,5 @@
 import BossSprite from './BossSprite.jsx'
+import { EXP_PER_ELITE_WIN } from '../lib/quests.js'
 // boss มาจาก App (คำนวณตามเลเวลแล้ว), defeated = ปราบแล้ววันนี้, onFight = กดปุ่มสู้
 export default function BossCard({ boss, defeated, onFight }) {
   if (!boss) {
@@ -24,6 +25,7 @@ export default function BossCard({ boss, defeated, onFight }) {
     <section className={defeated ? 'boss-card defeated' : 'boss-card'} style={{ '--boss-color': boss.color }}>
       <p className="boss-label">
         บอสวันนี้ · {boss.emotion} · <span className="rank">{boss.rank.name}</span>
+        {boss.elite && <span className="elite-badge">ดุ</span>}
         {boss.streak > 1 && <span className="streak"> · ติดกัน {boss.streak} วัน 📈</span>}
       </p>
       <div className="boss-main">
@@ -40,7 +42,10 @@ export default function BossCard({ boss, defeated, onFight }) {
       {defeated ? (
         <p className="boss-defeated">ปราบแล้ววันนี้ 🏆 พรุ่งนี้มาเจอกันใหม่</p>
       ) : (
-        <button className="fight" onClick={onFight}>สู้! ⚔️</button>
+        <>
+          {boss.elite && <p className="elite-hint">วันนี้บอสดุ! เลือดหนาตีแรง ชนะได้ +{EXP_PER_ELITE_WIN} EXP</p>}
+          <button className="fight" onClick={onFight}>สู้! ⚔️</button>
+        </>
       )}
     </section>
   )
