@@ -432,3 +432,11 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .box-hint.good { color: var(--good); }
 .box-hint.bad { color: var(--bad); }
 @media (prefers-reduced-motion: reduce) { .scan-card { transition: none; } }
+
+/* หน้าสร้างตัวละครครั้งแรก + ช่องชื่อ */
+.onboarding { padding-top: 32px; }
+.onboarding .auth-brand h1 { font-size: 2rem; text-transform: none; }
+.creator-name { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.creator-name input { min-height: 44px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg);
+  border: 3px solid var(--ink); border-radius: 14px; }
+.creator-name input:focus { outline: none; box-shadow: 0 0 0 3px var(--pop); }

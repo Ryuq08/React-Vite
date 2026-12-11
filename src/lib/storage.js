@@ -14,7 +14,7 @@ function save(key, value) {
 export const loadEntries = () => load('moodquest.entries', [])
 export const saveEntries = (entries) => save('moodquest.entries', entries)
 
-// player = { exp, avatar, quests: { date, done }, battle: { date, used, won }, history: { [date]: { quests, won } } }
+// player = { exp, name, avatar, quests: { date, done }, battle: { date, used, won }, history: { [date]: { quests, won } } }
 export const loadPlayer = () => load('moodquest.player', { exp: 0, quests: null })
 export const savePlayer = (player) => save('moodquest.player', player)
 
