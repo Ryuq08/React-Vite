@@ -15,16 +15,19 @@ const FX = {
   heal: { name: 'heal', x: 80, y: 112 },
   shield: { name: 'shield', x: 80, y: 104 },
   buff: { name: 'charge', x: 80, y: 100 },
+  regen: { name: 'heal', x: 80, y: 112 },
+  counter: { name: 'shield', x: 80, y: 104 },
   win: { name: 'firework', x: 80, y: 116 },
 }
 
 // หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้ (สกิลที่ใช้แล้วนับใน state.used แพ้แล้วเปิดใหม่ = ได้คืนครบ)
 export default function Battle({ boss, level, done, onWin, onClose }) {
-  const hasVitalFeast = done.includes('meal')
-  const [state, setState] = useState(() => startBattle(boss, level, hasVitalFeast))
+  const [state, setState] = useState(() => startBattle(boss, level, done))
   // box = สิ่งที่แสดงในกล่องกลาง: 'log' ข้อความต่อสู้, 'skills' รายการสกิล, 'scan' มินิเกม, 'info' ข้อมูลบอส
   const [box, setBox] = useState('log')
-  const [scanned, setScanned] = useState(false) // สแกนสำเร็จแล้ว = เห็นจุดอ่อน
+  const [scanHitOk, setScanned] = useState(false) // สแกนสำเร็จแล้ว = เห็นจุดอ่อน
+  const scanned = scanHitOk || state.revealed // Battle Plan ก็เปิดจุดอ่อนได้
+  const [tab, setTab] = useState('attack') // แท็บสกิล: 'attack' โจมตี / 'support' ช่วยเหลือ
   const [scanLocked, setScanLocked] = useState(false) // สแกนพลาด = ล็อกจนกว่าจะผ่าน 1 เทิร์น
   const [game, setGame] = useState(null) // มินิเกมที่กำลังเล่น { name, quest }
   const lastGame = useRef(null) // กันสุ่มได้เกมเดิมติดกัน
@@ -32,6 +35,8 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
   const fxCount = useRef(0)
 
   const skills = QUESTS.filter((q) => done.includes(q.id) && !state.used.includes(q.id) && q.skill.type !== 'passive')
+  const isAttack = (q) => q.skill.type === 'attack' || q.skill.type === 'weaken'
+  const tabs = { attack: skills.filter(isAttack), support: skills.filter((q) => !isAttack(q)) }
 
   // ต่อย = หลอดกดให้ตรง (ผลเป็นดาเมจ), สกิลที่ทำดาเมจ = มินิเกมสุ่ม (ผลเป็นตัวคูณดาเมจ)
   function act(quest) {
@@ -95,14 +100,21 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
         )}
 
         {box === 'skills' && (
-          <div className="box-skills">
-            {skills.length === 0 && <p className="box-empty">* ยังไม่มีสกิล ไปทำเควสก่อน</p>}
-            {skills.map((q) => (
-              <button key={q.id} className={isWeak(q) ? 'skill-btn weak' : 'skill-btn'} onClick={() => act(q)}>
-                <span>{q.icon} {q.skill.name}</span>
-                <small>{q.skill.desc}{isWeak(q) && ' · จุดอ่อน x2'}</small>
-              </button>
-            ))}
+          <div>
+            <div className="skill-tabs" role="tablist">
+              <button role="tab" aria-selected={tab === 'attack'} onClick={() => setTab('attack')}>⚔️ โจมตี {tabs.attack.length}</button>
+              <button role="tab" aria-selected={tab === 'support'} onClick={() => setTab('support')}>✨ ช่วยเหลือ {tabs.support.length}</button>
+            </div>
+            <div className="box-skills">
+              {tabs[tab].length === 0 && <p className="box-empty">* ยังไม่มีสกิล ไปทำเควสก่อน</p>}
+              {[...tabs[tab]].sort((a, b) => isWeak(b) - isWeak(a)).map((q) => (
+                <button key={q.id} className={isWeak(q) ? 'skill-btn weak' : 'skill-btn'} title={q.skill.desc} onClick={() => act(q)}>
+                  <span className="skill-icon">{q.icon}</span>
+                  <b>{q.skill.name}</b>
+                  <small>{q.skill.tag}{isWeak(q) && ' · x2'}</small>
+                </button>
+              ))}
+            </div>
             <button className="box-back" onClick={() => setBox('log')}>‹ กลับ</button>
           </div>
         )}
@@ -140,6 +152,10 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
         <span className="hp-num">{state.playerHp}/{state.playerMax}</span>
         {state.shieldTurns > 0 && <span>🛡️x{state.shieldTurns}</span>}
         {state.clarity && <span>✨x1.5</span>}
+        {state.boost > 0 && <span>⚔+{state.boost}</span>}
+        {state.regenTurns > 0 && <span>💚x{state.regenTurns}</span>}
+        {state.counter > 0 && <span>↩️</span>}
+        {state.parryTurns > 0 && <span>🌅x{state.parryTurns}</span>}
       </div>
 
       <div className="battle-menu">

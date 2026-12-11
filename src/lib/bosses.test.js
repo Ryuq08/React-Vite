@@ -23,10 +23,10 @@ test('บอสของวัน: ผลเดิมเมื่อรีเฟ
   assert.equal(pickBoss(days[0], 'ดีใจ'), undefined)
 })
 
-test('อารมณ์ใหม่สร้างบอสได้ (ไม่มีจุดอ่อน)', () => {
+test('อารมณ์ใหม่สร้างบอสได้ (มีจุดอ่อนแล้ว)', () => {
   const now = new Date(2026, 11, 12, 10)
   const boss = getTodayBoss([{ createdAt: now.toISOString(), mood: { emotion: 'อับอาย', stress: 60 } }], 1, now)
   assert.ok(BOSSES['อับอาย'].some((b) => b.name === boss.name))
-  assert.equal(boss.weakTo, undefined)
+  assert.ok(boss.weakTo)
   assert.ok(boss.maxHp > 0 && boss.atk > 0)
 })
