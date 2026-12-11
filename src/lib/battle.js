@@ -2,7 +2,7 @@
 // state = ข้อมูลการต่อสู้ปัจจุบัน ทุกฟังก์ชันคืน state ใหม่ ไม่แก้ของเดิม
 import { playerStats } from './quests.js'
 
-export const PUNCH = { id: 'punch', icon: '👊', skill: { name: 'หมัดธรรมดา', type: 'attack', power: 10, desc: 'โจมตี 10 (ใช้ได้ไม่จำกัด)' } }
+export const PUNCH = { id: 'punch', icon: '👊', skill: { name: 'หมัดธรรมดา', type: 'attack', power: 15, desc: 'โจมตี 5-25 ตามความแม่น (ใช้ได้ไม่จำกัด)' } }
 
 export function startBattle(boss, level, hasVitalFeast) {
   const { maxHp } = playerStats(level, hasVitalFeast)

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   CRIT, MISS, BREATH_MS, breathScore, GOOD_WORDS, BAD_WORDS, CATCH_MS, catchScore,
-  MEMORY_ICONS, memoryLength, memoryScore, sample,
+  MEMORY_ICONS, memoryLength, memoryScore, sample, BAR_MS, PUNCH_MIN, PUNCH_MAX, barPos, punchDamage,
 } from '../lib/minigames.js'
 import { riddleLevel, riddleTime, riddleScore, pickRiddle } from '../lib/riddles.js'
 import { loadSeenRiddles, saveSeenRiddles } from '../lib/storage.js'
@@ -27,14 +27,49 @@ export default function MiniGame({ game, level, streak, onDone }) {
   }, [result])
 
   const props = { finish, locked: result !== null }
-  const { cls, text } = RESULT[result] ?? { cls: 'normal', text: 'ดี! ดาเมจ x1' }
+  const { cls, text } = game === 'bar' ? barResult(result) : RESULT[result] ?? { cls: 'normal', text: 'ดี! ดาเมจ x1' }
   return (
     <div className="mg-wrap">
+      {game === 'bar' && <Bar {...props} />}
       {game === 'breath' && <Breath {...props} />}
       {game === 'catch' && <Catch {...props} />}
       {game === 'riddle' && <Riddle {...props} lvl={riddleLevel(streak, level)} />}
       {game === 'memory' && <Memory {...props} length={memoryLength(level)} />}
       {result !== null && <p className={`mg-result ${cls}`} role="status">{text}</p>}
+    </div>
+  )
+}
+
+// หลอดต่อย: ผลเป็นดาเมจ (5-25) ไม่ใช่ตัวคูณ
+function barResult(dmg) {
+  if (dmg >= PUNCH_MAX - 1) return { cls: 'crit', text: `ตรงเป๊ะ! ต่อย ${dmg}` }
+  return { cls: dmg <= 8 ? 'miss' : 'normal', text: `ต่อย ${dmg}` }
+}
+
+// หลอดต่อย: เข็มวิ่งไปกลับ กดให้ตรงกลาง (ไม่กดภายใน 2 รอบ = ต่อยเบาสุด)
+function Bar({ finish, locked }) {
+  const [pos, setPos] = useState(0)
+  const posRef = useRef(0)
+  useEffect(() => {
+    if (locked) return
+    const start = performance.now()
+    let frame = requestAnimationFrame(function tick(now) {
+      const ms = now - start
+      if (ms >= BAR_MS * 4) return finish(PUNCH_MIN)
+      posRef.current = barPos(ms)
+      setPos(posRef.current)
+      frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [finish, locked])
+  return (
+    <div className="mg mg-bar">
+      <p className="box-hint">* กดตอนเข็มอยู่ตรงกลาง!</p>
+      <div className="bar-track">
+        <div className="bar-sweet" />
+        <div className="bar-needle" style={{ left: `${pos * 100}%` }} />
+      </div>
+      <button className="mg-btn" disabled={locked} onClick={() => finish(punchDamage(posRef.current))}>ต่อย!</button>
     </div>
   )
 }
