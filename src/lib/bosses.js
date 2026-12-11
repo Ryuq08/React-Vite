@@ -1,14 +1,55 @@
-// ข้อมูลบอส: อารมณ์ 1 แบบ = บอส 1 ตัว
+// ข้อมูลบอส: อารมณ์ 1 แบบ = บอส 2 ตัว สลับกันตามวัน (ตัวที่ไม่มี sprite ใช้ icon แทน)
 // อารมณ์ดี (ดีใจ, สงบ) ไม่มีบอส = วันพัก
-// weakTo = id เควสที่เป็นจุดอ่อน (สกิลนั้นตีบอสแรง x2)
+// weakTo = id เควสที่เป็นจุดอ่อน (สกิลนั้นตีบอสแรง x2) บอสใหม่ยังไม่มี รอเพิ่มตอนทำสกิลใหม่
 export const BOSSES = {
-  เครียด: { name: 'Deadline Golem', icon: '🗿', sprite: '/bosses/deadline-golem.png', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
-  กังวล: { name: 'Shadow of Doubt', icon: '👤', sprite: '/bosses/shadow-of-doubt.png', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
-  เศร้า: { name: 'Rain Wraith', icon: '🌧️', sprite: '/bosses/rain-wraith.png', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
-  โกรธ: { name: 'Flame Berserker', icon: '🔥', sprite: '/bosses/flame-berserker.png', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },
-  เหนื่อย: { name: 'Sleep Slime', icon: '🫠', sprite: '/bosses/sleep-slime.png', color: '#5fd3a0', weakTo: 'fruit', desc: 'สไลม์ที่ค่อย ๆ ดูดพลังไปทีละนิด' },
-  เหงา: { name: 'Echo Ghost', icon: '👻', sprite: '/bosses/echo-ghost.png', color: '#b9c3d6', weakTo: 'social', desc: 'ผีที่ทำให้ห้องเงียบจนได้ยินเสียงตัวเองสะท้อน' },
-  กลัว: { name: 'Night Terror', icon: '🕷️', sprite: '/bosses/night-terror.png', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
+  เครียด: [
+    { name: 'Deadline Golem', icon: '🗿', sprite: '/bosses/deadline-golem.png', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
+    { name: 'Inbox Hydra', icon: '📬', color: '#7d8aa6', desc: 'งูหลายหัวที่ตัดงานไปหนึ่ง งอกมาใหม่สอง' },
+  ],
+  กังวล: [
+    { name: 'Shadow of Doubt', icon: '👤', sprite: '/bosses/shadow-of-doubt.png', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
+    { name: 'Whisper Moth', icon: '🦋', color: '#8a7dff', desc: 'ผีเสื้อกลางคืนที่บินวนในหัวไม่ยอมหยุด' },
+  ],
+  เศร้า: [
+    { name: 'Rain Wraith', icon: '🌧️', sprite: '/bosses/rain-wraith.png', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
+    { name: 'Gray Tide', icon: '🌊', color: '#5b7fa8', desc: 'คลื่นสีเทาที่ซัดเข้ามาเงียบ ๆ ทีละนิด' },
+  ],
+  โกรธ: [
+    { name: 'Flame Berserker', icon: '🔥', sprite: '/bosses/flame-berserker.png', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },
+    { name: 'Thunder Boar', icon: '🐗', color: '#ff8a3d', desc: 'หมูป่าสายฟ้า พุ่งชนทุกอย่างที่ขวางหน้า' },
+  ],
+  เหนื่อย: [
+    { name: 'Sleep Slime', icon: '🫠', sprite: '/bosses/sleep-slime.png', color: '#5fd3a0', weakTo: 'fruit', desc: 'สไลม์ที่ค่อย ๆ ดูดพลังไปทีละนิด' },
+    { name: 'Couch Kraken', icon: '🛋️', color: '#4fb38a', desc: 'หนวดยักษ์ที่ดึงเราจมลงโซฟา' },
+  ],
+  เหงา: [
+    { name: 'Echo Ghost', icon: '👻', sprite: '/bosses/echo-ghost.png', color: '#b9c3d6', weakTo: 'social', desc: 'ผีที่ทำให้ห้องเงียบจนได้ยินเสียงตัวเองสะท้อน' },
+    { name: 'Silent Lantern', icon: '🏮', color: '#c9a86b', desc: 'โคมไฟที่ส่องให้เห็นแค่เงาของเราคนเดียว' },
+  ],
+  กลัว: [
+    { name: 'Night Terror', icon: '🕷️', sprite: '/bosses/night-terror.png', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
+    { name: 'Closet Lurker', icon: '🚪', color: '#7a4dbf', desc: 'ตาคู่หนึ่งที่จ้องออกมาจากตู้ที่ปิดไม่สนิท' },
+  ],
+  รู้สึกผิด: [
+    { name: 'Chain of Regret', icon: '⛓️', color: '#8f8f9e', desc: 'โซ่ที่ลากเรื่องเก่าตามมาไม่ยอมปล่อย' },
+    { name: 'Guilt Crow', icon: '🐦‍⬛', color: '#5e5a6e', desc: 'อีกาที่เกาะไหล่ คอยย้ำเรื่องที่พลาดไป' },
+  ],
+  หมดไฟ: [
+    { name: 'Ash Husk', icon: '🪫', color: '#9a8f86', desc: 'ร่างเถ้าถ่านที่ไฟข้างในดับไปแล้ว' },
+    { name: 'Burnout Candle', icon: '🕯️', color: '#d9a25f', desc: 'เทียนที่จุดสองหัวจนละลายหมด' },
+  ],
+  กดดัน: [
+    { name: 'Pressure Titan', icon: '🗜️', color: '#a6606b', desc: 'ยักษ์ที่บีบจากทุกทิศจนหายใจไม่ออก' },
+    { name: 'Clock Tyrant', icon: '⏰', color: '#c76b5a', desc: 'ทรราชนาฬิกาที่เร่งให้เร็วขึ้นทุกวินาที' },
+  ],
+  สับสน: [
+    { name: 'Maze Mimic', icon: '🌀', color: '#5fb3c9', desc: 'เขาวงกตที่เปลี่ยนทางทุกครั้งที่เดิน' },
+    { name: 'Fog Jester', icon: '🃏', color: '#8fa0b3', desc: 'ตัวตลกในหมอกที่หัวเราะใส่ทุกคำถาม' },
+  ],
+  อับอาย: [
+    { name: 'Blush Phantom', icon: '🫣', color: '#e07a9a', desc: 'วิญญาณที่ทำให้หน้าร้อนผ่าวอยากมุดดินหนี' },
+    { name: 'Mirror Imp', icon: '🪞', color: '#b38fd9', desc: 'ปีศาจในกระจกที่ฉายภาพตอนเราปล่อยไก่ซ้ำ ๆ' },
+  ],
 }
 
 // ระดับบอส: โตตามเลเวลของผู้เล่น
@@ -27,9 +68,20 @@ export function rankForLevel(level) {
 // บอสดุ 20% ของวัน: สุ่มจากวันที่ + อารมณ์ (รีเฟรชแล้วได้ผลเดิม)
 export const ELITE_CHANCE = 0.2
 export function isElite(dateStr, emotion) {
-  let h = 2166136261 // FNV-1a hash
-  for (const ch of dateStr + emotion) h = Math.imul(h ^ ch.codePointAt(0), 16777619)
-  return (h >>> 0) / 2 ** 32 < ELITE_CHANCE
+  return dayRoll(dateStr + emotion) < ELITE_CHANCE
+}
+
+// เลขสุ่ม 0-1 ที่ได้ค่าเดิมทุกครั้งจากข้อความเดิม (FNV-1a hash)
+function dayRoll(text) {
+  let h = 2166136261
+  for (const ch of text) h = Math.imul(h ^ ch.codePointAt(0), 16777619)
+  return (h >>> 0) / 2 ** 32
+}
+
+// บอสตัวไหนของอารมณ์นี้ที่ออกวันนี้ (รีเฟรชแล้วได้ตัวเดิม)
+export function pickBoss(dateStr, emotion) {
+  const list = BOSSES[emotion]
+  return list && list[Math.floor(dayRoll(`${dateStr}|boss|${emotion}`) * list.length)]
 }
 
 // ค่าพลังบอส
@@ -72,7 +124,7 @@ export function getTodayBoss(entries, level = 1, now = new Date()) {
   if (!mood) return null
 
   const { emotion, stress } = mood
-  const boss = BOSSES[emotion]
+  const boss = pickBoss(now.toDateString(), emotion)
   if (!boss) return { rest: true, emotion }
   const streak = emotionStreak(entries, emotion, now)
   const elite = isElite(now.toDateString(), emotion)
