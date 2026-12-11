@@ -230,7 +230,7 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 @keyframes breathe { 0%, 100% { transform: scale(0.3); } 50% { transform: scale(1); } }
 .mg-btn, .word, .mem-btn { background: var(--screen); color: var(--text); border: 2px solid var(--primary); font-family: inherit; padding: 6px 16px; }
 .mg-btn:hover, .mem-btn:hover:not(:disabled) { background: var(--primary); color: var(--screen); }
-.mg-catch { min-height: 160px; }
+.mg-catch { min-height: 200px; }
 .word { position: absolute; transform: translate(-50%, -50%); border-color: var(--line); padding: 4px 10px; animation: drift 2s ease-in-out infinite; }
 @keyframes drift { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, calc(-50% - 8px)); } }
 .word.caught { border-color: var(--ok); color: var(--ok); }
@@ -394,3 +394,41 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .fx-toast.levelUp .pixel-fx { width: min(352px, 80vw); }
 .fx-toast.quest .pixel-fx { width: min(306px, 80vw); }
 @keyframes toast-in { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
+
+/* มินิเกม: ถูก = เขียว เด้ง, ผิด = แดง สั่น แล้วโชว์ป้ายผลก่อนตีบอส */
+.battle-screen { --good: #4ADE80; --bad: #FF5D6C; }
+.mg-wrap { position: relative; }
+.mg-btn.good, .word.good, .mem-btn.good { background: color-mix(in srgb, var(--good), transparent 75%); border-color: var(--good); color: var(--good);
+  box-shadow: 0 0 14px -2px var(--good); animation: mg-pop 0.25s ease-out; }
+.mg-btn.bad, .word.bad, .mem-btn.bad { background: color-mix(in srgb, var(--bad), transparent 75%); border-color: var(--bad); color: var(--bad);
+  animation: mg-shake 0.3s; }
+.word.good, .word.bad { animation-name: none; }
+.mg-btn:disabled { cursor: default; opacity: 1; }
+.word { white-space: nowrap; }
+.mg-btn.good:hover, .mg-btn.bad:hover { background: color-mix(in srgb, currentColor, transparent 75%); color: inherit; }
+.mem-dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.mem-dots span { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.mem-dots .good { background: var(--good); border-color: var(--good); }
+.mem-dots .bad { background: var(--bad); border-color: var(--bad); }
+.breath-circle.stopped, .riddle-timer.stopped { animation-play-state: paused; }
+.mg-result { display: table; margin: 12px auto 0; padding: 8px 18px; font-weight: 700; letter-spacing: 0.04em;
+  background: var(--screen); border: 3px solid currentColor; box-shadow: 0 0 20px -4px currentColor; animation: mg-result-in 0.2s ease-out; }
+.mg-result.crit { color: var(--pop, #FFD43B); }
+.mg-result.normal { color: var(--good); }
+.mg-result.miss { color: var(--bad); }
+@keyframes mg-pop { 50% { transform: scale(1.12); } }
+@keyframes mg-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes mg-result-in { from { transform: scale(0.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mg-btn.good, .mg-btn.bad, .mem-btn.good, .mem-btn.bad, .mg-result { animation: none; } }
+
+/* สแกน: การ์ด 3 ใบ สลับที่ */
+.scan-table { position: relative; height: 110px; margin-top: 12px; }
+.scan-card { position: absolute; top: 0; width: 30%; height: 100px; margin-left: 1.66%; font-size: 2rem; color: var(--text);
+  background: var(--screen); border: 3px solid var(--primary); border-radius: 12px; transition: left 0.35s ease-in-out; }
+.scan-card:not(:disabled):hover { background: color-mix(in srgb, var(--primary), transparent 75%); }
+.scan-card:disabled { opacity: 1; cursor: default; }
+.scan-card.good { border-color: var(--good); background: color-mix(in srgb, var(--good), transparent 75%); box-shadow: 0 0 14px -2px var(--good); animation: mg-pop 0.25s ease-out; }
+.scan-card.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad), transparent 75%); animation: mg-shake 0.3s; }
+.box-hint.good { color: var(--good); }
+.box-hint.bad { color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { .scan-card { transition: none; } }

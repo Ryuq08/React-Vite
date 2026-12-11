@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import BossSprite from './BossSprite.jsx'
 import { QUESTS } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 import { pickGame } from '../lib/minigames.js'
 import MiniGame from './MiniGame.jsx'
 import PixelFx from './PixelFx.jsx'
-
-const SCAN_MS = 1500 // วงกลม SCAN อยู่นานเท่านี้ ถ้าไม่คลิกถือว่าพลาด
+import ScanCards from './ScanCards.jsx'
 
 // เอฟเฟกต์ของแต่ละสกิล: ชื่อใน PixelFx + จุดกำเนิดบนผืน 160x120 (บอสอยู่กลางผืน)
 const FX = {
@@ -28,20 +27,12 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
   const [box, setBox] = useState('log')
   const [scanned, setScanned] = useState(false) // สแกนสำเร็จแล้ว = เห็นจุดอ่อน
   const [scanLocked, setScanLocked] = useState(false) // สแกนพลาด = ล็อกจนกว่าจะผ่าน 1 เทิร์น
-  const [target, setTarget] = useState(null) // ตำแหน่งวงกลม SCAN (%)
   const [game, setGame] = useState(null) // มินิเกมที่กำลังเล่น { name, quest }
   const lastGame = useRef(null) // กันสุ่มได้เกมเดิมติดกัน
   const [fx, setFx] = useState([]) // คิวเอฟเฟกต์ที่จะเล่นบนบอส
   const fxCount = useRef(0)
 
   const skills = QUESTS.filter((q) => done.includes(q.id) && !used.includes(q.id) && q.skill.type !== 'passive')
-
-  // วงกลม SCAN หายไปเองถ้าไม่คลิกทัน
-  useEffect(() => {
-    if (box !== 'scan') return
-    const timer = setTimeout(() => scanMiss(), SCAN_MS)
-    return () => clearTimeout(timer)
-  }, [box])
 
   // สกิลที่ทำดาเมจ (ยกเว้น PUNCH) ต้องเล่นมินิเกมก่อน ผลเป็นตัวคูณดาเมจ
   function act(quest) {
@@ -69,13 +60,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
     setFx(queue.map((f) => ({ key: ++fxCount.current, fx: f })))
   }
 
-  function startScan() {
-    setTarget({ left: 10 + Math.random() * 75, top: 15 + Math.random() * 60 })
-    setBox('scan')
-  }
-
-  function scanHit(e) {
-    e.stopPropagation() // ไม่ให้นับเป็นคลิกพลาดที่กล่อง
+  function scanHit() {
     setScanned(true)
     setBox('info')
   }
@@ -99,7 +84,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
         <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
       </div>
 
-      <div className="battle-box" onClick={box === 'scan' ? scanMiss : undefined}>
+      <div className="battle-box">
         {box === 'log' && (
           <ol className="box-log" aria-live="polite">
             {state.log.slice(-3).map((line, i) => <li key={state.log.length - 3 + i}>* {line}</li>)}
@@ -123,17 +108,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
           <MiniGame key={state.log.length} game={game.name} level={level} streak={boss.streak} onDone={(mult) => applyTurn(game.quest, mult)} />
         )}
 
-        {box === 'scan' && (
-          <>
-            <p className="box-hint">* คลิกวงกลมให้ทัน!</p>
-            <button
-              className="scan-target"
-              style={{ left: `${target.left}%`, top: `${target.top}%` }}
-              onClick={scanHit}
-              aria-label="เป้าสแกน"
-            />
-          </>
-        )}
+        {box === 'scan' && <ScanCards onHit={scanHit} onMiss={scanMiss} />}
 
         {box === 'info' && (
           <div className="box-log">
@@ -165,7 +140,7 @@ export default function Battle({ boss, level, done, used, onUse, onWin, onClose 
       <div className="battle-menu">
         <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}>⚔️ SKILL</button>
         <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}>👊 PUNCH</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={startScan}>
+        <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
           🔍 SCAN{scanned ? ' ✓' : ''}
         </button>
       </div>
