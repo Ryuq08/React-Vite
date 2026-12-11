@@ -3,12 +3,12 @@
 // weakTo = id เควสที่เป็นจุดอ่อน (สกิลนั้นตีบอสแรง x2)
 export const BOSSES = {
   เครียด: { name: 'Deadline Golem', icon: '🗿', sprite: '/bosses/deadline-golem.png', color: '#8a93a8', weakTo: 'study', desc: 'ยักษ์หินแบกกองงาน ยิ่งเลื่อนงานยิ่งตัวใหญ่' },
-  กังวล: { name: 'Shadow of Doubt', icon: '👤', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
-  เศร้า: { name: 'Rain Wraith', icon: '🌧️', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
-  โกรธ: { name: 'Flame Berserker', icon: '🔥', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },
-  เหนื่อย: { name: 'Sleep Slime', icon: '🫠', color: '#5fd3a0', weakTo: 'fruit', desc: 'สไลม์ที่ค่อย ๆ ดูดพลังไปทีละนิด' },
-  เหงา: { name: 'Echo Ghost', icon: '👻', color: '#b9c3d6', weakTo: 'social', desc: 'ผีที่ทำให้ห้องเงียบจนได้ยินเสียงตัวเองสะท้อน' },
-  กลัว: { name: 'Night Terror', icon: '🕷️', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
+  กังวล: { name: 'Shadow of Doubt', icon: '👤', sprite: '/bosses/shadow-of-doubt.png', color: '#6b5bff', weakTo: 'chores', desc: 'เงาที่กระซิบว่า "ถ้ามันพังล่ะ"' },
+  เศร้า: { name: 'Rain Wraith', icon: '🌧️', sprite: '/bosses/rain-wraith.png', color: '#3d7bff', weakTo: 'social', desc: 'วิญญาณฝนที่ทำให้ทุกอย่างดูหม่น' },
+  โกรธ: { name: 'Flame Berserker', icon: '🔥', sprite: '/bosses/flame-berserker.png', color: '#ff6b6b', weakTo: 'exercise', desc: 'นักรบไฟ โจมตีแรงแต่หมดแรงเร็ว' },
+  เหนื่อย: { name: 'Sleep Slime', icon: '🫠', sprite: '/bosses/sleep-slime.png', color: '#5fd3a0', weakTo: 'fruit', desc: 'สไลม์ที่ค่อย ๆ ดูดพลังไปทีละนิด' },
+  เหงา: { name: 'Echo Ghost', icon: '👻', sprite: '/bosses/echo-ghost.png', color: '#b9c3d6', weakTo: 'social', desc: 'ผีที่ทำให้ห้องเงียบจนได้ยินเสียงตัวเองสะท้อน' },
+  กลัว: { name: 'Night Terror', icon: '🕷️', sprite: '/bosses/night-terror.png', color: '#9b4dff', weakTo: 'study', desc: 'ฝันร้ายที่ตัวใหญ่ขึ้นเมื่อเราหนี' },
 }
 
 // ระดับบอส: โตตามเลเวลของผู้เล่น
