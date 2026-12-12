@@ -121,6 +121,15 @@ export function emotionStreak(entries, emotion, now = new Date()) {
   return streak
 }
 
+// บอสที่แอดมินเลือกเอง (ใช้ทดสอบ) แทนบอสจากบันทึก ชื่อไม่ตรงตัวไหน = null
+export function customBoss({ name, stress = 50, streak = 1, elite = false }, level = 1) {
+  for (const [emotion, list] of Object.entries(BOSSES)) {
+    const boss = list.find((b) => b.name === name)
+    if (boss) return { ...boss, emotion, stress, streak, elite, ...bossStats(stress, level, streak, elite) }
+  }
+  return null
+}
+
 // บอสของวันนี้ = มาจากบันทึกล่าสุดของวันที่ AI วิเคราะห์เสร็จแล้ว
 // คืนค่า null = วันนี้ยังไม่มีบันทึก, { rest: true } = อารมณ์ดี วันพัก
 export function getTodayBoss(entries, level = 1, now = new Date()) {

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
-import { BOSSES, pickBoss, getTodayBoss } from './bosses.js'
+import { BOSSES, pickBoss, getTodayBoss, customBoss, bossStats } from './bosses.js'
 import { EMOTIONS } from './mood.js'
 
 test('ทุกอารมณ์ (ยกเว้นวันพัก) มีบอส 2 ตัว และรูปที่อ้างถึงมีไฟล์จริง', () => {
@@ -29,4 +29,13 @@ test('อารมณ์ใหม่สร้างบอสได้ (มีจ
   assert.ok(BOSSES['อับอาย'].some((b) => b.name === boss.name))
   assert.ok(boss.weakTo)
   assert.ok(boss.maxHp > 0 && boss.atk > 0)
+})
+
+test('customBoss builds the chosen boss with admin difficulty', () => {
+  const b = customBoss({ name: 'Rain Wraith', stress: 80, streak: 3, elite: true }, 5)
+  assert.equal(b.emotion, 'เศร้า')
+  assert.equal(b.elite, true)
+  assert.deepEqual({ maxHp: b.maxHp, atk: b.atk }, (({ maxHp, atk }) => ({ maxHp, atk }))(bossStats(80, 5, 3, true)))
+  assert.ok(b.maxHp > customBoss({ name: 'Rain Wraith', stress: 80 }, 5).maxHp)
+  assert.equal(customBoss({ name: 'Nobody' }), null)
 })
