@@ -26,7 +26,7 @@ export default function QuestList({ done, onToggle }) {
             <li key={q.id} className={isDone ? 'quest done' : 'quest'}>
               <label title={`${q.skill.name}: ${q.skill.desc}`}>
                 <input type="checkbox" checked={isDone} onChange={() => onToggle(q.id)} />
-                <span className="quest-icon" aria-hidden="true">{q.icon}</span>
+                <img className="quest-icon" src={`/quests/${q.id}.png`} alt="" />
                 <span className="quest-text">{q.text}</span>
                 <span className="skill"><strong>{q.skill.name}</strong> {q.skill.tag}</span>
               </label>
