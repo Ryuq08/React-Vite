@@ -1,7 +1,7 @@
 // เสียงในเกม: เอฟเฟกต์สร้างด้วย Web Audio (ไม่มีไฟล์), เพลงเป็นไฟล์ใน public/music/ (ไม่มีไฟล์ = เงียบเฉย ๆ)
 const KEY = 'moodquest.volume'
 // เพลงแต่ละฉาก: file = ไฟล์ใน public/music/, vol = ความดังเทียบกับแถบเสียง (ตอนสู้เบา ๆ 15%)
-const TRACKS = { lobby: { file: 'lobby', vol: 0.5 }, battle: { file: 'lobby', vol: 0.15 } }
+const TRACKS = { lobby: { file: 'lobby', vol: 0.5 }, battle: { file: 'battle', vol: 0.15 } }
 let ctx = null
 let volume = loadVolume() // 0-1 จากแถบปรับเสียง, 0 = ปิด
 let music = null // { name, audio }
