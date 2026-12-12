@@ -3,7 +3,7 @@ import Journal from './components/Journal.jsx'
 import BossCard from './components/BossCard.jsx'
 import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
-import { sfx, playMusic, isMuted, setMuted } from './lib/sound.js'
+import { sfx, playMusic, getVolume, setVolume } from './lib/sound.js'
 import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
 import HeroSprite from './components/HeroSprite.jsx'
@@ -53,7 +53,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   )
   const [player, setPlayer] = useState(loadPlayer)
   const [fighting, setFighting] = useState(false)
-  const [muted, setMutedState] = useState(isMuted)
+  const [volume, setVolumeState] = useState(getVolume)
+  const [soundOpen, setSoundOpen] = useState(false)
   const [tab, setTab] = useState('today')
   const [theme, setTheme] = useState(loadTheme)
   const [celebrate, setCelebrate] = useState(null)
@@ -151,10 +152,18 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             <div style={{ width: `${(expNow / EXP_PER_LEVEL) * 100}%` }} />
           </div>
         </div>
-        <button className="sound-toggle" aria-label={muted ? 'เปิดเสียง' : 'ปิดเสียง'} aria-pressed={muted}
-          onClick={() => { setMuted(!muted); setMutedState(!muted) }}>
-          {muted ? '🔇' : '🔊'}
-        </button>
+        <div className="sound">
+          <button className="sound-toggle" aria-label="ระดับเสียง" aria-expanded={soundOpen} onClick={() => setSoundOpen(!soundOpen)}>
+            {volume === 0 ? '🔇' : '🔊'}
+          </button>
+          {soundOpen && (
+            <label className="sound-panel">
+              <span>เสียง {Math.round(volume * 100)}%</span>
+              <input type="range" min="0" max="100" value={Math.round(volume * 100)}
+                onChange={(e) => { const v = Number(e.target.value) / 100; setVolume(v); setVolumeState(v) }} />
+            </label>
+          )}
+        </div>
       </header>
 
       {tab === 'today' && (
