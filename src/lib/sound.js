@@ -1,7 +1,7 @@
 // เสียงในเกม: เอฟเฟกต์สร้างด้วย Web Audio (ไม่มีไฟล์), เพลงเป็นไฟล์ใน public/music/ (ไม่มีไฟล์ = เงียบเฉย ๆ)
 const KEY = 'moodquest.volume'
 // เพลงแต่ละฉาก: file = ไฟล์ใน public/music/, vol = ความดังเทียบกับแถบเสียง (ตอนสู้เบา ๆ 15%)
-const TRACKS = { lobby: { file: 'lobby', vol: 0.5 }, battle: { file: 'lobby', vol: 0.15 } }
+const TRACKS = { lobby: { file: 'lobby', vol: 0.5 }, battle: { file: 'battle', vol: 0.15 } }
 let ctx = null
 let volume = loadVolume() // 0-1 จากแถบปรับเสียง, 0 = ปิด
 let music = null // { name, audio }
@@ -62,7 +62,8 @@ const SFX = {
   heal: () => notes('sine', [523, 659, 784], 0.08, 0.15),
   buff: () => tone('square', 440, 880, 0.2, 0.08),
   hurt: () => tone('sawtooth', 160, 60, 0.18, 0.12),
-  win: () => notes('square', [523, 659, 784, 1047], 0.1, 0.08),
+  // เสียงชนะเป็นไฟล์จริง (public/music/win.mp3) ดังตามแถบเสียง
+  win: () => { const a = new Audio('/music/win.mp3'); a.volume = volume; a.play().catch(() => {}) },
   lose: () => notes('triangle', [392, 330, 262, 196], 0.18, 0.15),
   quest: () => notes('square', [784, 1175], 0.07, 0.07),
   levelUp: () => notes('square', [523, 659, 784, 1047, 1319], 0.07, 0.08),
