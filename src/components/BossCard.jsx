@@ -64,7 +64,7 @@ export default function BossCard({ boss, defeated, onFight }) {
       ) : (
         <>
           {boss.elite && <p className="elite-hint">วันนี้บอสดุ! เลือดหนาตีแรง ชนะได้ +{EXP_PER_ELITE_WIN} EXP</p>}
-          <button className="fight" onClick={onFight}>สู้! ⚔️</button>
+          <button className="fight" onClick={onFight}>สู้! <img className="ui-icon" src="/ui/sword.png" alt="" /></button>
         </>
       )}
       <ResetTimer />

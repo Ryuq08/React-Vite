@@ -505,3 +505,8 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .reset-timer b { color: var(--text); font-variant-numeric: tabular-nums; }
 .reset-bar { height: 8px; background: var(--bg); border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
 .reset-bar div { height: 100%; background: var(--boss-color, var(--primary)); }
+
+/* ไอคอน pixel art แทน emoji ในปุ่มและแท็บ */
+.ui-icon { width: 1.4em; height: 1.4em; vertical-align: middle; }
+.scan-icon { width: 44px; height: 44px; }
+.battle-menu button { display: flex; flex-direction: column; align-items: center; gap: 2px; }

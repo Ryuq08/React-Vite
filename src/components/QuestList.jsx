@@ -14,7 +14,7 @@ export default function QuestList({ done, onToggle }) {
       <div className="quest-cats" role="tablist">
         {CATEGORIES.map((c) => (
           <button key={c.id} role="tab" aria-selected={cat === c.id} onClick={() => setCat(c.id)}>
-            {c.label}
+            <span><img className="ui-icon" src={`/ui/${c.id}.png`} alt="" /> {c.label}</span>
             <small>{c.quests.filter((id) => done.includes(id)).length}/{c.quests.length}</small>
           </button>
         ))}
