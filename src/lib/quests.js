@@ -19,7 +19,7 @@ export const QUESTS = [
   { id: 'nophone', icon: '📵', text: 'ไม่เล่นมือถือ 1 ชม. ก่อนนอน',
     skill: { name: 'Clarity', type: 'buff', power: 1.5, tag: '✨x1.5', desc: 'สกิลถัดไปแรงขึ้น x1.5' } },
   { id: 'meal', icon: '🥗', text: 'ทานอาหารครบ 5 หมู่',
-    skill: { name: 'Vital Feast', type: 'passive', power: 50, desc: 'เลือดสูงสุดของเรา +50 วันนี้ (ทำงานเอง)' } },
+    skill: { name: 'Vital Feast', type: 'passive', power: 50, tag: '❤️+50', desc: 'เลือดสูงสุดของเรา +50 วันนี้ (ทำงานเอง)' } },
   { id: 'fruit', icon: '🍎', text: 'ทานผลไม้',
     skill: { name: 'Vitamin Boost', type: 'attack', power: 30, heal: 20, tag: '⚔30 💚20', desc: 'โจมตี 30 + ฟื้นเลือด 20' } },
   { id: 'plan', icon: '📝', text: 'เขียนแผนพรุ่งนี้ 3 ข้อ',
@@ -43,7 +43,14 @@ export const QUESTS = [
   { id: 'declutter', icon: '🗂️', text: 'ลบรูป / ไฟล์ / แอปที่ไม่ใช้ 30 อย่าง',
     skill: { name: 'Purge', type: 'attack', power: 35, noHeal: true, tag: '⚔35 🚫💚', desc: 'โจมตี 35 + บอสฟื้นเลือดไม่ได้ทั้งการต่อสู้' } },
   { id: 'earlybird', icon: '🌅', text: 'ตื่นก่อน 7 โมงเช้า',
-    skill: { name: 'Dawn Rush', type: 'passive', power: 0.4, turns: 2, desc: '2 เทิร์นแรก มีโอกาส 40% ปัดป้องการโจมตีบอส (ทำงานเอง)' } },
+    skill: { name: 'Dawn Rush', type: 'passive', power: 0.4, turns: 2, tag: '🛡40% x2', desc: '2 เทิร์นแรก มีโอกาส 40% ปัดป้องการโจมตีบอส (ทำงานเอง)' } },
+]
+
+// หมวดเควส (หน้าเควสแสดงทีละหมวด)
+export const CATEGORIES = [
+  { id: 'body', label: '💪 ร่างกาย', quests: ['exercise', 'sleep', 'water', 'meal', 'fruit', 'sunlight', 'stretch', 'earlybird'] },
+  { id: 'mind', label: '🧠 จิตใจ', quests: ['breathe', 'gratitude', 'hobby', 'newthing', 'nophone', 'social', 'kind'] },
+  { id: 'work', label: '🏠 งาน', quests: ['study', 'chores', 'plan', 'overdue', 'declutter'] },
 ]
 
 export const EXP_PER_QUEST = 10
