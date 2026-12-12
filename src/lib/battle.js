@@ -33,7 +33,7 @@ export function startBattle(boss, level, done = []) {
 // ผู้เล่นใช้สกิล 1 ครั้ง แล้วบอสตีกลับ (ถ้ายังไม่ตาย)
 // bonus = ตัวคูณจากมินิเกม (1.5 คริติคอล / 1 ปกติ / 0.8 พลาด), rng = ตัวสุ่ม (ส่งค่าเองตอนเทสต์)
 export function playerTurn(state, quest, boss, level, bonus = 1, rng = Math.random) {
-  const s = { ...state, log: [...state.log], used: quest.id === PUNCH.id ? state.used : [...state.used, quest.id] }
+  const s = { ...state, bossHit: 0, log: [...state.log], used: quest.id === PUNCH.id ? state.used : [...state.used, quest.id] }
   const { skill } = quest
   const mult = playerStats(level).damageMult * (s.clarity ? 1.5 : 1)
   const weak = quest.id === boss.weakTo
@@ -129,6 +129,7 @@ function bossTurn(s, boss, rng) {
   if (shielded) s.shieldTurns--
 
   s.playerHp = Math.max(0, s.playerHp - dmg)
+  s.bossHit = dmg // ไว้เล่นเสียงโดนตี
   s.log.push(`${boss.name}${enraged ? ' คลั่ง! และ' : ''} โจมตีคุณ ${dmg}${shielded ? ' (โล่ลดดาเมจ)' : ''}`)
 
   if (s.counter) {
