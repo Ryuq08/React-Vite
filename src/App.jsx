@@ -12,7 +12,8 @@ import Onboarding from './components/Onboarding.jsx'
 import Tutorial from './components/Tutorial.jsx'
 import PixelFx from './components/PixelFx.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
-import { getTodayBoss } from './lib/bosses.js'
+import { getTodayBoss, customBoss } from './lib/bosses.js'
+import AdminPanel from './components/AdminPanel.jsx'
 import { isHero, heroClassName, NAME_MAX } from './lib/heroes.js'
 import {
   todayProgress, levelFromExp, titleForLevel,
@@ -75,7 +76,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   const quests = todayProgress(player.quests)
   const battle = todayBattle(player.battle)
   const level = levelFromExp(player.exp)
-  const boss = getTodayBoss(entries, level)
+  const isAdmin = import.meta.env.DEV || user?.app_metadata?.role === 'admin'
+  const boss = (isAdmin && player.adminBoss && customBoss(player.adminBoss, level)) || getTodayBoss(entries, level)
 
   // ได้ EXP แล้วเลเวลขึ้น = ฉลองเลเวลอัพ (สำคัญกว่าเควสสำเร็จ)
   function celebrateGain(gain, fallback) {
@@ -245,9 +247,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
           )}
           <button className="guide-btn" onClick={() => setGuide(true)}>วิธีเล่น</button>
           {user && <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>}
-          {(import.meta.env.DEV || user?.app_metadata?.role === 'admin') && (
-            <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตบอส + เควสวันนี้ (แอดมิน)</button>
-          )}
+          {isAdmin && <AdminPanel player={player} setPlayer={setPlayer} level={level} onResetToday={resetToday} />}
         </section>
       )}
 
