@@ -187,9 +187,9 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
       </div>
 
       <div className="battle-menu">
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}><img className="ui-icon" src="/ui/sword.png" alt="" /> SKILL</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}><img className="ui-icon" src="/ui/punch.png" alt="" /> PUNCH</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
+        <button className="m-skill" disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}><img className="ui-icon" src="/ui/sword.png" alt="" /> SKILL</button>
+        <button className="m-punch" disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}><img className="ui-icon" src="/ui/punch.png" alt="" /> PUNCH</button>
+        <button className="m-scan" disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
           <img className="ui-icon" src="/ui/scan.png" alt="" /> SCAN{scanned ? ' ✓' : ''}
         </button>
       </div>
