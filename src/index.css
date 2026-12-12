@@ -191,12 +191,14 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 /* เท้ายืนกลางพื้นวงกลมในรูปฉาก (บอส ~72%,57% / ฮีโร่ ~31%,80%) */
 .arena-foe { position: absolute; left: 72%; top: 57%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -88%); }
 .arena-boss { display: block; width: 100%; height: 100%; font-size: 5rem; line-height: 1; text-align: center; animation: float 3s ease-in-out infinite; }
-.arena-hero { position: absolute; left: 31%; top: 80%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -88%) scaleX(-1); }
+.arena-hero { position: absolute; left: 31%; top: 80%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -88%); }
 .arena-info { position: absolute; width: 46%; padding: 6px 10px; background: #F4EFE6; color: #1B1B2B;
   border: 3px solid #1B1B2B; border-radius: 6px; box-shadow: 3px 3px 0 #1B1B2B; font-size: 0.8rem; }
 .arena-info.foe { left: 3%; top: 4%; }
 .arena-info.me { right: 3%; bottom: 6%; }
-.arena-info .hp-bar { height: 8px; border: 2px solid #1B1B2B; background: #CCC; }
+.arena-info .hp-bar { height: 12px; border: 2px solid #1B1B2B; background: #3A3A4A; }
+.arena-info .hp-fill { background: #E8413C; }
+.arena-info .hp-fill.player { background: #2FC25B; }
 .arena-info .hp-num { color: #555; font-size: 0.75rem; }
 .arena-name { margin: 0 0 4px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arena-name .rank { font-weight: 400; color: #555; }

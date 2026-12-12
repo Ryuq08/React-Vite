@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import BossSprite from './BossSprite.jsx'
 import HeroSprite from './HeroSprite.jsx'
 import { stageImage } from '../lib/bosses.js'
@@ -95,6 +95,15 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
     setBox('log')
   }
 
+  // จบไฟต์แล้วกลับหน้าหลักเองหลังโชว์ผลสักครู่
+  const closeRef = useRef(onClose)
+  useEffect(() => { closeRef.current = onClose })
+  useEffect(() => {
+    if (!state.result) return
+    const t = setTimeout(() => closeRef.current(), 2500)
+    return () => clearTimeout(t)
+  }, [state.result])
+
   const pct = (hp, max) => `${(hp / max) * 100}%`
   const isWeak = (q) => scanned && q.id === boss.weakTo
   const weakQuest = QUESTS.find((q) => q.id === boss.weakTo)
@@ -173,7 +182,6 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
         {state.result && (
           <div className="box-end">
             <p className={state.result}>{state.result === 'win' ? `* ชนะ! +${boss.elite ? EXP_PER_ELITE_WIN : EXP_PER_WIN} EXP 🏆` : '* แพ้... ลองใหม่ได้ สกิลกลับมาครบ'}</p>
-            <button onClick={onClose}>กลับ</button>
           </div>
         )}
       </div>
