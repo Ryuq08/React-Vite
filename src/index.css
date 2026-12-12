@@ -512,3 +512,32 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .ui-icon { width: 1.4em; height: 1.4em; vertical-align: middle; }
 .scan-icon { width: 44px; height: 44px; }
 .battle-menu button { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+/* หน้าต่อสู้โทนสว่างแบบเกม RPG มือถือ: กล่องครีมขอบเข้ม ปุ่มสีทึบ (ใช้ทุกธีม) */
+.battle-screen, [data-theme] .battle-screen { --screen: #FBF8F1; --text: #1B1B2B; --muted: #6B6878; --line: #CFC7B4;
+  --primary: #3B6CF6; --primary-glow: #DCE6FF; --ok: #1F9D55; --danger: #D63B3B; --good: #1F9D55; --bad: #D63B3B;
+  background: #EDE6D6; border: 3px solid #1B1B2B; border-radius: 14px; overflow: hidden; }
+.battle-box { background: #FFFFFF; border: 3px solid #1B1B2B; border-radius: 12px; box-shadow: 0 4px 0 #1B1B2B; }
+.battle-menu button { color: #FFF; border: 3px solid #1B1B2B; border-radius: 12px; box-shadow: 0 4px 0 #1B1B2B;
+  text-shadow: 1px 1px 0 #1B1B2B; letter-spacing: 0.06em; }
+.battle-menu .m-skill { background: #E8413C; }
+.battle-menu .m-punch { background: #F2A33A; }
+.battle-menu .m-scan { background: #3B8CF6; }
+.battle-menu .m-skill:hover:not(:disabled) { background: #E8413C; }
+.battle-menu .m-punch:hover:not(:disabled) { background: #F2A33A; }
+.battle-menu .m-scan:hover:not(:disabled) { background: #3B8CF6; }
+.battle-menu button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #1B1B2B; }
+.battle-menu button:disabled { filter: grayscale(0.7); opacity: 0.55; }
+.skill-btn, .skill-tabs button { border-radius: 10px; border-width: 2px; }
+.skill-btn { background: #FBF8F1; }
+.scan-card { background: #FBF8F1; }
+
+/* แถบล่าง: ข้อความซ้าย ปุ่ม 2x2 ขวา (ตอนเลือกสกิล/มินิเกม กล่องขยายเต็มแถว) */
+.battle-bottom.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+.battle-bottom.split .battle-box { min-height: 0; padding: 10px 12px; }
+.battle-bottom.split .box-log { font-family: "Noto Sans Thai", Kanit, sans-serif; font-size: 0.82rem; line-height: 1.5; }
+.battle-bottom.split .battle-menu { margin-top: 0; grid-template-columns: 1fr 1fr; gap: 8px; align-content: center; }
+.battle-bottom.split .battle-menu button { flex-direction: row; justify-content: center; gap: 4px; padding: 10px 4px;
+  border-radius: 14px; font-size: 0.72rem; letter-spacing: 0; white-space: nowrap; }
+.battle-bottom.split .ui-icon { width: 1.3em; height: 1.3em; }
+.battle-menu .m-info, .battle-menu .m-info:hover:not(:disabled) { background: #3FB37A; }

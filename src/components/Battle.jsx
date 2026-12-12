@@ -135,10 +135,11 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
         </div>
       </div>
 
+      <div className={box === 'log' ? 'battle-bottom split' : 'battle-bottom'}>
       <div className="battle-box">
         {box === 'log' && (
           <ol className="box-log" aria-live="polite">
-            {state.log.slice(-3).map((line, i) => <li key={state.log.length - 3 + i}>* {line}</li>)}
+            {state.log.slice(-2).map((line, i) => <li key={state.log.length - 2 + i}>* {line}</li>)}
           </ol>
         )}
 
@@ -174,7 +175,7 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
           <div className="box-log">
             <p>* {boss.name} [{boss.rank.name}]</p>
             <p>* HP {state.bossHp}/{boss.maxHp} · ATK {boss.atk}{boss.streak > 1 && ` · ติดกัน ${boss.streak} วัน`}</p>
-            <p>* จุดอ่อน: {weakQuest ? `${weakQuest.skill.name} (${weakQuest.text})` : 'ไม่มี ต้องสู้กันตรง ๆ'}</p>
+            <p>* จุดอ่อน: {!scanned ? '??? (ใช้ SCAN เพื่อหาจุดอ่อน)' : weakQuest ? `${weakQuest.skill.name} (${weakQuest.text})` : 'ไม่มี ต้องสู้กันตรง ๆ'}</p>
             <button className="box-back" onClick={() => setBox('log')}>‹ ตกลง</button>
           </div>
         )}
@@ -186,12 +187,14 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
         )}
       </div>
 
-      <div className="battle-menu">
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}><img className="ui-icon" src="/ui/sword.png" alt="" /> SKILL</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}><img className="ui-icon" src="/ui/punch.png" alt="" /> PUNCH</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
+      {box === 'log' && <div className="battle-menu">
+        <button className="m-skill" disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}><img className="ui-icon" src="/ui/sword.png" alt="" /> SKILL</button>
+        <button className="m-punch" disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}><img className="ui-icon" src="/ui/punch.png" alt="" /> PUNCH</button>
+        <button className="m-scan" disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
           <img className="ui-icon" src="/ui/scan.png" alt="" /> SCAN{scanned ? ' ✓' : ''}
         </button>
+        <button className="m-info" disabled={!!state.result} onClick={() => setBox('info')}>INFO</button>
+      </div>}
       </div>
     </section>
   )
