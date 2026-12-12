@@ -48,9 +48,9 @@ export const QUESTS = [
 
 // หมวดเควส (หน้าเควสแสดงทีละหมวด)
 export const CATEGORIES = [
-  { id: 'body', label: '💪 ร่างกาย', quests: ['exercise', 'sleep', 'water', 'meal', 'fruit', 'sunlight', 'stretch', 'earlybird'] },
-  { id: 'mind', label: '🧠 จิตใจ', quests: ['breathe', 'gratitude', 'hobby', 'newthing', 'nophone', 'social', 'kind'] },
-  { id: 'work', label: '🏠 งาน', quests: ['study', 'chores', 'plan', 'overdue', 'declutter'] },
+  { id: 'body', label: 'ร่างกาย', quests: ['exercise', 'sleep', 'water', 'meal', 'fruit', 'sunlight', 'stretch', 'earlybird'] },
+  { id: 'mind', label: 'จิตใจ', quests: ['breathe', 'gratitude', 'hobby', 'newthing', 'nophone', 'social', 'kind'] },
+  { id: 'work', label: 'งาน', quests: ['study', 'chores', 'plan', 'overdue', 'declutter'] },
 ]
 
 export const EXP_PER_QUEST = 10

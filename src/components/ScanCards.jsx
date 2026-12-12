@@ -71,7 +71,7 @@ export default function ScanCards({ onHit, onMiss }) {
             aria-label={`การ์ดช่อง ${slots[card] + 1}`}
             onClick={() => pick(card)}
           >
-            {faceUp ? (card === 0 ? '🔍' : '❌') : '?'}
+            {faceUp ? <img className="scan-icon" src={card === 0 ? '/ui/scan.png' : '/ui/wrong.png'} alt={card === 0 ? 'ถูก' : 'ผิด'} /> : '?'}
           </button>
         ))}
       </div>

@@ -136,8 +136,8 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
         {box === 'skills' && (
           <div>
             <div className="skill-tabs" role="tablist">
-              <button role="tab" aria-selected={tab === 'attack'} onClick={() => setTab('attack')}>⚔️ โจมตี {tabs.attack.length}</button>
-              <button role="tab" aria-selected={tab === 'support'} onClick={() => setTab('support')}>✨ ช่วยเหลือ {tabs.support.length}</button>
+              <button role="tab" aria-selected={tab === 'attack'} onClick={() => setTab('attack')}><img className="ui-icon" src="/ui/sword.png" alt="" /> โจมตี {tabs.attack.length}</button>
+              <button role="tab" aria-selected={tab === 'support'} onClick={() => setTab('support')}><img className="ui-icon" src="/ui/sparkle.png" alt="" /> ช่วยเหลือ {tabs.support.length}</button>
             </div>
             <div className="box-skills">
               {tabs[tab].length === 0 && <p className="box-empty">* ยังไม่มีสกิล ไปทำเควสก่อน</p>}
@@ -179,10 +179,10 @@ export default function Battle({ boss, hero, name, level, done, onWin, onClose }
       </div>
 
       <div className="battle-menu">
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}>⚔️ SKILL</button>
-        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}>👊 PUNCH</button>
+        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => setBox('skills')}><img className="ui-icon" src="/ui/sword.png" alt="" /> SKILL</button>
+        <button disabled={!!state.result || box === 'scan' || box === 'game'} onClick={() => act(PUNCH)}><img className="ui-icon" src="/ui/punch.png" alt="" /> PUNCH</button>
         <button disabled={!!state.result || box === 'scan' || box === 'game' || scanLocked || scanned} onClick={() => setBox('scan')}>
-          🔍 SCAN{scanned ? ' ✓' : ''}
+          <img className="ui-icon" src="/ui/scan.png" alt="" /> SCAN{scanned ? ' ✓' : ''}
         </button>
       </div>
     </section>
