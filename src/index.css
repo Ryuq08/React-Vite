@@ -414,6 +414,10 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
   animation: toast-in 0.15s ease-out; }
 .fx-toast .pixel-fx { position: static; display: block; transform: none; width: auto; height: auto; }
 .fx-toast.levelUp .pixel-fx { width: min(352px, 80vw); }
+/* เท้าฮีโร่อยู่ที่จุดกำเนิดของเอฟเฟกต์ (y 114 จากผืนสูง 138 = ห่างขอบล่าง 24/176 ของความกว้าง) */
+.levelup-hero { position: absolute; left: 50%; bottom: calc(8px + min(352px, 80vw) * 0.12); width: calc(min(352px, 80vw) * 0.36);
+  height: calc(min(352px, 80vw) * 0.36); transform: translateX(-50%); animation: hero-rise 0.5s 0.25s ease-out backwards; }
+@keyframes hero-rise { from { transform: translate(-50%, 12px); opacity: 0; } }
 .fx-toast.quest .pixel-fx { width: min(306px, 80vw); }
 @keyframes toast-in { from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; } }
 
@@ -486,3 +490,9 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .lb-gap { text-align: center; color: var(--muted); }
 .hide-rank { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
 .hide-rank input { width: 20px; height: 20px; accent-color: var(--primary); }
+
+/* นับถอยหลังบอสรีเซ็ต (เที่ยงคืน) */
+.reset-timer { display: grid; gap: 6px; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+.reset-timer b { color: var(--text); font-variant-numeric: tabular-nums; }
+.reset-bar { height: 8px; background: var(--bg); border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
+.reset-bar div { height: 100%; background: var(--boss-color, var(--primary)); }
