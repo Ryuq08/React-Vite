@@ -541,3 +541,20 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
   border-radius: 14px; font-size: 0.72rem; letter-spacing: 0; white-space: nowrap; }
 .battle-bottom.split .ui-icon { width: 1.3em; height: 1.3em; }
 .battle-menu .m-info, .battle-menu .m-info:hover:not(:disabled) { background: #3FB37A; }
+
+/* สอนเล่น: การ์ดกลางจอ + พื้นมืดด้านหลัง */
+.tutorial-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgb(10 12 24 / 0.6); }
+.tutorial { display: grid; justify-items: center; gap: 10px; width: min(360px, 100%); padding: 20px 18px; text-align: center;
+  background: var(--panel); color: var(--text); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 5px 0 var(--ink); animation: toast-in 0.15s ease-out; }
+.tutorial h2 { margin: 0; font-size: 1.2rem; }
+.tutorial p { margin: 0; color: var(--muted); line-height: 1.6; }
+.tutorial-img { display: block; width: 96px; height: 96px; image-rendering: pixelated; }
+.tutorial-dots { display: flex; gap: 6px; }
+.tutorial-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tutorial-dots span.on { background: var(--primary); }
+.tutorial-actions { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+.tutorial-actions button { flex: 1; min-height: 44px; font-weight: 700; color: var(--on-primary); background: var(--primary);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }
+.tutorial-actions button.ghost { color: var(--text); background: var(--panel); }
+.guide-btn { min-height: 44px; padding: 6px 18px; font-weight: 600; color: var(--text); background: var(--panel);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }

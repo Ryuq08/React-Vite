@@ -9,6 +9,7 @@ import Leaderboard from './components/Leaderboard.jsx'
 import Icon from './components/Icon.jsx'
 import HeroSprite from './components/HeroSprite.jsx'
 import Onboarding from './components/Onboarding.jsx'
+import Tutorial from './components/Tutorial.jsx'
 import PixelFx from './components/PixelFx.jsx'
 import { loadEntries, saveEntries, loadPlayer, savePlayer, THEMES, loadTheme, saveTheme } from './lib/storage.js'
 import { getTodayBoss } from './lib/bosses.js'
@@ -54,6 +55,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     loadEntries().map((e) => (e.analyzing ? { ...e, analyzing: false, error: 'ถูกขัดจังหวะ' } : e)),
   )
   const [player, setPlayer] = useState(loadPlayer)
+  const [guide, setGuide] = useState(false) // เปิดสไลด์วิธีเล่นจากโปรไฟล์
   const [fighting, setFighting] = useState(false)
   const [volume, setVolumeState] = useState(getVolume)
   const [soundOpen, setSoundOpen] = useState(false)
@@ -128,13 +130,16 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     return (
       <Onboarding
         defaultName={player.name?.trim() || oldName}
-        onDone={({ name, hero }) => setPlayer(({ avatar: _old, ...p }) => ({ ...p, name, hero }))}
+        onDone={({ name, hero }) => setPlayer(({ avatar: _old, ...p }) => ({ ...p, name, hero, askTutorial: true }))}
       />
     )
   }
 
   return (
     <main className="app">
+      {(player.askTutorial || guide) && (
+        <Tutorial ask={!!player.askTutorial} onClose={() => { setGuide(false); setPlayer(({ askTutorial: _a, ...p }) => p) }} />
+      )}
       <header className="app-header">
         <button className="header-avatar" onClick={() => setTab('profile')} aria-label="โปรไฟล์">
           <HeroSprite hero={player.hero} className="hero hero-head" />
@@ -238,6 +243,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
               ซ่อนชื่อจากตารางอันดับ
             </label>
           )}
+          <button className="guide-btn" onClick={() => setGuide(true)}>วิธีเล่น</button>
           {user && <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>}
           {(import.meta.env.DEV || user?.app_metadata?.role === 'admin') && (
             <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตบอส + เควสวันนี้ (แอดมิน)</button>
