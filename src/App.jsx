@@ -5,6 +5,7 @@ import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
 import { sfx, playMusic, getVolume, setVolume } from './lib/sound.js'
 import Stats from './components/Stats.jsx'
+import Leaderboard from './components/Leaderboard.jsx'
 import Icon from './components/Icon.jsx'
 import HeroSprite from './components/HeroSprite.jsx'
 import Onboarding from './components/Onboarding.jsx'
@@ -21,6 +22,7 @@ const TABS = [
   { id: 'today', icon: 'sword', label: 'วันนี้' },
   { id: 'journal', icon: 'book', label: 'บันทึก' },
   { id: 'stats', icon: 'chart', label: 'สถิติ' },
+  { id: 'rank', icon: 'trophy', label: 'อันดับ' },
   { id: 'profile', icon: 'user', label: 'โปรไฟล์' },
 ]
 
@@ -38,7 +40,7 @@ function todayBattle(saved, now = new Date()) {
   return saved?.date === date ? saved : { date, won: false }
 }
 
-// ประวัติรายวันไว้ทำสถิติ: history[วันที่] = { quests, won }
+// ประวัติรายวันไว้ทำสถิติ + แต้มอันดับ: history[วันที่] = { quests, won, elite }
 function withHistory(p, changes) {
   const key = new Date().toDateString()
   return { ...p, history: { ...p.history, [key]: { quests: 0, won: false, ...p.history?.[key], ...changes } } }
@@ -98,7 +100,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
     const gain = boss.elite ? EXP_PER_ELITE_WIN : EXP_PER_WIN
     celebrateGain(gain, null)
     setPlayer((p) =>
-      withHistory({ ...p, exp: p.exp + gain, battle: { ...todayBattle(p.battle), won: true } }, { won: true }),
+      withHistory({ ...p, exp: p.exp + gain, battle: { ...todayBattle(p.battle), won: true } }, { won: true, elite: !!boss.elite }),
     )
   }
 
@@ -188,6 +190,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
       )}
       {tab === 'journal' && <Journal entries={entries} setEntries={setEntries} />}
       {tab === 'stats' && <Stats entries={entries} history={player.history} />}
+      {tab === 'rank' && <Leaderboard cloud={!!user} hidden={!!player.hideRank} />}
       {tab === 'profile' && (
         <section className="profile">
           <div className="creator">
@@ -227,6 +230,12 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
               />
             ))}
           </div>
+          {user && (
+            <label className="hide-rank">
+              <input type="checkbox" checked={!!player.hideRank} onChange={(e) => setPlayer((p) => ({ ...p, hideRank: e.target.checked }))} />
+              ซ่อนชื่อจากตารางอันดับ
+            </label>
+          )}
           {user && <button className="signout" onClick={onSignOut}>ออกจากระบบ</button>}
           {(import.meta.env.DEV || user?.app_metadata?.role === 'admin') && (
             <button className="dev-reset" onClick={resetToday}>🛠 รีเซ็ตบอส + เควสวันนี้ (แอดมิน)</button>

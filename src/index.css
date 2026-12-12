@@ -462,3 +462,27 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .creator-name input { min-height: 44px; padding: 0 12px; font: inherit; font-size: 1rem; color: var(--text); background: var(--bg);
   border: 3px solid var(--ink); border-radius: 14px; }
 .creator-name input:focus { outline: none; box-shadow: 0 0 0 3px var(--pop); }
+
+/* ตารางอันดับ */
+.leaderboard h2 { margin-top: 0; }
+.podium { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 12px; }
+.podium-spot { flex: 1; min-width: 0; display: grid; justify-items: center; gap: 2px; text-align: center; font-size: 0.8rem; }
+.podium-spot b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; }
+.podium-hero { width: 64px; height: 64px; }
+.podium-step { width: 100%; padding-top: 4px; font: 900 1.2rem Kanit, sans-serif; background: var(--panel);
+  border: 3px solid var(--ink); border-radius: 12px 12px 0 0; box-shadow: 0 3px 0 var(--ink); }
+.step-1 { height: 72px; background: var(--pop); color: var(--on-pop); }
+.step-2 { height: 52px; }
+.step-3 { height: 38px; }
+.podium-spot.me b { color: var(--primary); }
+.lb-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lb-row { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--panel);
+  border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); font-size: 0.9rem; }
+.lb-row.me { background: color-mix(in srgb, var(--ok), var(--panel) 85%); }
+.lb-rank { width: 24px; font-weight: 900; }
+.lb-hero { width: 36px; height: 36px; flex: none; }
+.lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-score { font-weight: 700; color: var(--primary); }
+.lb-gap { text-align: center; color: var(--muted); }
+.hide-rank { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.hide-rank input { width: 20px; height: 20px; accent-color: var(--primary); }

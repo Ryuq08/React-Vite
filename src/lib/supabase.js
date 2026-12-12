@@ -22,6 +22,14 @@ export async function saveCloudSave(userId, { entries, player }) {
   if (error) throw error
 }
 
+// ตารางอันดับ: ชื่อ ฮีโร่ EXP ประวัติรายวันของทุกคน (ไม่มีบันทึกอารมณ์) ดู supabase/leaderboard.sql
+// shortcut: ดึงทุกคนแล้วเรียงในเครื่อง พอสำหรับผู้เล่นหลักร้อย ถ้าคนเยอะมากค่อยย้ายไปเรียง/ตัดใน SQL
+export async function fetchLeaderboard() {
+  const { data, error } = await supabase.rpc('leaderboard')
+  if (error) throw error
+  return data
+}
+
 // token ของคนที่ล็อกอินอยู่ เอาไว้แนบตอนเรียก /api/analyze
 export async function accessToken() {
   if (!supabase) return null
