@@ -62,7 +62,8 @@ const SFX = {
   heal: () => notes('sine', [523, 659, 784], 0.08, 0.15),
   buff: () => tone('square', 440, 880, 0.2, 0.08),
   hurt: () => tone('sawtooth', 160, 60, 0.18, 0.12),
-  win: () => notes('square', [523, 659, 784, 1047], 0.1, 0.08),
+  // เสียงชนะเป็นไฟล์จริง (public/music/win.mp3) ดังตามแถบเสียง
+  win: () => { const a = new Audio('/music/win.mp3'); a.volume = volume; a.play().catch(() => {}) },
   lose: () => notes('triangle', [392, 330, 262, 196], 0.18, 0.15),
   quest: () => notes('square', [784, 1175], 0.07, 0.07),
   levelUp: () => notes('square', [523, 659, 784, 1047, 1319], 0.07, 0.08),
