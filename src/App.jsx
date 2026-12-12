@@ -246,6 +246,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
       {celebrate && (
         <div className={`fx-toast ${celebrate.fx.name}`}>
           <PixelFx key={celebrate.key} {...celebrate.fx} onDone={() => setCelebrate(null)} />
+          {/* ฮีโร่ของผู้เล่นยืนกลางลำแสง แทนหุ่นโปร่งใสของ pixelfx */}
+          {celebrate.fx.name === 'levelUp' && <HeroSprite hero={player.hero} className="hero levelup-hero" />}
         </div>
       )}
 

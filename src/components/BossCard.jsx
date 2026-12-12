@@ -1,6 +1,26 @@
+import { useEffect, useState } from 'react'
 import BossSprite from './BossSprite.jsx'
 import { EXP_PER_ELITE_WIN } from '../lib/quests.js'
 // boss มาจาก App (คำนวณตามเลเวลแล้ว), defeated = ปราบแล้ววันนี้, onFight = กดปุ่มสู้
+// เวลาที่เหลือถึงเที่ยงคืน (บอส/เควสรีเซ็ตตามวันที่ในเครื่อง) อัปเดตทุกวินาที
+function ResetTimer() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(t)
+  }, [])
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1)
+  const left = Math.max(0, Math.floor((midnight - now) / 1000))
+  const pad = (n) => String(n).padStart(2, '0')
+  const text = `${Math.floor(left / 3600)}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`
+  return (
+    <div className="reset-timer">
+      <span>⏳ บอสรีเซ็ตใน <b>{text}</b> (เที่ยงคืน)</span>
+      <div className="reset-bar"><div style={{ width: `${(1 - left / 86400) * 100}%` }} /></div>
+    </div>
+  )
+}
+
 export default function BossCard({ boss, defeated, onFight }) {
   if (!boss) {
     return (
@@ -47,6 +67,7 @@ export default function BossCard({ boss, defeated, onFight }) {
           <button className="fight" onClick={onFight}>สู้! ⚔️</button>
         </>
       )}
+      <ResetTimer />
     </section>
   )
 }
