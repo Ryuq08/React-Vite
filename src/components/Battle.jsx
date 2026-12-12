@@ -123,7 +123,7 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
               {tabs[tab].length === 0 && <p className="box-empty">* ยังไม่มีสกิล ไปทำเควสก่อน</p>}
               {[...tabs[tab]].sort((a, b) => isWeak(b) - isWeak(a)).map((q) => (
                 <button key={q.id} className={isWeak(q) ? 'skill-btn weak' : 'skill-btn'} title={q.skill.desc} onClick={() => act(q)}>
-                  <span className="skill-icon">{q.icon}</span>
+                  <img className="skill-icon" src={`/quests/${q.id}.png`} alt="" />
                   <b>{q.skill.name}</b>
                   <small>{q.skill.tag}{isWeak(q) && ' · x2'}</small>
                 </button>

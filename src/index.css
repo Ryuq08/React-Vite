@@ -119,7 +119,7 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .quest { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.2s; }
 .quest label { display: grid; align-content: start; gap: 4px; height: 100%; box-sizing: border-box; padding: 10px; cursor: pointer; }
 .quest input { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; accent-color: var(--primary); }
-.quest-icon { font-size: 1.4rem; }
+.quest-icon { width: 40px; height: 40px; }
 .quest-text { font-size: 0.9rem; line-height: 1.35; }
 .quest-exp { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
 .skill { font-size: 0.75rem; color: var(--primary); }
@@ -199,7 +199,7 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 .skill-btn { display: grid; gap: 2px; justify-items: center; text-align: center; background: var(--screen); color: var(--text); border: 1px solid var(--line); padding: 8px 4px; font-family: inherit; }
 .skill-btn b { font-size: 0.78rem; font-weight: 600; line-height: 1.2; }
 .skill-btn small { color: var(--muted); font-size: 0.72rem; }
-.skill-icon { font-size: 1.4rem; line-height: 1.2; }
+.skill-icon { width: 32px; height: 32px; }
 .skill-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
 .skill-tabs button { flex: 1; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px; font-family: inherit; font-size: 0.8rem; white-space: nowrap; }
 .skill-tabs button[aria-selected='true'] { color: var(--text); border-color: var(--primary); background: var(--primary-glow); }
