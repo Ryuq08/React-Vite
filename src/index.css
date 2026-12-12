@@ -114,19 +114,21 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 /* เควส */
 .quests { margin-bottom: 32px; }
 .quests h2 { margin-top: 0; }
-.quest-list { list-style: none; padding: 0; display: grid; gap: 8px; }
-.quest { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; transition: border-color 0.2s; }
-.quest label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.quest input { width: 18px; height: 18px; accent-color: var(--primary); }
-.quest-icon { font-size: 1.2rem; }
-.quest-text { flex: 1; }
+.quests h2 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.quest-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quest { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; transition: border-color 0.2s; }
+.quest label { display: grid; align-content: start; gap: 4px; height: 100%; box-sizing: border-box; padding: 10px; cursor: pointer; }
+.quest input { position: absolute; top: 8px; right: 8px; width: 18px; height: 18px; accent-color: var(--primary); }
+.quest-icon { font-size: 1.4rem; }
+.quest-text { font-size: 0.9rem; line-height: 1.35; }
 .quest-exp { font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
-.skill { margin: 4px 0 0 28px; font-size: 0.8rem; color: var(--muted); }
-.skill strong { color: var(--text); font-weight: 600; }
-.quest.done { border-color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
-.quest.done .quest-text { color: var(--muted); text-decoration: line-through; }
-.quest.done .skill strong { color: var(--primary); }
-.quest.done .quest-exp { color: var(--primary); }
+.skill { font-size: 0.75rem; color: var(--primary); }
+.skill strong { font-weight: 600; }
+.quest.done { border-color: var(--primary); }
+.quest-cats { display: flex; gap: 6px; margin-bottom: 12px; }
+.quest-cats button { flex: 1; display: grid; gap: 0; padding: 6px 2px; font-family: inherit; font-size: 0.85rem; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; }
+.quest-cats button small { color: var(--muted); font-size: 0.75rem; }
+.quest-cats button[aria-selected='true'] { background: var(--pop); color: var(--on-pop); }
 
 /* ต่อสู้ */
 .rank { color: var(--text); }
@@ -309,14 +311,14 @@ h2 { margin-top: 40px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.0
 /* ไม่แตะหน้าจอต่อสู้ (.battle-screen) ตามที่ริวขอให้คงไว้ */
 .boss-card, .journal-form, .entry, .quest, .stat-card, .chart, .table-wrap, .auth-card, .profile, .journal-shortcut {
   border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 0 5px 0 var(--ink); }
-.quest { border-radius: 18px; box-shadow: 0 4px 0 var(--ink); padding: 12px 14px; min-height: 58px; transition: transform 0.1s; }
+.quest { border-radius: 18px; box-shadow: 0 4px 0 var(--ink); min-height: 96px; transition: transform 0.1s; }
+.quest-cats button { border: 3px solid var(--ink); border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }
 .quest.done { border-color: var(--ink); background: color-mix(in srgb, var(--ok), var(--panel) 85%); box-shadow: 0 4px 0 var(--ink); }
 .quest.done .quest-text { color: var(--text); text-decoration: none; }
-.quest input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border: 3px solid var(--ink);
+.quest input { appearance: none; width: 26px; height: 26px; margin: 0; border: 3px solid var(--ink);
   border-radius: 9px; background: var(--panel); cursor: pointer; }
 .quest input:checked { background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121826' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .quest input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.skill { margin-left: 38px; }
 .quest-exp, .quest.done .quest-exp { font: 700 0.75rem Kanit, sans-serif; color: var(--on-pop); background: var(--pop);
   border: 2px solid var(--ink); border-radius: 99px; padding: 2px 8px; }
 
