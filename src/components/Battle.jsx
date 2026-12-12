@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import BossSprite from './BossSprite.jsx'
+import HeroSprite from './HeroSprite.jsx'
+import { stageImage } from '../lib/bosses.js'
 import { QUESTS, EXP_PER_WIN, EXP_PER_ELITE_WIN } from '../lib/quests.js'
 import { PUNCH, startBattle, playerTurn } from '../lib/battle.js'
 import { pickGame } from '../lib/minigames.js'
@@ -22,7 +24,7 @@ const FX = {
 }
 
 // หน้าต่อสู้สไตล์ retro: done = เควสที่ทำวันนี้ (สกิลที่ใช้แล้วนับใน state.used แพ้แล้วเปิดใหม่ = ได้คืนครบ)
-export default function Battle({ boss, level, done, onWin, onClose }) {
+export default function Battle({ boss, hero, name, level, done, onWin, onClose }) {
   const [state, setState] = useState(() => startBattle(boss, level, done))
   // box = สิ่งที่แสดงในกล่องกลาง: 'log' ข้อความต่อสู้, 'skills' รายการสกิล, 'scan' มินิเกม, 'info' ข้อมูลบอส
   const [box, setBox] = useState('log')
@@ -99,11 +101,29 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
 
   return (
     <section className="battle-screen" style={{ '--boss-color': boss.color }}>
-      <div className="arena">
-        <BossSprite boss={boss} className="arena-boss" />
-        {fx[0] && <PixelFx key={fx[0].key} {...fx[0].fx} onDone={() => setFx((q) => q.slice(1))} />}
-        <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span>{boss.elite && <span className="elite-badge">ดุ</span>}</p>
-        <div className="hp-bar arena-hp"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
+      <div className="arena" style={{ '--stage': `url(${stageImage(boss.emotion)})` }}>
+        <div className="arena-info foe">
+          <p className="arena-name">{boss.name} <span className="rank">[{boss.rank.name}]</span>{boss.elite && <span className="elite-badge">ดุ</span>}</p>
+          <div className="hp-bar"><div className="hp-fill" style={{ width: pct(state.bossHp, boss.maxHp) }} /></div>
+        </div>
+        <div className="arena-foe">
+          <BossSprite boss={boss} className="arena-boss" />
+          {fx[0] && <PixelFx key={fx[0].key} {...fx[0].fx} onDone={() => setFx((q) => q.slice(1))} />}
+        </div>
+        <HeroSprite hero={hero} className="hero arena-hero" />
+        <div className="arena-info me">
+          <p className="arena-name">{name} <span className="rank">LV {level}</span></p>
+          <div className="hp-bar"><div className="hp-fill player" style={{ width: pct(state.playerHp, state.playerMax) }} /></div>
+          <p className="arena-status">
+            <span className="hp-num">HP {state.playerHp}/{state.playerMax}</span>
+            {state.shieldTurns > 0 && <span>🛡️x{state.shieldTurns}</span>}
+            {state.clarity && <span>✨x1.5</span>}
+            {state.boost > 0 && <span>⚔+{state.boost}</span>}
+            {state.regenTurns > 0 && <span>💚x{state.regenTurns}</span>}
+            {state.counter > 0 && <span>↩️</span>}
+            {state.parryTurns > 0 && <span>🌅x{state.parryTurns}</span>}
+          </p>
+        </div>
       </div>
 
       <div className="battle-box">
@@ -156,20 +176,6 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
             <button onClick={onClose}>กลับ</button>
           </div>
         )}
-      </div>
-
-      <div className="battle-status">
-        <span>คุณ</span>
-        <span>LV {level}</span>
-        <span>HP</span>
-        <div className="hp-bar"><div className="hp-fill player" style={{ width: pct(state.playerHp, state.playerMax) }} /></div>
-        <span className="hp-num">{state.playerHp}/{state.playerMax}</span>
-        {state.shieldTurns > 0 && <span>🛡️x{state.shieldTurns}</span>}
-        {state.clarity && <span>✨x1.5</span>}
-        {state.boost > 0 && <span>⚔+{state.boost}</span>}
-        {state.regenTurns > 0 && <span>💚x{state.regenTurns}</span>}
-        {state.counter > 0 && <span>↩️</span>}
-        {state.parryTurns > 0 && <span>🌅x{state.parryTurns}</span>}
       </div>
 
       <div className="battle-menu">

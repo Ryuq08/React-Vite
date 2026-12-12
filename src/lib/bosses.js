@@ -52,6 +52,10 @@ export const BOSSES = {
   ],
 }
 
+// ฉากด่าน: 1 อารมณ์ = 1 ฉาก /stages/01.png..12.png ตามลำดับใน BOSSES (ตรงกับ stage-prompts.md)
+const EMOTIONS = Object.keys(BOSSES)
+export const stageImage = (emotion) => `/stages/${String(EMOTIONS.indexOf(emotion) + 1).padStart(2, '0')}.png`
+
 // ระดับบอส: โตตามเลเวลของผู้เล่น
 // canHeal = ฟื้นเลือดตัวเองได้ 1 ครั้งตอนเลือดเหลือครึ่ง, canEnrage = เลือดต่ำกว่า 30% ตีแรง x1.5
 export const RANKS = [

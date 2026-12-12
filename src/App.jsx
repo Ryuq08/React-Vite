@@ -173,6 +173,8 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
           {fighting && boss && !boss.rest ? (
             <Battle
               boss={boss}
+              hero={player.hero}
+              name={name}
               level={level}
               done={quests.done}
               onWin={winBattle}
