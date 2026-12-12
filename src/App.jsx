@@ -3,6 +3,7 @@ import Journal from './components/Journal.jsx'
 import BossCard from './components/BossCard.jsx'
 import QuestList from './components/QuestList.jsx'
 import Battle from './components/Battle.jsx'
+import { sfx, playMusic, isMuted, setMuted } from './lib/sound.js'
 import Stats from './components/Stats.jsx'
 import Icon from './components/Icon.jsx'
 import HeroSprite from './components/HeroSprite.jsx'
@@ -52,12 +53,14 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   )
   const [player, setPlayer] = useState(loadPlayer)
   const [fighting, setFighting] = useState(false)
+  const [muted, setMutedState] = useState(isMuted)
   const [tab, setTab] = useState('today')
   const [theme, setTheme] = useState(loadTheme)
   const [celebrate, setCelebrate] = useState(null)
 
   useEffect(() => saveEntries(entries), [entries])
   useEffect(() => savePlayer(player), [player])
+  useEffect(() => playMusic(fighting ? 'battle' : 'lobby'), [fighting])
   useEffect(() => onSync?.({ entries, player }), [entries, player, onSync])
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -73,6 +76,7 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
   function celebrateGain(gain, fallback) {
     const kind = levelFromExp(player.exp + gain) > level ? 'levelUp' : fallback
     if (kind) setCelebrate({ key: Date.now(), fx: CELEBRATE[kind] })
+    if (kind === 'levelUp' || kind === 'quest') sfx(kind)
   }
 
   // กดเช็ค = +EXP, กดยกเลิก (กดผิด) = คืน EXP
@@ -147,6 +151,10 @@ export default function App({ user, onSync, onSignOut, syncStatus }) {
             <div style={{ width: `${(expNow / EXP_PER_LEVEL) * 100}%` }} />
           </div>
         </div>
+        <button className="sound-toggle" aria-label={muted ? 'เปิดเสียง' : 'ปิดเสียง'} aria-pressed={muted}
+          onClick={() => { setMuted(!muted); setMutedState(!muted) }}>
+          {muted ? '🔇' : '🔊'}
+        </button>
       </header>
 
       {tab === 'today' && (

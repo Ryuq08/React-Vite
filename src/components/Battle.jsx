@@ -6,6 +6,7 @@ import { pickGame } from '../lib/minigames.js'
 import MiniGame from './MiniGame.jsx'
 import PixelFx from './PixelFx.jsx'
 import ScanCards from './ScanCards.jsx'
+import { sfx } from '../lib/sound.js'
 
 // เอฟเฟกต์ของแต่ละสกิล: ชื่อใน PixelFx + จุดกำเนิดบนผืน 160x120 (บอสอยู่กลางผืน)
 const FX = {
@@ -64,8 +65,21 @@ export default function Battle({ boss, level, done, onWin, onClose }) {
     setScanLocked(false) // ผ่านไป 1 เทิร์นแล้ว สแกนใหม่ได้
     if (next.result === 'win') onWin()
     const kind = quest.id === PUNCH.id ? 'punch' : quest.skill.type
+    playSounds(quest, kind, bonus, next)
     const queue = [FX[kind], next.result === 'win' && FX.win].filter(Boolean)
     setFx(queue.map((f) => ({ key: ++fxCount.current, fx: f })))
+  }
+
+  function playSounds(quest, kind, bonus, next) {
+    if (kind === 'punch' || kind === 'attack' || kind === 'weaken') {
+      // ต่อย: power = ผลหลอด (คริ >= 24, พลาด <= 8), สกิล: bonus จากมินิเกม
+      const p = quest.skill.power
+      const crit = kind === 'punch' ? p >= 24 : bonus > 1
+      const miss = kind === 'punch' ? p <= 8 : bonus < 1
+      sfx(crit ? 'crit' : miss ? 'miss' : 'hit')
+    } else sfx(kind === 'heal' || kind === 'regen' ? 'heal' : 'buff')
+    if (next.bossHit) sfx('hurt', 350)
+    if (next.result) sfx(next.result, 600)
   }
 
   function scanHit() {
