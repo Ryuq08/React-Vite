@@ -531,3 +531,13 @@ textarea, .auth-card input { border: 3px solid var(--ink); border-radius: 14px; 
 .skill-btn, .skill-tabs button { border-radius: 10px; border-width: 2px; }
 .skill-btn { background: #FBF8F1; }
 .scan-card { background: #FBF8F1; }
+
+/* แถบล่าง: ข้อความซ้าย ปุ่ม 2x2 ขวา (ตอนเลือกสกิล/มินิเกม กล่องขยายเต็มแถว) */
+.battle-bottom.split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+.battle-bottom.split .battle-box { min-height: 0; padding: 10px 12px; }
+.battle-bottom.split .box-log { font-family: "Noto Sans Thai", Kanit, sans-serif; font-size: 0.82rem; line-height: 1.5; }
+.battle-bottom.split .battle-menu { margin-top: 0; grid-template-columns: 1fr 1fr; gap: 8px; align-content: center; }
+.battle-bottom.split .battle-menu button { flex-direction: row; justify-content: center; gap: 4px; padding: 10px 4px;
+  border-radius: 14px; font-size: 0.72rem; letter-spacing: 0; white-space: nowrap; }
+.battle-bottom.split .ui-icon { width: 1.3em; height: 1.3em; }
+.battle-menu .m-info, .battle-menu .m-info:hover:not(:disabled) { background: #3FB37A; }
